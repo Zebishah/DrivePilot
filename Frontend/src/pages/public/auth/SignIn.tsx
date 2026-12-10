@@ -114,6 +114,7 @@ const SignIn: React.FC = () => {
       }
       if (signIn.user.role === "Admin" && signIn.token) {
         login(signIn);
+        toast.success("Signed in successfully.", { id: "auth-sign-in" });
         navigate("/admin-dashboard/overview", { replace: true });
       } else {
         const page = signIn.user.isUserVerified
@@ -141,6 +142,7 @@ const SignIn: React.FC = () => {
       }
 
       login(demo);
+      toast.success("Demo workspace opened.", { id: "auth-demo" });
       if (role === "Admin") navigate("/admin-dashboard/overview");
       else if (role === "Instructor") navigate("/teacher-dashboard/overview");
       else navigate("/student-dashboard/overview");
@@ -215,6 +217,7 @@ const SignIn: React.FC = () => {
         <Box
           component="form"
           noValidate
+          aria-busy={loading || demoLoading}
           onSubmit={handleSubmit(onSubmit)}
           sx={{ width: "100%" }}
         >
@@ -265,7 +268,8 @@ const SignIn: React.FC = () => {
                       <IconButton
                         onClick={() => setShowPassword(!showPassword)}
                         edge="end"
-                        aria-label="toggle password visibility"
+                        type="button"
+                        aria-label={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? (
                           <EyeOff size={20} />
