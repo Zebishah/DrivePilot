@@ -79,8 +79,8 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
   - `Frontend/src/pages/private/admin-dashboard/AdminAccess.tsx`
   - `Frontend/src/graphql/mutations/auth.ts` (defines `GET_ALL_SIGNUP_LINKS`, `CREATE_SIGNUP_LINK`, `DELETE_SIGNUP_LINK`; note the create mutation may be named `CREATE_SIGNUP_LINK` or similar and call `createSignUpLink` on the backend).
 - **Backend:**
-  - **Resolvers:** `server/src/graphql/SignupLink/SignupLinkResolver.js` – `getAllSignupLinks`, `createSignUpLink`, `deleteSignUpLink`.
-  - **TypeDefs:** `server/src/graphql/SignupLink/SignupLinkTypedef.js` – `SignupLink` type, `Query.getAllSignupLinks`, `Mutation.createSignUpLink`, `Mutation.deleteSignUpLink`.
+  - **Resolvers:** `server/src/graphql/signup-link/signup-link.resolver.js` – `getAllSignupLinks`, `createSignUpLink`, `deleteSignUpLink`.
+  - **TypeDefs:** `server/src/graphql/signup-link/signup-link.typeDefs.js` – `SignupLink` type, `Query.getAllSignupLinks`, `Mutation.createSignUpLink`, `Mutation.deleteSignUpLink`.
 - **Data flow:** Page load → `GET_ALL_SIGNUP_LINKS` → list of links. Create form submit → `CREATE_SIGNUP_LINK` → new link appears after refetch. Delete → `DELETE_SIGNUP_LINK` → list refetches.
 
 ---
@@ -158,7 +158,7 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
   - `Frontend/src/pages/private/admin-dashboard/StudentManagement.tsx`
   - `Frontend/src/graphql/Queries/StudentQueries.ts` (`GET_ALL_STUDENTS_ADMIN`, `DELETE_STUDENTS`)
   - `Frontend/src/types/Student.ts`
-  - `Frontend/src/components/AdminComponents/StudentFilterPopover.tsx`, `StudentCard.tsx`, `StudentDetailModel.tsx`, `StudentDeleteConfirmationModal.tsx`
+  - `Frontend/src/components/AdminComponents/StudentFilterPopover.tsx`, `StudentCard.tsx`, `StudentDetailModal.tsx`, `StudentDeleteConfirmationModal.tsx`
 - **Backend:**
   - **Resolvers:** In `server/src/graphql/resolvers.js` (or a student resolver file): `allStudentsWithLessonStats`, `deleteStudents`.
   - **TypeDefs:** In main typeDefs: `Query.allStudentsWithLessonStats`, `Mutation.deleteStudents`.

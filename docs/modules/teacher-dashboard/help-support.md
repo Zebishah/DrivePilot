@@ -10,11 +10,11 @@ This page gives instructors access to FAQs and a contact form for reaching suppo
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/HelpSuportPage.tsx` | Main page | Renders FAQ and Contact tabs; uses `useFAQs`. |
+| `Frontend/src/pages/private/teacher-dashboard/HelpSupportPage.tsx` | Main page | Renders FAQ and Contact tabs; uses `useFAQs`. |
 | `Frontend/src/hooks/useFaqs.ts` | FAQ hook | Fetches FAQs and manages pagination/accordion state. |
-| `Frontend/src/components/InstructorComponent/Help&Support/FaqList.tsx` | FAQ renderer | Displays FAQ items. |
-| `Frontend/src/components/InstructorComponent/Help&Support/ContactSection.tsx` | Contact tab shell | Hosts the contact form. |
-| `Frontend/src/components/InstructorComponent/Help&Support/ContactForm.tsx` | Contact submit form | Uses `SEND_CONTACT_EMAIL`. |
+| `Frontend/src/components/InstructorComponent/help-support/FaqList.tsx` | FAQ renderer | Displays FAQ items. |
+| `Frontend/src/components/InstructorComponent/help-support/ContactSection.tsx` | Contact tab shell | Hosts the contact form. |
+| `Frontend/src/components/InstructorComponent/help-support/ContactForm.tsx` | Contact submit form | Uses `SEND_CONTACT_EMAIL`. |
 | `Frontend/src/graphql/Queries/Faqs.ts` | FAQ queries | Defines `GET_ALL_FAQS`. |
 | `Frontend/src/graphql/mutations/AdminContact.ts` | Contact mutation | Defines `SEND_CONTACT_EMAIL`. |
 

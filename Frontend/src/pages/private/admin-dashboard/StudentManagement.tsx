@@ -18,7 +18,7 @@ import {
   DELETE_STUDENTS,
   GET_ALL_STUDENTS_ADMIN,
 } from "../../../graphql/Queries/StudentQueries";
-import { StudentDetailModal } from "../../../components/AdminComponents/StudentDetailModel";
+import { StudentDetailModal } from "../../../components/AdminComponents/StudentDetailModal";
 
 export const StudentManagement: React.FC = () => {
   const [selectedStudents, setSelectedStudents] = useState<string[]>([]);

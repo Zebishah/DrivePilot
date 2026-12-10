@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SortOrder, StudentFilter } from "../../../types/Student";
 import { Filter } from "lucide-react";
-import { Dropdown } from "./Dropdowm";
+import { Dropdown } from "./Dropdown";
 
 interface FilterComponentProps {
   onFilterChange: (filter: StudentFilter) => void;

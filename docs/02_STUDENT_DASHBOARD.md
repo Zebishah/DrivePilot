@@ -171,13 +171,13 @@ Each section below lists the **route**, **main frontend files**, **what the scre
 ### 3.5 Help & Support
 
 - **Route:** `/student-dashboard/help-support`
-- **Primary page:** `Frontend/src/pages/private/teacher-dashboard/HelpSuportPage.tsx` (shared with teacher-side support UI)
+- **Primary page:** `Frontend/src/pages/private/teacher-dashboard/HelpSupportPage.tsx` (shared with teacher-side support UI)
 - **What it does:** Shows FAQs and a contact form for support inquiries.
 - **Frontend files:**
-  - `Frontend/src/components/InstructorComponent/Help&Support/TabPanel.tsx`
-  - `Frontend/src/components/InstructorComponent/Help&Support/FaqList.tsx`
-  - `Frontend/src/components/InstructorComponent/Help&Support/ContactSection.tsx`
-  - `Frontend/src/components/InstructorComponent/Help&Support/ContactForm.tsx`
+  - `Frontend/src/components/InstructorComponent/help-support/TabPanel.tsx`
+  - `Frontend/src/components/InstructorComponent/help-support/FaqList.tsx`
+  - `Frontend/src/components/InstructorComponent/help-support/ContactSection.tsx`
+  - `Frontend/src/components/InstructorComponent/help-support/ContactForm.tsx`
   - `Frontend/src/hooks/useFaqs.ts`
 - **Frontend GraphQL:**
   - `GET_ALL_FAQS` from `Frontend/src/graphql/Queries/Faqs.ts`

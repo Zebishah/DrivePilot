@@ -1,7 +1,7 @@
 const { mergeTypeDefs } = require("@graphql-tools/merge");
 
 const userTypeDefs = require("../graphql/typeDefs");
-const SignupLinkTypedef = require("../graphql/SignupLink/SignupLinkTypedef");
+const SignupLinkTypedef = require("../graphql/signup-link/signup-link.typeDefs");
 const tariffTypeDefs = require("../schemas/tariff.schema");
 const availabilityTypeDefs = require("../graphql/typeDefs/availability");
 const instructorTypeDefs = require("../graphql/typeDefs/instructorPublic.typeDefs");

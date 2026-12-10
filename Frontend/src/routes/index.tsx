@@ -384,7 +384,7 @@ const router = createBrowserRouter([
           {
             path: "help-support",
             element: lazyPage(
-              () => import("../pages/private/teacher-dashboard/HelpSuportPage"),
+              () => import("../pages/private/teacher-dashboard/HelpSupportPage"),
             ),
           },
           {

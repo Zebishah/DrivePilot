@@ -48,7 +48,7 @@ This screen lets an admin create, view, copy, and delete admin signup links.
 
 ### TypeDefs
 
-- File: `server/src/graphql/SignupLink/SignupLinkTypedef.js`
+- File: `server/src/graphql/signup-link/signup-link.typeDefs.js`
 - Main types:
   - `SignupLink`
   - `SignupToken`
@@ -63,7 +63,7 @@ This screen lets an admin create, view, copy, and delete admin signup links.
 
 ### Resolvers
 
-- File: `server/src/graphql/SignupLink/SignupLinkResolver.js`
+- File: `server/src/graphql/signup-link/signup-link.resolver.js`
 - Query resolvers:
   - `getAllSignupLinks`
     - Reads all signup link documents from `SignupToken`
