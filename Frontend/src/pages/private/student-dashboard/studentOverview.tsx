@@ -21,9 +21,9 @@ import {
   GET_STUDENT_DASHBOARD_STATS,
   GET_STUDENT_FEEDBACKS,
   GET_STUDENT_LESSONS,
-} from "../../../graphql/Queries/StudentDashboard";
-import { GET_STUDENT_TRANSACTION_STATS } from "../../../graphql/Queries/transactionQueries";
-import { FeedbackModal } from "../../../components/StudentComponents/StudentDashboard/FeedBackModal";
+} from "../../../graphql/queries/StudentDashboard";
+import { GET_STUDENT_TRANSACTION_STATS } from "../../../graphql/queries/transactionQueries";
+import { FeedbackModal } from "../../../components/student/student-dashboard/FeedBackModal";
 import {
   ErrorState,
   LoadingState,

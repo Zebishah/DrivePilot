@@ -10,11 +10,11 @@ import {
   Calendar,
   User,
 } from "lucide-react";
-import { GET_ALL_INSTRUCTORS } from "../../../graphql/Queries/InstructorProfiles";
+import { GET_ALL_INSTRUCTORS } from "../../../graphql/queries/InstructorProfiles";
 import { Instructor, InstructorDocument } from "../../../types/Instructor";
-import { StatusDropdown } from "../../../components/AdminComponents/StatusDropdown";
-import { DocumentSlider } from "../../../components/AdminComponents/DocumentSlider";
-import { BackButton } from "../../../components/InstructorComponent/common/BackButton";
+import { StatusDropdown } from "../../../components/admin/StatusDropdown";
+import { DocumentSlider } from "../../../components/admin/DocumentSlider";
+import { BackButton } from "../../../components/instructor/common/BackButton";
 
 export const DocumentDetailsPage: React.FC = () => {
   const { instructorId, documentType } = useParams<{

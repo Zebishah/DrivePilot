@@ -17,7 +17,7 @@ This report verifies the requested corrections for refund status consistency acr
 
 ### Status: DONE
 
-Implemented in `Frontend/src/components/InstructorComponent/StudentBookingWInst.tsx`:
+Implemented in `Frontend/src/components/instructor/InstructorStudentBookings.tsx`:
 - `SLOT_STATUSES` maps `refund` to label `Refunded` with yellow styling.
 - Modal status display maps raw `refund` to `Refunded`.
 - Cancelled tab row status derives refunded entries as `effectiveStatus: "refunded"`.
@@ -52,7 +52,7 @@ Result:
 
 ### Status: DONE
 
-Implemented in `Frontend/src/components/AdminComponents/StudentBookingTable.tsx`:
+Implemented in `Frontend/src/components/admin/StudentBookingTable.tsx`:
 - `getAdminLessonDisplayStatus()` maps raw `refund` to `Refunded`.
 - Table row chip renders `Refunded`.
 - Added dedicated `Refunded` filter option.
@@ -111,7 +111,7 @@ Result:
 
 Files:
 - `Frontend/src/components/BookingList.tsx`
-- `Frontend/src/components/InstructorComponent/StudentBookingWInst.tsx`
+- `Frontend/src/components/instructor/InstructorStudentBookings.tsx`
 
 ---
 

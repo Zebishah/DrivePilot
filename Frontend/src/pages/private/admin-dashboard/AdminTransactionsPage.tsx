@@ -49,7 +49,7 @@ import {
   GET_ADMIN_TRANSACTION_STATS,
   GET_PLATFORM_COMMISSION_SETTINGS,
   UPDATE_PLATFORM_COMMISSION_SETTINGS,
-} from "../../../graphql/Queries/transactionQueries";
+} from "../../../graphql/queries/transactionQueries";
 import { format } from "date-fns";
 import { formatCHF } from "../../../utils/money";
 import { AdminButton, AdminPage, AdminPageHeader } from "../../../components/admin/AdminPrimitives";

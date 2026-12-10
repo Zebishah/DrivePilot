@@ -20,7 +20,7 @@ This module lets instructors give lesson-based feedback to students after comple
 | `Frontend/src/pages/private/teacher-dashboard/CompleteBookings.tsx` | Feedback queue page | Calls `GET_COMPLETED_STUDENT_BOOKINGS`; lists completed lesson slots and links into feedback form route. |
 | `Frontend/src/pages/private/teacher-dashboard/FeedBackForm.tsx` | Feedback form page | Uses `useFeedback` hook and lesson/student route params. |
 | `Frontend/src/hooks/UseFeedBack.ts` | Main feedback hook | Wraps lesson-feedback queries and mutations. |
-| `Frontend/src/graphql/Queries/LessonFeedback.ts` | Lesson feedback GraphQL | Defines `GET_FEEDBACK_BY_LESSON_ID`, `CREATE_FEEDBACK`, `UPDATE_FEEDBACK`, `DELETE_FEEDBACK`, `GET_STUDENT_LESSON_HOURS`. |
+| `Frontend/src/graphql/queries/LessonFeedback.ts` | Lesson feedback GraphQL | Defines `GET_FEEDBACK_BY_LESSON_ID`, `CREATE_FEEDBACK`, `UPDATE_FEEDBACK`, `DELETE_FEEDBACK`, `GET_STUDENT_LESSON_HOURS`. |
 | `Frontend/src/graphql/mutations/studentBooking.ts` | Booking query source | Defines `GET_COMPLETED_STUDENT_BOOKINGS`. |
 
 ## Frontend GraphQL

@@ -1,7 +1,7 @@
 const { mergeResolvers } = require("@graphql-tools/merge");
 
 const userResolvers = require("../graphql/resolvers");
-const SignupLinkResolver = require("../graphql/SignupLink/SignupLinkResolver");
+const SignupLinkResolver = require("../graphql/signup-link/signup-link.resolver");
 const tariffResolvers = require("../graphql/resolvers/tariff.resolver");
 const availabilityResolvers = require("../graphql/resolvers/availability.resolver");
 const instructorResolver = require("../graphql/resolvers/instructorPublic.resolver");

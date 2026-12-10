@@ -18,25 +18,25 @@ This screen is the student-facing financial ledger. It shows lesson payments, re
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/student-dashboard/StudentPaymentHistoryPage.tsx` | Main payment-history page | Calls student transaction list/count/stats queries; renders stat cards, filter tabs, paginated table, and detail modal. |
-| `Frontend/src/graphql/Queries/transactionQueries.ts` | Transaction GraphQL definitions | Defines student transaction list/count/stats queries and related fields like `lessonSummary`. |
+| `Frontend/src/graphql/queries/transactionQueries.ts` | Transaction GraphQL definitions | Defines student transaction list/count/stats queries and related fields like `lessonSummary`. |
 
 ## Frontend GraphQL
 
 ### `GET_STUDENT_TRANSACTIONS`
 
-- File: `Frontend/src/graphql/Queries/transactionQueries.ts`
+- File: `Frontend/src/graphql/queries/transactionQueries.ts`
 - Query field: `getStudentTransactions(limit, offset, view)`
 - Used by: main transaction table.
 
 ### `GET_STUDENT_TRANSACTIONS_COUNT`
 
-- File: `Frontend/src/graphql/Queries/transactionQueries.ts`
+- File: `Frontend/src/graphql/queries/transactionQueries.ts`
 - Query field: `getStudentTransactionCount(view)`
 - Used by: pagination.
 
 ### `GET_STUDENT_TRANSACTION_STATS`
 
-- File: `Frontend/src/graphql/Queries/transactionQueries.ts`
+- File: `Frontend/src/graphql/queries/transactionQueries.ts`
 - Query field: `getStudentTransactionStats`
 - Used by: top summary cards (`totalSpent`, `totalRefunded`, counts).
 

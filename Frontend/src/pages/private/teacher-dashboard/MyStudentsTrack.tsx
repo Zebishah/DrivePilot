@@ -3,10 +3,10 @@ import type React from "react";
 import { BookOpen, User, UsersRound } from "lucide-react";
 import { useQuery } from "@apollo/client";
 import { SortOrder, Student, StudentFilter } from "../../../types/Student";
-import { GET_ALL_STUDENTS } from "../../../graphql/Queries/StudentQueries";
-import { StudentCard } from "../../../components/InstructorComponent/StudentsTracking/StudentCard";
-import LoadingCard from "../../../components/InstructorComponent/StudentsTracking/LoadingCard";
-import { FilterComponent } from "../../../components/InstructorComponent/StudentsTracking/FiltersComponent";
+import { GET_ALL_STUDENTS } from "../../../graphql/queries/StudentQueries";
+import { StudentCard } from "../../../components/instructor/student-tracking/StudentCard";
+import LoadingCard from "../../../components/instructor/student-tracking/LoadingCard";
+import { FilterComponent } from "../../../components/instructor/student-tracking/FiltersComponent";
 import { DashboardCard, DashboardPageHeader, DashboardLoadingSkeleton } from "../../../components/dashboard/OverviewWidgets";
 
 const StudentsProgressDashboard: React.FC = () => {

@@ -27,3 +27,8 @@ docs/.vitepress/dist/
 **/coverage/
 *.log
 .DS_Store
+
+# Generated documentation cache and local editor/tool metadata
+docs/.vitepress/cache/
+.bolt/
+.vscode/

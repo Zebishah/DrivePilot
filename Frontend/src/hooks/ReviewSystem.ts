@@ -1,6 +1,6 @@
 import { useQuery } from "@apollo/client";
 
-import { GET_ALL_STUDENT_BOOKING_SLOTS } from "../graphql/Queries/ReviewQueries";
+import { GET_ALL_STUDENT_BOOKING_SLOTS } from "../graphql/queries/ReviewQueries";
 import { StudentBookingSlot } from "../types/ReviewTypes";
 
 export const useBookingSlots = () => {

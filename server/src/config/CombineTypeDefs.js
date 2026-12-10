@@ -1,14 +1,14 @@
 const { mergeTypeDefs } = require("@graphql-tools/merge");
 
 const userTypeDefs = require("../graphql/typeDefs");
-const SignupLinkTypedef = require("../graphql/SignupLink/SignupLinkTypedef");
+const SignupLinkTypedef = require("../graphql/signup-link/signup-link.typeDefs");
 const tariffTypeDefs = require("../schemas/tariff.schema");
 const availabilityTypeDefs = require("../graphql/typeDefs/availability");
 const instructorTypeDefs = require("../graphql/typeDefs/instructorPublic.typeDefs");
 const studentTypeDefs = require("../graphql/typeDefs/student.typeDefs");
 const studentBookingTypeDefs = require("../graphql/typeDefs/studentBooking.typeDefs");
 const contactDetailType = require("../graphql/typeDefs/AdminContactTypes");
-const faqTypeDefs = require("../graphql/typeDefs/Faq'sTypes");
+const faqTypeDefs = require("../graphql/typeDefs/faq.typeDefs");
 const LessonFeedbackTypeDefs = require("../graphql/typeDefs/LessonFeedbackTypes");
 const reviewTypeDefs = require("../graphql/typeDefs/ReviewTypes");
 const studentDashboardTypeDefs = require("../graphql/typeDefs/studentDashboard");

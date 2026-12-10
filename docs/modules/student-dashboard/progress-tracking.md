@@ -17,11 +17,11 @@ This feature is the student learning-progress dashboard. It combines completed-h
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/components/StudentComponents/ReviewTab/Dashboard.tsx` | Main progress page | Loads hours progress + booking-slot data and renders cards/charts/table. |
-| `Frontend/src/components/StudentComponents/ReviewTab/StudentHourPercentage.tsx` | Progress stat card | Visualises completed/remaining hour states. |
-| `Frontend/src/components/StudentComponents/ReviewTab/BookingSlotTable.tsx` | Slot table | Lists lesson slots, status, feedback state, and action buttons. |
-| `Frontend/src/components/StudentComponents/ReviewTab/AllBookingSlotPage.tsx` | Expanded slot listing | Provides full list view of booking slots. |
-| `Frontend/src/components/StudentComponents/ReviewTab/ProgressChart.tsx` | Chart helper | Present in codebase but partially dormant/commented in live page composition. |
+| `Frontend/src/components/student/reviews/Dashboard.tsx` | Main progress page | Loads hours progress + booking-slot data and renders cards/charts/table. |
+| `Frontend/src/components/student/reviews/StudentHourPercentage.tsx` | Progress stat card | Visualises completed/remaining hour states. |
+| `Frontend/src/components/student/reviews/BookingSlotTable.tsx` | Slot table | Lists lesson slots, status, feedback state, and action buttons. |
+| `Frontend/src/components/student/reviews/AllBookingSlotPage.tsx` | Expanded slot listing | Provides full list view of booking slots. |
+| `Frontend/src/components/student/reviews/ProgressChart.tsx` | Chart helper | Present in codebase but partially dormant/commented in live page composition. |
 | `Frontend/src/hooks/ReviewSystem.ts` | Review-system state hook | Coordinates booking-slot and review routing behavior. |
 | `Frontend/src/hooks/UseReview.ts` | Review data helper | Shared review-fetch/update helpers. |
 | `Frontend/src/hooks/UseStudentHourProgress.ts` | Hours-progress hook | Wraps hours progress query and formatting. |
@@ -30,7 +30,7 @@ This feature is the student learning-progress dashboard. It combines completed-h
 
 ### `GET_STUDENT_HOURS_PROGRESS`
 
-- File: `Frontend/src/graphql/Queries/ReviewQueries.ts`
+- File: `Frontend/src/graphql/queries/ReviewQueries.ts`
 - Query field: `getStudentHoursProgress(studentId: ID!)`
 - Returns:
   - `totalRequiredHours`
@@ -42,13 +42,13 @@ This feature is the student learning-progress dashboard. It combines completed-h
 
 ### `GET_ALL_STUDENT_BOOKING_SLOTS`
 
-- File: `Frontend/src/graphql/Queries/ReviewQueries.ts`
+- File: `Frontend/src/graphql/queries/ReviewQueries.ts`
 - Query field: `getAllStudentBookingSlots`
 - Used by: booking-slot table and “View all” page.
 
 ### Related read helpers
 
-- File: `Frontend/src/graphql/Queries/StudentDashboard.ts`
+- File: `Frontend/src/graphql/queries/StudentDashboard.ts`
 - `GET_STUDENT_DASHBOARD_STATS` overlaps conceptually with this module but is primarily owned by the overview page.
 
 ## Backend schema

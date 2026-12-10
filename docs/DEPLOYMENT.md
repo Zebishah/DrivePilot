@@ -504,10 +504,7 @@ requests targeting `portfolio-hardening`.
 The workflow requires no Stripe, Resend, AWS, Gemini, Google, Redis, or
 MongoDB secrets. It does not run real external-provider operations.
 
-The syntax gate intentionally excludes the unreferenced
-`server/src/utils/GetRequiredSlotsLesson.js`, which contains ESM `export`
-syntax inside the CommonJS server package. It is existing dead structural
-debt and is not part of the deployment runtime.
+The syntax gate checks every JavaScript source file in the backend.
 
 The known full frontend lint baseline remains 283 errors and 19 warnings.
 Lint is intentionally not made a deployment gate until the legacy debt is

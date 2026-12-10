@@ -3,7 +3,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import { Alert, Avatar, Box, Button, Chip, CircularProgress, Divider, Paper, Stack, TextField, Typography } from "@mui/material";
 import { CalendarDays, Clock3, History, ReceiptText } from "lucide-react";
 import { useParams } from "react-router-dom";
-import { CANCEL_BOOKING_SLOT, GET_BOOKING_DETAIL, GET_BOOKING_TIMELINE, REQUEST_RESCHEDULE } from "../../../graphql/Queries/productCapabilities";
+import { CANCEL_BOOKING_SLOT, GET_BOOKING_DETAIL, GET_BOOKING_TIMELINE, REQUEST_RESCHEDULE } from "../../../graphql/queries/productCapabilities";
 
 export default function StudentLessonDetailPage() {
   const { bookingId } = useParams<{ bookingId: string }>();

@@ -1,5 +1,5 @@
 import React from "react";
-import InstructorReviews from "../../../../components/StudentComponents/InstructorReviews";
+import InstructorReviews from "../../../../components/student/InstructorReviews";
 import { useAuth } from "../../../../context/AuthContext";
 
 export const RatingsTab: React.FC = () => {

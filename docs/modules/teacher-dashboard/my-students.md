@@ -20,9 +20,9 @@ This module lets instructors browse their students and drill into each studentâ€
 | `Frontend/src/pages/private/teacher-dashboard/MyStudentsTrack.tsx` | Students list page | Calls `GET_ALL_STUDENTS` with filter input; renders student cards and filter controls. |
 | `Frontend/src/pages/private/teacher-dashboard/StudentProgress.tsx` | Student detail page | Uses `useStudentDashboard` to load the student progress/dashboard payload. |
 | `Frontend/src/hooks/UseStudentDashboard.ts` | Student detail hook | Wraps the student dashboard query. |
-| `Frontend/src/components/InstructorComponent/StudentsTracking/FiltersComponent.tsx` | Filter UI | Collects backend filter parameters. |
-| `Frontend/src/components/InstructorComponent/StudentsTracking/StudentCard.tsx` | Student summary card | Links to student progress page. |
-| `Frontend/src/graphql/Queries/StudentQueries.ts` | Student GraphQL | Defines `GET_ALL_STUDENTS` and `GET_STUDENT_DASHBOARD`. |
+| `Frontend/src/components/instructor/student-tracking/FiltersComponent.tsx` | Filter UI | Collects backend filter parameters. |
+| `Frontend/src/components/instructor/student-tracking/StudentCard.tsx` | Student summary card | Links to student progress page. |
+| `Frontend/src/graphql/queries/StudentQueries.ts` | Student GraphQL | Defines `GET_ALL_STUDENTS` and `GET_STUDENT_DASHBOARD`. |
 
 ## Frontend GraphQL
 

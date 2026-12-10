@@ -16,7 +16,7 @@ import {
   Add as AddIcon,
   Description as DescriptionIcon,
 } from "@mui/icons-material";
-import InstructorDocumentUpdate from "../../../../components/InstructorComponent/DocumentUpdate/DocumentUpdateModal";
+import InstructorDocumentUpdate from "../../../../components/instructor/document-update/DocumentUpdateModal";
 import { RefreshCw } from "lucide-react";
 
 interface Document {

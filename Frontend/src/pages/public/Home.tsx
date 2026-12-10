@@ -30,7 +30,7 @@ import DrivingRoute from "../../components/DrivingRoute";
 
 import { openAssistant } from "../../features/assistant/assistantEvents";
 const InstructorBrowser = lazy(
-  () => import("../../components/ProfessionalInstructor/InstructorInfo"),
+  () => import("../../components/professional-instructors/InstructorInfo"),
 );
 function LandingLessons() {
   const section = useRef<HTMLElement>(null);

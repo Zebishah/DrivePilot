@@ -2,7 +2,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import { Alert, Avatar, Box, Button, CircularProgress, Paper, Stack, Typography } from "@mui/material";
 import { Heart, MapPin, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { GET_FAVORITE_INSTRUCTORS, UNSAVE_INSTRUCTOR } from "../../../graphql/Queries/productCapabilities";
+import { GET_FAVORITE_INSTRUCTORS, UNSAVE_INSTRUCTOR } from "../../../graphql/queries/productCapabilities";
 
 export default function SavedInstructorsPage() {
   const { data, loading, error } = useQuery(GET_FAVORITE_INSTRUCTORS);

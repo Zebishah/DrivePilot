@@ -1,5 +1,5 @@
 import { useQuery } from "@apollo/client";
-import { GET_STUDENT_HOURS_PROGRESS } from "../graphql/Queries/ReviewQueries";
+import { GET_STUDENT_HOURS_PROGRESS } from "../graphql/queries/ReviewQueries";
 import { StudentHoursProgress } from "../types/ReviewTypes";
 
 export const useStudentHoursProgress = (studentId: string) => {

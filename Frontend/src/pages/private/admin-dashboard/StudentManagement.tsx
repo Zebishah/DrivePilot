@@ -9,16 +9,16 @@ import {
   RefreshCw,
 } from "lucide-react";
 
-import { StudentFilterPopover } from "../../../components/AdminComponents/StudentFilterPopover";
-import { StudentCard } from "../../../components/AdminComponents/StudentCard";
+import { StudentFilterPopover } from "../../../components/admin/StudentFilterPopover";
+import { StudentCard } from "../../../components/admin/StudentCard";
 
-import { StudentDeleteConfirmationModal } from "../../../components/AdminComponents/StudentDeleteConfirmationModal";
+import { StudentDeleteConfirmationModal } from "../../../components/admin/StudentDeleteConfirmationModal";
 import { StudentDetail, StudentFilterOptions } from "../../../types/Student";
 import {
   DELETE_STUDENTS,
   GET_ALL_STUDENTS_ADMIN,
-} from "../../../graphql/Queries/StudentQueries";
-import { StudentDetailModal } from "../../../components/AdminComponents/StudentDetailModel";
+} from "../../../graphql/queries/StudentQueries";
+import { StudentDetailModal } from "../../../components/admin/StudentDetailModal";
 
 export const StudentManagement: React.FC = () => {
   const [selectedStudents, setSelectedStudents] = useState<string[]>([]);

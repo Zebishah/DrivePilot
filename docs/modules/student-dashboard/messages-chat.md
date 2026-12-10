@@ -28,19 +28,19 @@ This feature is the student chat interface for messaging instructors. It combine
 
 ### Message history
 
-- File: `Frontend/src/graphql/Queries/Chat.ts`
+- File: `Frontend/src/graphql/queries/Chat.ts`
 - Query field:
   - `GET_MESSAGES` → `getMessages(user1Id, user2Id)`
 
 ### Send message
 
-- File: `Frontend/src/graphql/Queries/Chat.ts`
+- File: `Frontend/src/graphql/queries/Chat.ts`
 - Mutation field:
   - `SEND_MESSAGE` → `sendMessage(...)`
 
 ### Realtime GraphQL subscription
 
-- File: `Frontend/src/graphql/Queries/Chat.ts`
+- File: `Frontend/src/graphql/queries/Chat.ts`
 - Subscription field:
   - `NEW_MESSAGE_SUBSCRIPTION` → `messageSent(user1Id, user2Id)`
 

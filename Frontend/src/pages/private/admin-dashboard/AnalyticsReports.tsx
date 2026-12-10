@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@apollo/client";
 import { Activity, BarChart3, CalendarDays, CreditCard, Eye, RefreshCw, UsersRound } from "lucide-react";
-import { GET_ADMIN_ANALYTICS } from "../../../graphql/Queries/AdminContact";
+import { GET_ADMIN_ANALYTICS } from "../../../graphql/queries/AdminContact";
 import { ActiveUsersChart, BookingActivityChart, ConversionChart, EarningsChart, averageSeries, sumSeries, type ActiveUserPoint, type BookingPoint, type ConversionPoint, type EarningsPoint } from "../../../components/admin/AdminAnalyticsCharts";
 import { AdminMetricCard, AdminPage, AdminPageHeader, AdminSection, AdminState } from "../../../components/admin/AdminPrimitives";
 import { formatCHF } from "../../../utils/money";

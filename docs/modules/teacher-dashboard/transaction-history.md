@@ -11,26 +11,26 @@ This page is the instructor-facing transaction ledger. It shows received amounts
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/teacher-dashboard/InstructorTransactionHistoryPage.tsx` | Main transaction-history page | Calls instructor transaction list/count/stats queries; renders stat cards, filter tabs, paginated table, and detail modal. |
-| `Frontend/src/graphql/Queries/transactionQueries.ts` | Shared transaction GraphQL | Defines instructor transaction queries and counts. |
+| `Frontend/src/graphql/queries/transactionQueries.ts` | Shared transaction GraphQL | Defines instructor transaction queries and counts. |
 | `Frontend/src/pages/private/teacher-dashboard/tabs/PaymentTab.tsx` | Related older surface | Imports transaction queries too, but the live full history UI is the dedicated route page above. |
 
 ## Frontend GraphQL
 
 ### `GET_INSTRUCTOR_TRANSACTIONS`
 
-- File: `Frontend/src/graphql/Queries/transactionQueries.ts`
+- File: `Frontend/src/graphql/queries/transactionQueries.ts`
 - Query field: `getInstructorTransactions(limit, offset, type)`
 - Used by: `InstructorTransactionHistoryPage.tsx`
 
 ### `GET_INSTRUCTOR_TRANSACTIONS_COUNT`
 
-- File: `Frontend/src/graphql/Queries/transactionQueries.ts`
+- File: `Frontend/src/graphql/queries/transactionQueries.ts`
 - Query field: `getInstructorTransactionCount(type)`
 - Used by: pagination on `InstructorTransactionHistoryPage.tsx`
 
 ### `GET_INSTRUCTOR_TRANSACTION_STATS`
 
-- File: `Frontend/src/graphql/Queries/transactionQueries.ts`
+- File: `Frontend/src/graphql/queries/transactionQueries.ts`
 - Query field: `getInstructorTransactionStats`
 - Used by: summary stat cards
 

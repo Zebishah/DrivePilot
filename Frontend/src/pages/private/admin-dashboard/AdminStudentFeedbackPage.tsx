@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@apollo/client";
 import { Clock3, Search } from "lucide-react";
-import { GET_ALL_FEEDBACKS } from "../../../graphql/Queries/LessonFeedback";
-import { GET_ALL_INSTRUCTORS_DETAILS } from "../../../graphql/Queries/InstructorProfiles";
-import { GET_ALL_STUDENTS_ADMIN } from "../../../graphql/Queries/StudentQueries";
+import { GET_ALL_FEEDBACKS } from "../../../graphql/queries/LessonFeedback";
+import { GET_ALL_INSTRUCTORS_DETAILS } from "../../../graphql/queries/InstructorProfiles";
+import { GET_ALL_STUDENTS_ADMIN } from "../../../graphql/queries/StudentQueries";
 import { AdminAvatar, AdminButton, AdminPage, AdminPageHeader, AdminSection, AdminState, formatAdminDate } from "../../../components/admin/AdminPrimitives";
 import { AdminModal } from "../../../components/admin/AdminModal";
 

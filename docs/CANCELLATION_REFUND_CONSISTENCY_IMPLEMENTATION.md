@@ -126,21 +126,21 @@ Recipients:
 
 ### 2) Instructor panel
 
-- Updated `Frontend/src/components/InstructorComponent/StudentBookingWInst.tsx`:
+- Updated `Frontend/src/components/instructor/InstructorStudentBookings.tsx`:
   - Status label changed from `Refund` to **Refunded**.
   - Added `Cancelled At` column in cancelled tab.
   - Added cancellation info in details modal.
 
 ### 3) Admin panel
 
-- Updated `Frontend/src/components/AdminComponents/StudentBookingTable.tsx`:
+- Updated `Frontend/src/components/admin/StudentBookingTable.tsx`:
   - `refund` status now displays **Refunded** (not Cancelled).
   - Added `Cancelled By` column in booking table.
   - Improved cancellation datetime formatting.
   - Added cancellation metadata in details modal.
   - Updated cancelled filter to include both `Cancelled` and `Refunded`.
 
-- Updated `Frontend/src/graphql/Queries/AdminBookingShowcase.ts`:
+- Updated `Frontend/src/graphql/queries/AdminBookingShowcase.ts`:
   - Added `slots.cancelledBy` in admin booking query payload.
 
 ### 4) Admin refund request review visibility

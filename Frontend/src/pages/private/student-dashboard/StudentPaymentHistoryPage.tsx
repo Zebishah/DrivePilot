@@ -42,7 +42,7 @@ import {
   GET_STUDENT_TRANSACTIONS,
   GET_STUDENT_TRANSACTIONS_COUNT,
   GET_STUDENT_TRANSACTION_STATS,
-} from "../../../graphql/Queries/transactionQueries";
+} from "../../../graphql/queries/transactionQueries";
 import { format } from "date-fns";
 import { formatCHF } from "../../../utils/money";
 

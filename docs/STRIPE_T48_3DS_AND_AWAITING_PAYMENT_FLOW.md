@@ -85,7 +85,7 @@ Behavior:
 ### Instructor side
 
 File:
-- `Frontend/src/components/InstructorComponent/StudentBookingWInst.tsx`
+- `Frontend/src/components/instructor/InstructorStudentBookings.tsx`
 
 Behavior:
 - instructor sees `Awaiting Payment` badge,
@@ -194,7 +194,7 @@ Backend:
 Frontend:
 - `Frontend/src/components/BookingList.tsx`
 - `Frontend/src/pages/private/student-dashboard/bookingDetails.tsx`
-- `Frontend/src/components/InstructorComponent/StudentBookingWInst.tsx`
+- `Frontend/src/components/instructor/InstructorStudentBookings.tsx`
 - `Frontend/src/pages/private/student-dashboard/CompletePaymentPage.tsx`
 
 Docs/tests:

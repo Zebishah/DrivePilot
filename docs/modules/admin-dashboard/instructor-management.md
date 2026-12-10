@@ -18,18 +18,18 @@ This module lets admins view instructor cards, filter them, inspect full details
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/admin-dashboard/InstructorManagement.tsx` | Main route page | Calls `GET_ALL_INSTRUCTORS_DETAILS` and `DELETE_INSTRUCTORS`; owns filter state, selection state, detail modal state, and delete confirmation flow. |
-| `Frontend/src/components/AdminComponents/FilterPopOver.tsx` | Filter UI | Collects filter input and passes it back to the page. |
-| `Frontend/src/components/AdminComponents/InstructorCard.tsx` | Instructor list card | Displays instructor summary and selection controls. |
-| `Frontend/src/components/AdminComponents/InstructorDetailModal.tsx` | Detail modal | Shows expanded instructor information to the admin. |
-| `Frontend/src/components/AdminComponents/DeleteConfirmation.tsx` | Delete confirmation dialog | Used before bulk-delete. |
-| `Frontend/src/graphql/Queries/InstructorProfiles.ts` | GraphQL operations | Defines `GET_ALL_INSTRUCTORS_DETAILS` and `DELETE_INSTRUCTORS`. |
+| `Frontend/src/components/admin/FilterPopOver.tsx` | Filter UI | Collects filter input and passes it back to the page. |
+| `Frontend/src/components/admin/InstructorCard.tsx` | Instructor list card | Displays instructor summary and selection controls. |
+| `Frontend/src/components/admin/InstructorDetailModal.tsx` | Detail modal | Shows expanded instructor information to the admin. |
+| `Frontend/src/components/admin/DeleteConfirmation.tsx` | Delete confirmation dialog | Used before bulk-delete. |
+| `Frontend/src/graphql/queries/InstructorProfiles.ts` | GraphQL operations | Defines `GET_ALL_INSTRUCTORS_DETAILS` and `DELETE_INSTRUCTORS`. |
 | `Frontend/src/types/Instructor.ts` | TS interfaces | Defines instructor payload and filter types used by the page. |
 
 ## Frontend GraphQL
 
 ### `GET_ALL_INSTRUCTORS_DETAILS`
 
-- File: `Frontend/src/graphql/Queries/InstructorProfiles.ts`
+- File: `Frontend/src/graphql/queries/InstructorProfiles.ts`
 - Query field: `allInstructorsWithDetails`
 - Returns:
   - profile fields
@@ -40,7 +40,7 @@ This module lets admins view instructor cards, filter them, inspect full details
 
 ### `DELETE_INSTRUCTORS`
 
-- File: `Frontend/src/graphql/Queries/InstructorProfiles.ts`
+- File: `Frontend/src/graphql/queries/InstructorProfiles.ts`
 - Mutation field: `deleteInstructors(instructorIds: [ID!]!)`
 - Used by: `InstructorManagement.tsx`
 

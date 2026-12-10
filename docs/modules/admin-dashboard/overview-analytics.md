@@ -21,7 +21,7 @@ This doc describes **every** code file, **every** GraphQL query/typeDef, and **e
 
 | File | Role | Exports | Imports (main) | GraphQL / API |
 |------|------|--------|----------------|---------------|
-| `Frontend/src/pages/private/admin-dashboard/adminOverview.tsx` | Main Analytics page; filter UI, stats cards, charts | `AnalyticsDashboard` (named export, used by router) | `useQuery` (Apollo), `GET_ADMIN_ANALYTICS`, `GET_ALL_INSTRUCTORS` from `../../../graphql/Queries/AdminContact`, `FilterType`, `AnalyticsFilterInput`, `AdminAnalytics`, `Instructor` from `../../../types/AdminContact`, `format` (date-fns), `react-apexcharts` (dynamic) | Uses `GET_ADMIN_ANALYTICS` with variable `filter` (AnalyticsFilterInput). Uses `GET_ALL_INSTRUCTORS` (no variables). |
+| `Frontend/src/pages/private/admin-dashboard/adminOverview.tsx` | Main Analytics page; filter UI, stats cards, charts | `AnalyticsDashboard` (named export, used by router) | `useQuery` (Apollo), `GET_ADMIN_ANALYTICS`, `GET_ALL_INSTRUCTORS` from `../../../graphql/queries/AdminContact`, `FilterType`, `AnalyticsFilterInput`, `AdminAnalytics`, `Instructor` from `../../../types/AdminContact`, `format` (date-fns), `react-apexcharts` (dynamic) | Uses `GET_ADMIN_ANALYTICS` with variable `filter` (AnalyticsFilterInput). Uses `GET_ALL_INSTRUCTORS` (no variables). |
 
 - **State:** `filters` (AnalyticsFilterInput), `selectedInstructors`, `dateRange`, `isFilterOpen`, `showFromDatePicker`, `showToDatePicker`.
 - **Queries used:**
@@ -33,7 +33,7 @@ This doc describes **every** code file, **every** GraphQL query/typeDef, and **e
 
 | File | Role |
 |------|------|
-| `Frontend/src/graphql/Queries/AdminContact.ts` | Defines the two queries used by Overview. |
+| `Frontend/src/graphql/queries/AdminContact.ts` | Defines the two queries used by Overview. |
 
 **Query 1: GetAdminAnalytics**
 
@@ -110,7 +110,7 @@ This doc describes **every** code file, **every** GraphQL query/typeDef, and **e
 | Path | Role |
 |------|------|
 | `Frontend/src/pages/private/admin-dashboard/adminOverview.tsx` | Analytics page; uses GET_ADMIN_ANALYTICS + GET_ALL_INSTRUCTORS |
-| `Frontend/src/graphql/Queries/AdminContact.ts` | Defines GET_ADMIN_ANALYTICS, GET_ALL_INSTRUCTORS |
+| `Frontend/src/graphql/queries/AdminContact.ts` | Defines GET_ADMIN_ANALYTICS, GET_ALL_INSTRUCTORS |
 | `Frontend/src/types/AdminContact.ts` | FilterType, AnalyticsFilterInput, AdminAnalytics, graph types, Instructor |
 | `server/src/graphql/typeDefs/AdminOverallAnalyticsTypes.js` | FilterType, AnalyticsFilterInput, AdminAnalytics, GraphData, OverallStats, Instructor, getAdminAnalytics, getAllInstructors |
 | `server/src/graphql/resolvers/AdminAnalytics.resolver.js` | getAdminAnalytics (stats + graph), getAllInstructors (list for dropdown) |

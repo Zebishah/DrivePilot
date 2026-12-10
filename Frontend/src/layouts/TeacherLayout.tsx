@@ -24,7 +24,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { FaUserGraduate } from "react-icons/fa6";
 import { useQuery } from "@apollo/client";
-import { GET_ALL_STUDENTS } from "../graphql/Queries/StudentQueries";
+import { GET_ALL_STUDENTS } from "../graphql/queries/StudentQueries";
 import { GET_TEACHER_PROFILE } from "../graphql/mutations/profile";
 import { ConversationType, MessageType, UserType } from "../types/chatTypes";
 import { getSocket, initSocket } from "../utils/socket";

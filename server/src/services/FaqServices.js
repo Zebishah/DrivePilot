@@ -1,4 +1,4 @@
-const { FaqModel } = require("../models/FAQ's");
+const { FaqModel } = require("../models/faq.model");
 
 class FaqService {
   async createFaq(question, answer, adminId) {

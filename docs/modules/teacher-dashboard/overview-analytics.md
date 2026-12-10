@@ -10,19 +10,19 @@ This screen is the instructor’s analytics dashboard. It shows platform-facing 
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/components/InstructorComponent/InstructorAnalytics/InstructorAnalyticsDashboard.tsx` | Main overview screen | Defines inline `GET_INSTRUCTOR_ANALYTICS`; uses `useAuth` for `user.id`; renders stats cards, last student, overview availability, and map. |
-| `Frontend/src/components/InstructorComponent/InstructorAnalytics/StatsCard.tsx` | Reusable metric card | Pure UI for top stat blocks. |
-| `Frontend/src/components/InstructorComponent/InstructorAnalytics/LastTrainedStudent.tsx` | Recent-student summary card | Displays last booking student info and lesson metadata. |
-| `Frontend/src/components/InstructorComponent/InstructorAnalytics/AvailabilityCalendar.tsx` | Overview calendar widget | Uses teacher availability GraphQL to show availability distribution inside overview. |
-| `Frontend/src/components/InstructorComponent/InstructorAnalytics/InstructorMap.tsx` | Map display | Uses instructor address from analytics payload. |
-| `Frontend/src/components/InstructorComponent/InstructorAnalytics/ProgressMetric.tsx` | Percentage/stat cards | Used for attendance, cancellation, and average-lessons metrics. |
-| `Frontend/src/components/InstructorComponent/common/LoadingSpinner.tsx` | Loading state | Used while analytics query is in flight. |
+| `Frontend/src/components/instructor/analytics/InstructorAnalyticsDashboard.tsx` | Main overview screen | Defines inline `GET_INSTRUCTOR_ANALYTICS`; uses `useAuth` for `user.id`; renders stats cards, last student, overview availability, and map. |
+| `Frontend/src/components/instructor/analytics/StatsCard.tsx` | Reusable metric card | Pure UI for top stat blocks. |
+| `Frontend/src/components/instructor/analytics/LastTrainedStudent.tsx` | Recent-student summary card | Displays last booking student info and lesson metadata. |
+| `Frontend/src/components/instructor/analytics/AvailabilityCalendar.tsx` | Overview calendar widget | Uses teacher availability GraphQL to show availability distribution inside overview. |
+| `Frontend/src/components/instructor/analytics/InstructorMap.tsx` | Map display | Uses instructor address from analytics payload. |
+| `Frontend/src/components/instructor/analytics/ProgressMetric.tsx` | Percentage/stat cards | Used for attendance, cancellation, and average-lessons metrics. |
+| `Frontend/src/components/instructor/common/LoadingSpinner.tsx` | Loading state | Used while analytics query is in flight. |
 
 ## Frontend GraphQL
 
 ### `GET_INSTRUCTOR_ANALYTICS`
 
-- File: `Frontend/src/components/InstructorComponent/InstructorAnalytics/InstructorAnalyticsDashboard.tsx`
+- File: `Frontend/src/components/instructor/analytics/InstructorAnalyticsDashboard.tsx`
 - Query field: `getInstructorAnalytics(instructorId: ID!)`
 - Variables:
   - `instructorId` from `useAuth().user.id`
@@ -38,7 +38,7 @@ This screen is the instructor’s analytics dashboard. It shows platform-facing 
 
 ### Availability summary dependency
 
-- File: `Frontend/src/components/InstructorComponent/InstructorAnalytics/AvailabilityCalendar.tsx`
+- File: `Frontend/src/components/instructor/analytics/AvailabilityCalendar.tsx`
 - Uses:
   - `GET_TEACHER_AVAILABILITY`
   - `ADD_AVAILABILITY_SLOT`

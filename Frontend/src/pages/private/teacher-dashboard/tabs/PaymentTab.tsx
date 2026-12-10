@@ -44,7 +44,7 @@ import {
 import {
   GET_INSTRUCTOR_TRANSACTIONS,
   GET_INSTRUCTOR_TRANSACTION_STATS,
-} from "../../../../graphql/Queries/transactionQueries";
+} from "../../../../graphql/queries/transactionQueries";
 
 type OnboardingStatus =
   | "not_started"

@@ -46,8 +46,8 @@ import {
 dayjs.extend(advancedFormat);
 dayjs.extend(utc);
 dayjs.extend(timezone);
-import { BackButton } from "../../../components/InstructorComponent/common/BackButton";
-import { getSlotDurationInHours } from "../../../components/StudentComponents/GetSlotDurationInHours";
+import { BackButton } from "../../../components/instructor/common/BackButton";
+import { getSlotDurationInHours } from "../../../components/student/GetSlotDurationInHours";
 import { Slot } from "../../../types/Bookings";
 
 const SLOT_BUSINESS_TIMEZONE =

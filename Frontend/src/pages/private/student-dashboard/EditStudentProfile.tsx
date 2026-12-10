@@ -36,7 +36,7 @@ import { EditIcon } from "lucide-react";
 import { useFileUpload } from "../../../hooks/useUploadURL";
 import { useAuth } from "../../../context/AuthContext";
 import { GET_STUDENT_PROFILE } from "../../../graphql/mutations/studentProfile";
-import { BackButton } from "../../../components/InstructorComponent/common/BackButton";
+import { BackButton } from "../../../components/instructor/common/BackButton";
 // Define the interfaces for the data
 interface ProfileData {
   firstName: string;
