@@ -130,6 +130,7 @@ const SignUp: React.FC = () => {
           );
         }
       }
+      toast.success("Account created. Verify your email to continue.", { id: "auth-signup" });
       nav("/auth/verify-email", { state: { email: authData.signUp.user.email } });
     } catch (error: unknown) {
       setFormError(

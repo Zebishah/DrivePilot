@@ -17,11 +17,16 @@ const AppContent: React.FC = () => {
       <ThemeProvider theme={theme}>
         <Provider store={store}>
           <Toaster
+            position="top-right"
             toastOptions={{
+              duration: 4000,
               style: {
                 background: "var(--ws-elevated, #ffffff)",
                 color: "var(--ws-ink, #111827)",
                 border: "1px solid var(--ws-border, #e2e8f0)",
+                borderRadius: "12px",
+                padding: "12px 16px",
+                maxWidth: "min(420px, calc(100vw - 32px))",
               },
             }}
           />
