@@ -69,4 +69,24 @@ jobs:
       - name: Run TypeScript check
         run: pnpm run type-check
       - name: Build production bundle
+        env:
+          VITE_APP_ENCRYPTION_KEY: ci-only-public-client-key
+          VITE_APP_BACKEND_URL: http://127.0.0.1:3002/graphql
+          VITE_APP_AUTH_URL: http://127.0.0.1:3002/
+          VITE_API_URL: http://127.0.0.1:3002
         run: pnpm run build
+      - name: Smoke test production signup in Chrome
+        run: |
+          pnpm exec vite preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/drivepilot-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/auth/signup > /dev/null; then break; fi
+            sleep 1
+          done
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --enable-logging=stderr --virtual-time-budget=10000 --dump-dom http://127.0.0.1:4173/auth/signup > /tmp/drivepilot-signup.html 2> /tmp/drivepilot-chrome.log
+          if ! grep -q 'Create your account' /tmp/drivepilot-signup.html || ! grep -q 'Show password' /tmp/drivepilot-signup.html || ! grep -q 'Show confirm password' /tmp/drivepilot-signup.html; then
+            cat /tmp/drivepilot-chrome.log
+            echo 'Signup failed to render expected form and visibility controls'
+            exit 1
+          fi
