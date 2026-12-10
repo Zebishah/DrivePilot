@@ -5,6 +5,7 @@ import SuperAdminRoute from "./SuperAdminRoutes";
 import RouteLoadingFallback from "../components/loaders/RouteLoadingFallback";
 import RouteErrorBoundary from "../components/common/RouteErrorBoundary";
 import ApplicationAppearance from "../themes/ApplicationAppearance";
+import SignUp from "../pages/public/auth/SignUp";
 
 function lazyPage(loader: () => Promise<{ default: ComponentType }>) {
   const Page = lazy(loader);
@@ -57,7 +58,7 @@ const router = createBrowserRouter([
       },
       {
         path: "signup/:token",
-        element: lazyPage(() => import("../pages/public/auth/SignUp")),
+        element: <RouteErrorBoundary><SignUp /></RouteErrorBoundary>,
       },
       {
         path: "/auth",
@@ -67,8 +68,8 @@ const router = createBrowserRouter([
             element: lazyPage(() => import("../pages/public/auth/SignIn")),
           },
           {
-            path: "signup/",
-            element: lazyPage(() => import("../pages/public/auth/SignUp")),
+            path: "signup",
+            element: <RouteErrorBoundary><SignUp /></RouteErrorBoundary>,
           },
           {
             path: "forgot-password",

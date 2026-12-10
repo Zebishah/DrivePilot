@@ -67,7 +67,7 @@ const SignUp: React.FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
   const [updateSignupLinkStatus] = useMutation(UPDATE_SIGNUP_LINK_STATUS);
   const [signUp, { loading }] = useMutation(SIGN_UP_MUTATION);
-  const { data } = useQuery(GET_SIGNUP_TOKEN_DETAILS, {
+  const { data, loading: inviteLoading, error: inviteError } = useQuery(GET_SIGNUP_TOKEN_DETAILS, {
     skip: !token,
     variables: { token: token || "" },
   });
@@ -90,17 +90,17 @@ const SignUp: React.FC = () => {
   });
 
   useEffect(() => {
-    if (token && data?.getSignupTokenDetails) {
-      if (data.getSignupTokenDetails.pending === true)
-        setValue("firstName", data.getSignupTokenDetails.firstName);
-      setValue("lastName", data.getSignupTokenDetails.lastName);
-      setValue("email", data.getSignupTokenDetails.email);
-      setLinkID(data.getSignupTokenDetails.id);
+    const invitation = data?.getSignupTokenDetails;
+    if (token && invitation?.pending === true) {
+      setValue("firstName", invitation.firstName ?? "");
+      setValue("lastName", invitation.lastName ?? "");
+      setValue("email", invitation.email ?? "");
+      setLinkID(invitation.id);
     }
   }, [data, setValue, token]);
 
   const onSubmit = async (values: SignUpFormValues) => {
-    if (isSubmitting) return;
+    if (isSubmitting || (token && (inviteLoading || inviteError || !data?.getSignupTokenDetails?.pending))) return;
     setFormError(null);
     setIsSubmitting(true);
     try {
@@ -186,6 +186,8 @@ const SignUp: React.FC = () => {
             // boxSizing: "content-box" // Ensures padding doesn't affect width
           }}
         >
+          {token && inviteLoading && <Alert severity="info" role="status">Checking your invitation…</Alert>}
+          {token && !inviteLoading && (inviteError || !data?.getSignupTokenDetails?.pending) && <Alert severity="error">This invitation is unavailable. Request a fresh invitation or <Link to="/auth/signup">create a new account</Link>.</Alert>}
           {formError && (
             <Alert severity="error" sx={{ mb: 2 }}>
               {formError}
@@ -266,6 +268,7 @@ const SignUp: React.FC = () => {
                 placeholder="Password"
                 type={showPassword ? "text" : "password"}
                 id="password"
+                autoComplete="new-password"
                 error={!!errors.password}
                 helperText={errors.password?.message}
                 InputProps={{
@@ -274,7 +277,8 @@ const SignUp: React.FC = () => {
                       <IconButton
                         onClick={() => setShowPassword(!showPassword)}
                         edge="end"
-                        aria-label="toggle password visibility"
+                        type="button"
+                        aria-label={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? (
                           <EyeOff size={20} />
@@ -303,6 +307,7 @@ const SignUp: React.FC = () => {
                 placeholder="Confirm Password"
                 type={showConfirmPassword ? "text" : "password"}
                 id="confirmPassword"
+                autoComplete="new-password"
                 error={!!errors.confirmPassword}
                 helperText={errors.confirmPassword?.message}
                 InputProps={{
@@ -313,7 +318,8 @@ const SignUp: React.FC = () => {
                           setShowConfirmPassword(!showConfirmPassword)
                         }
                         edge="end"
-                        aria-label="toggle confirm password visibility"
+                        type="button"
+                        aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
                       >
                         {showConfirmPassword ? (
                           <EyeOff size={20} />
@@ -361,7 +367,7 @@ const SignUp: React.FC = () => {
             type="submit"
             fullWidth
             variant="contained"
-            disabled={isSubmitting || loading}
+            disabled={isSubmitting || loading || Boolean(token && (inviteLoading || inviteError || !data?.getSignupTokenDetails?.pending))}
             sx={{
               mt: 1,
               mb: 1,

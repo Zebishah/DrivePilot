@@ -14,6 +14,11 @@ export default class RouteErrorBoundary extends React.Component<
     return { hasError: true };
   }
 
+  componentDidCatch(error: Error, info: React.ErrorInfo) {
+    // Record the exception type and component stack, without form values or URLs.
+    console.error("DrivePilot route render failed", error.name, info.componentStack);
+  }
+
   render() {
     if (!this.state.hasError) return this.props.children;
 
