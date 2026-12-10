@@ -4340,6 +4340,8 @@ button.dsp-overview__stat {
 .dsp-auth-form-shell .MuiTextField-root .MuiInputBase-root:hover { border-color: var(--ws-primary, #A78BFA); }
 .dsp-auth-form-shell .MuiTextField-root .MuiInputBase-root.Mui-focused { border-color: var(--ws-primary, #7C3AED); box-shadow: 0 0 0 4px rgba(var(--ws-accent-rgb, 124,58,237), .12); }
 .dsp-auth-form-shell .MuiTextField-root .MuiInputBase-input { padding: .85rem .95rem !important; color: var(--dsp-ink); font-size: .84rem; }
+.dsp-auth-form-shell .dsp-instructor-description textarea.MuiInputBase-input { padding: 0 !important; }
+.dsp-auth-form-shell .dsp-instructor-description textarea:focus-visible { outline: none; }
 .dsp-auth-form-shell .MuiTextField-root .MuiInputBase-input:-webkit-autofill { -webkit-text-fill-color: var(--dsp-ink); -webkit-box-shadow: 0 0 0 1000px var(--ws-border, #FFF) inset; box-shadow: 0 0 0 1000px var(--ws-border, #FFF) inset; border-radius: 0; }
 .dsp-auth-form-shell .MuiTextField-root .MuiInputAdornment-root { flex: 0 0 auto; margin-right: .35rem; }
 .dsp-auth-form-shell .MuiTextField-root .MuiInputAdornment-root .MuiIconButton-root { margin: 0; padding: .45rem; }
@@ -4348,7 +4350,7 @@ button.dsp-overview__stat {
 .dsp-auth-form-shell .MuiButton-contained:hover { background: linear-gradient(135deg, var(--ws-primary, #6D28D9), var(--ws-primary, #DB2777)); box-shadow: 0 14px 28px rgba(var(--ws-accent-rgb, 124,58,237), .24); }
 .dsp-auth-form-shell .MuiButton-contained:disabled { color: var(--ws-muted, #4F6874); background: var(--ws-primary-soft, #C4B5FD); }
 .dsp-auth-form-shell a { color: var(--ws-primary-ink, #6D28D9); font-weight: 650; }
-.dsp-auth-social { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; margin: 1rem 0 1.35rem; }
+.dsp-auth-social { display: grid; grid-template-columns: 1fr; margin: 1rem 0 1.35rem; }
 .dsp-auth-social a { display: flex; min-height: 46px; align-items: center; justify-content: center; gap: .55rem; padding: .6rem .7rem; border: 1px solid var(--ws-border, #CBD5E1); border-radius: 12px; color: var(--ws-ink, #334155); background: var(--ws-surface, #FFF); font-size: .75rem; font-weight: 650; text-decoration: none; transition: .16s ease; }
 .dsp-auth-social a:hover { border-color: var(--ws-primary, #A78BFA); color: var(--ws-primary-ink, #6D28D9); background: var(--ws-surface, #FAF5FF); transform: translateY(-1px); }
 .dsp-auth-social img { width: 18px; height: 18px; object-fit: contain; }
