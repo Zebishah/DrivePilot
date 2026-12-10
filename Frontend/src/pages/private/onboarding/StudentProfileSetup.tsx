@@ -59,7 +59,7 @@ type DocumentFile = {
 };
 const StudentProfileSetup = () => {
   const { user, markUserProfileComplete } = useAuth();
-  const { uploadFile } = useFileUpload();
+  const { uploadFile } = useFileUpload({ viaBackend: true });
   const navigate = useNavigate();
   const [activeStep, setActiveStep] = useState(0);
 
@@ -84,6 +84,8 @@ const StudentProfileSetup = () => {
   const [setupProfile] = useMutation(SETUP_STUDENT_PROFILE);
 
   const [loading, setLoading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  const [uploadProgress, setUploadProgress] = useState("");
   const [documentFiles, setDocumentFiles] = useState<{
     [key in DocumentType]?: DocumentFile;
   }>({});
@@ -93,6 +95,8 @@ const StudentProfileSetup = () => {
   >([]);
 
   const handleNext = async (data) => {
+    if (loading) return;
+    setUploadError("");
     if (activeStep === steps.length - 1) {
       try {
         setLoading(true);
@@ -105,21 +109,16 @@ const StudentProfileSetup = () => {
 
         const filesToUpload = Object.values(documentFiles);
 
-        const uploadResults = await Promise.all(
-          filesToUpload.map(({ file }) =>
-            uploadFile(file, user?.id, user?.role)
-          )
-        );
-
-        if (uploadResults.some((result) => !result.success)) {
-          throw new Error("Some files failed to upload");
+        const documents: Array<{ status: string; documentType: DocumentType; documentUrl: string }> = [];
+        for (const doc of filesToUpload) {
+          setUploadProgress(`Uploading document ${documents.length + 1} of ${filesToUpload.length}: ${doc.documentType}…`);
+          const result = await uploadFile(doc.file, user?.id, user?.role);
+          if (!result.success || !result.fileUrl) {
+            throw new Error(`${doc.documentType}: ${result.message || "Upload failed. Please try again."}`);
+          }
+          documents.push({ status: "pending", documentType: doc.documentType, documentUrl: result.fileUrl });
         }
-
-        const documents = filesToUpload.map((doc, index) => ({
-          status: "pending",
-          documentType: doc.documentType,
-          documentUrl: uploadResults[index].fileUrl,
-        }));
+        setUploadProgress("Saving your profile…");
 
         // Update the documents field with actual URLs
         setValue("documents", documents, { shouldValidate: true });
@@ -145,10 +144,12 @@ const StudentProfileSetup = () => {
         toast.success("Profile setup successfully");
         navigate("/student-dashboard/overview");
       } catch (error) {
+        setUploadError(error instanceof Error ? error.message : "Profile setup could not be completed. Please try again.");
         toast.error(
           `Profile setup failed: ${error instanceof Error ? error.message : "Please try again."}`
         );
       } finally {
+        setUploadProgress("");
         setLoading(false);
       }
     } else {
@@ -567,6 +568,8 @@ const StudentProfileSetup = () => {
   const renderFinishSetup = () => (
     <Box sx={{ mt: 4 }}>
       <Typography variant="h6">You’re ready to learn</Typography>
+      {uploadError && <Alert severity="error" sx={{ mt: 2 }}>{uploadError} Your selected documents are still available for retry.</Alert>}
+      {loading && uploadProgress && <Alert severity="info" role="status" sx={{ mt: 2 }}>{uploadProgress}</Alert>}
       <Typography variant="body1" sx={{ mt: 2 }}>
         Your profile information and documents are ready to submit.
         Payments are handled securely in your student dashboard when you book

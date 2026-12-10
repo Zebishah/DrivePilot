@@ -15,9 +15,9 @@ const ALLOWED_UPLOAD_MIME_TYPES = new Set([
   "image/webp",
 ]);
 
-export const useFileUpload = () => {
+export const useFileUpload = ({ viaBackend = false } = {}) => {
   const [generateUploadUrl, { loading }] = useMutation(GENERATE_UPLOAD_URL);
-  const { user } = useAuth();
+  const { user, token } = useAuth();
 
   const uploadFile = async (
     file: File,
@@ -40,6 +40,24 @@ export const useFileUpload = () => {
     }
 
     try {
+      if (viaBackend) {
+        if (!token) return { success: false, message: "Your session has expired. Please sign in again." };
+        const base = new URL(import.meta.env.VITE_APP_BACKEND_URL, window.location.origin);
+        base.pathname = base.pathname.replace(/\/graphql\/?$/, "").replace(/\/$/, "") + "/onboarding/documents";
+        base.search = "";
+        base.hash = "";
+        const response = await fetch(base.toString(), {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": file.type },
+          body: file,
+          signal: AbortSignal.timeout(60_000),
+        });
+        const result = await response.json().catch(() => null);
+        if (!response.ok || !result?.fileUrl) {
+          return { success: false, message: typeof result?.message === "string" ? result.message : "The document upload service is unavailable. Please try again." };
+        }
+        return { success: true, fileUrl: result.fileUrl };
+      }
       // Step 1: Get pre-signed URL from backend
       const { data } = await generateUploadUrl({
         variables: {
@@ -61,17 +79,20 @@ export const useFileUpload = () => {
       const uploadResponse = await fetch(uploadUrl, {
         method: "PUT",
         body: file,
+        signal: AbortSignal.timeout(60_000),
         headers: {
           "Content-Type": file.type,
         },
       });
 
       if (!uploadResponse.ok) {
-        throw new Error("File upload failed");
+        throw new Error(uploadResponse.status === 403 ? "Document storage rejected the upload. Please retry or contact support." : "Document storage could not complete the upload. Please retry.");
       }
       return { success: true, fileUrl };
     } catch (error) {
-      return { success: false, message: (error as Error).message };
+      if (error instanceof Error && ["AbortError", "TimeoutError"].includes(error.name)) return { success: false, message: "The upload timed out. Please try again." };
+      if (error instanceof TypeError) return { success: false, message: "Could not connect to document storage. Check your connection and retry." };
+      return { success: false, message: error instanceof Error ? error.message : "Document upload failed. Please try again." };
     }
   };
 

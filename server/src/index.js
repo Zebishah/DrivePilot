@@ -146,6 +146,7 @@ function initializeApi() {
 
   app.use(passport.initialize());
   app.use(authRoutes);
+  app.use("/onboarding/documents", require("./routes/onboardingDocuments.routes"));
   app.use(assistantRoutes);
 
   const rateLimitedGraphQLOperations = new Set([

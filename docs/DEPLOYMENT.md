@@ -298,7 +298,7 @@ translate that stored URL into a short-lived signed `GET` URL for authorized
 document queries and refund attachments. Keep the bucket private; do not turn
 it public to hide this limitation.
 
-For browser upload, configure S3 CORS with only the actual origins and
+Student and instructor onboarding uploads now use an authenticated, size-limited API endpoint at `/onboarding/documents`, so these uploads do not require browser-to-S3 CORS. The backend still requires valid AWS credentials, bucket/region and `s3:PutObject` on its private document prefixes. Keep direct-upload CORS for other existing features. For browser upload, configure S3 CORS with only the actual origins and
 methods:
 
 ```json

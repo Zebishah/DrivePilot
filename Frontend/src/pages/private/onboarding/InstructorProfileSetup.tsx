@@ -88,7 +88,7 @@ const InstructorProfileSetup: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
   const { user, markUserProfileComplete } = useAuth();
   const navigate = useNavigate();
-  const { uploadFile } = useFileUpload();
+  const { uploadFile } = useFileUpload({ viaBackend: true });
 
   const {
     control,
@@ -190,8 +190,12 @@ const InstructorProfileSetup: React.FC = () => {
   };
 
   const [loading, setLoading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  const [uploadProgress, setUploadProgress] = useState("");
 
   const handleNext = async (data) => {
+    if (loading) return;
+    setUploadError("");
     const { email, ...mutationData } = data;
     void email;
 
@@ -235,23 +239,14 @@ const InstructorProfileSetup: React.FC = () => {
         }
 
         // Upload all files and collect their URLs
-        const documentUploads = await Promise.all(
-          selectedFiles.map(async (file) => {
-            const uploadResult = await uploadFile(
-              file.file,
-              user?.id,
-              user?.role
-            );
-            if (!uploadResult.success) {
-              throw new Error(`File upload failed: ${uploadResult.message}`);
-            }
-            return {
-              documentType: file.documentType,
-              documentUrl: uploadResult.fileUrl,
-              status: "pending",
-            };
-          })
-        );
+        const documentUploads: Array<{ documentType: string; documentUrl: string; status: string }> = [];
+        for (const doc of selectedFiles) {
+          setUploadProgress(`Uploading document ${documentUploads.length + 1} of ${selectedFiles.length}: ${doc.documentType}…`);
+          const result = await uploadFile(doc.file, user?.id, user?.role);
+          if (!result.success || !result.fileUrl) throw new Error(`${doc.documentType}: ${result.message || "Upload failed. Please try again."}`);
+          documentUploads.push({ documentType: doc.documentType, documentUrl: result.fileUrl, status: "pending" });
+        }
+        setUploadProgress("Saving your profile…");
 
         // Prepare the final data for the mutation
         const { optionalDocuments, ...filteredData } = mutationData;
@@ -278,10 +273,12 @@ const InstructorProfileSetup: React.FC = () => {
         toast.success("Profile setup successfully");
         navigate("/teacher-dashboard/overview");
       } catch (err) {
+        setUploadError(err instanceof Error ? err.message : "Profile setup could not be completed. Please try again.");
         toast.error(
           `Profile setup failed: ${err instanceof Error ? err.message : "Please try again."}`
         );
       } finally {
+        setUploadProgress("");
         setLoading(false); // Stop loading
       }
     } else {
@@ -1120,6 +1117,8 @@ const InstructorProfileSetup: React.FC = () => {
       <Typography variant="h6" sx={{ mb: 1 }}>
         Your profile is ready to submit
       </Typography>
+      {uploadError && <Alert severity="error" sx={{ mt: 2 }}>{uploadError} Your selected documents are still available for retry.</Alert>}
+      {loading && uploadProgress && <Alert severity="info" role="status" sx={{ mt: 2 }}>{uploadProgress}</Alert>}
       <Typography variant="body1" color="text.secondary">
         Submit your details and documents for review. Once approved, you can
         finish payment and payout setup from your instructor dashboard.

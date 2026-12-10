@@ -23,6 +23,7 @@ const authMiddleware = async (req) => {
         email: account.email,
         role: account.role,
         isDemo: Boolean(account.isDemo),
+        isUserVerified: Boolean(account.isUserVerified),
       },
     };
   } catch (err) {
