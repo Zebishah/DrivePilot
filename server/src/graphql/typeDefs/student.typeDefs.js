@@ -213,7 +213,22 @@ const studentTypeDefs = gql`
     lessonHoursLeft: String
   }
 
+  type StudentDocumentSummary {
+    id: ID!
+    documentType: String!
+    status: String!
+    uploadedAt: String
+  }
+
+  type StudentDocumentAccess {
+    id: ID!
+    url: String!
+    isImage: Boolean!
+  }
+
   extend type Query {
+    myStudentDocuments: [StudentDocumentSummary!]!
+    myStudentDocumentAccess(documentId: ID!): StudentDocumentAccess!
     me: User
     studentProfile: StudentProfile
     getStudentLessonHours(studentId: ID!): StudentHoursInfo!

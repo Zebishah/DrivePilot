@@ -16,6 +16,7 @@ import {
   Heart,
   Bell,
   History,
+  FileText,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -264,6 +265,7 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
       path: "/student-dashboard/settings",
       section: "Account",
     },
+    { text: "My Documents", icon: FileText, path: "/student-dashboard/documents", section: "Account" },
     {
       text: "Payment History",
       icon: CreditCard,

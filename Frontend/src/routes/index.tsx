@@ -168,6 +168,10 @@ const router = createBrowserRouter([
             ),
           },
           {
+            path: "documents",
+            element: lazyPage(() => import("../pages/private/student-dashboard/StudentDocumentsPage")),
+          },
+          {
             path: "payment-history",
             element: lazyPage(
               () =>

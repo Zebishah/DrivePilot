@@ -79,3 +79,7 @@ This feature covers the student’s personal profile view/edit flow and the less
 - Address entry uses external suggestion services from the frontend; the backend ultimately stores normalized profile fields on `User.Student`.
 - Student payment-method state exists in the model, but this settings module does not expose full saved-card management as a standalone settings feature.
 - Booking history shown from the settings area overlaps conceptually with the booked-lessons feature; use this doc for profile/edit wiring, not for payment/booking-state business rules.
+
+## My Documents
+
+Students can open **Account → My Documents** or the link in Profile Setting. The page lists their own uploaded documents, review status and upload date. Opening a file requests a fresh, short-lived signed S3 URL; no public bucket access is required. Document access is restricted to the authenticated student's own stored S3 prefix. Older records with an invalid or foreign storage URL display an unavailable message rather than exposing the object. The page is read-only; existing review and upload workflows are unchanged.

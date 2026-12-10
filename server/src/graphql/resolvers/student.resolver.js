@@ -10,8 +10,11 @@ const {
   requireStudentDataAccess,
   requireRole,
 } = require("../../utils/authorization");
+const { listStudentDocuments, openStudentDocument } = require("../../services/studentDocumentService");
 const studentResolver = {
   Query: {
+    myStudentDocuments: (_, __, { user }) => listStudentDocuments(user),
+    myStudentDocumentAccess: (_, { documentId }, { user }) => openStudentDocument(user, documentId),
     studentProfile: async (_, __, { user }) => {
       if (!user) {
         throw new AuthenticationError("Not authenticated");

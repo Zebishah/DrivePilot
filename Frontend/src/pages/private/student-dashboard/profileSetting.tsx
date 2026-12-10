@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   CreditCard,
   Edit3,
+  FileText,
   Languages,
   Mail,
   MapPin,
@@ -213,7 +214,7 @@ export default function StudentProfileSetting() {
 
         <section className="dsp-profile-card dsp-profile-card--summary">
           <div className="dsp-profile-card__header"><div><span className="dsp-profile-eyebrow">Account snapshot</span><h2>Your account</h2><p>A quick view of what is currently on your profile.</p></div><span className="dsp-profile-card__header-icon dsp-profile-card__header-icon--blue"><CreditCard size={18} /></span></div>
-          <div className="dsp-profile-summary-grid"><div><span>Account type</span><strong>Student</strong></div><div><span>Documents</span><strong>{documents.length}</strong></div><div><span>Profile status</span><strong>{completion.percent === 100 ? "Ready" : "In progress"}</strong></div></div>
+          <div className="dsp-profile-summary-grid"><div><span>Account type</span><strong>Student</strong></div><div><span>Documents</span><strong>{documents.length}</strong><Link className="dsp-profile-inline-link" to="/student-dashboard/documents">View documents <ArrowUpRight size={14} /></Link></div><div><span>Profile status</span><strong>{completion.percent === 100 ? "Ready" : "In progress"}</strong></div></div>
         </section>
 
         <section className="dsp-profile-card dsp-profile-card--actions">
@@ -222,6 +223,7 @@ export default function StudentProfileSetting() {
             <QuickAction to="/student-dashboard/search" title="Find an instructor" description="Explore verified profiles" icon={Search} tone="is-violet" />
             <QuickAction to="/student-dashboard/book" title="Booked lessons" description="Review your schedule" icon={BookOpenCheck} tone="is-blue" />
             <QuickAction to="/student-dashboard/chat" title="Open messages" description="Talk with your instructor" icon={MessageCircle} tone="is-pink" />
+            <QuickAction to="/student-dashboard/documents" title="My documents" description="View your uploaded documents" icon={FileText} tone="is-blue" />
             <QuickAction to="/student-dashboard/payment-history" title="Payment history" description="Review your payments" icon={CreditCard} tone="is-green" />
           </div>
         </section>
