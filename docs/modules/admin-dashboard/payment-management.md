@@ -22,7 +22,7 @@ This module is the admin financial console. It has two parts:
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/admin-dashboard/AdminTransactionsPage.tsx` | Main route page | Uses `GET_ADMIN_TRANSACTIONS_WITH_PARTIES`, `GET_ADMIN_TRANSACTIONS_COUNT`, `GET_ADMIN_TRANSACTION_STATS`; contains the internal `CommissionManagementTab` that uses `GET_PLATFORM_COMMISSION_SETTINGS` and `UPDATE_PLATFORM_COMMISSION_SETTINGS`. |
-| `Frontend/src/graphql/Queries/transactionQueries.ts` | Shared transaction GraphQL | Defines all admin, student, and instructor transaction queries; admin page uses only the admin/commission subset. |
+| `Frontend/src/graphql/queries/transactionQueries.ts` | Shared transaction GraphQL | Defines all admin, student, and instructor transaction queries; admin page uses only the admin/commission subset. |
 
 ## Frontend GraphQL used by admin page
 

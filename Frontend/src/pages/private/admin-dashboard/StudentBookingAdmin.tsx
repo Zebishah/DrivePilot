@@ -13,7 +13,7 @@ import {
   StudentBooking,
   UpdateBookingStatusInput,
 } from "../../../types/AdminBookingShowcase";
-import { GET_ALL_STUDENT_BOOKINGS } from "../../../graphql/Queries/AdminBookingShowcase";
+import { GET_ALL_STUDENT_BOOKINGS } from "../../../graphql/queries/AdminBookingShowcase";
 import {
   CANCEL_BOOKING_ADMIN,
   UPDATE_BOOKING_STATUS,

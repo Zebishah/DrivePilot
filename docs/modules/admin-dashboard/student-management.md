@@ -22,14 +22,14 @@ This module lets admins browse students, filter them by admin-facing attributes,
 | `Frontend/src/components/admin/StudentCard.tsx` | Student card/list item | Displays summary data and selection control. |
 | `Frontend/src/components/admin/StudentDetailModal.tsx` | Detail modal | Shows expanded student information. |
 | `Frontend/src/components/admin/StudentDeleteConfirmationModal.tsx` | Delete confirmation dialog | Used for bulk delete confirmation. |
-| `Frontend/src/graphql/Queries/StudentQueries.ts` | GraphQL operations | Defines `GET_ALL_STUDENTS_ADMIN` and `DELETE_STUDENTS`. |
+| `Frontend/src/graphql/queries/StudentQueries.ts` | GraphQL operations | Defines `GET_ALL_STUDENTS_ADMIN` and `DELETE_STUDENTS`. |
 | `Frontend/src/types/Student.ts` | TS interfaces | Defines `StudentDetail` and `StudentFilterOptions`. |
 
 ## Frontend GraphQL
 
 ### `GET_ALL_STUDENTS_ADMIN`
 
-- File: `Frontend/src/graphql/Queries/StudentQueries.ts`
+- File: `Frontend/src/graphql/queries/StudentQueries.ts`
 - Query field: `allStudentsWithLessonStats`
 - Returns:
   - student profile basics
@@ -40,7 +40,7 @@ This module lets admins browse students, filter them by admin-facing attributes,
 
 ### `DELETE_STUDENTS`
 
-- File: `Frontend/src/graphql/Queries/StudentQueries.ts`
+- File: `Frontend/src/graphql/queries/StudentQueries.ts`
 - Mutation field: `deleteStudents(studentIds: [ID!]!)`
 - Used by: `StudentManagement.tsx`
 

@@ -18,7 +18,7 @@ import FilterPopover from "../FilterPopover";
 import { Search, X, Heart, GitCompareArrows } from "lucide-react";
 
 import InstructorsListSkeleton from "../loaders/InstructorsListSkeleton";
-import { GET_FAVORITE_INSTRUCTORS } from "../../graphql/Queries/productCapabilities";
+import { GET_FAVORITE_INSTRUCTORS } from "../../graphql/queries/productCapabilities";
 import { gql } from "@apollo/client";
 
 const SAVE_INSTRUCTOR = gql`

@@ -7,7 +7,7 @@ import {
   GET_REVIEW_BY_LESSON_SLOT,
   GET_STUDENT_REVIEWS,
   UPDATE_REVIEW,
-} from "../graphql/Queries/ReviewQueries";
+} from "../graphql/queries/ReviewQueries";
 import { Review } from "../types/ReviewTypes";
 
 export const useInstructorReviews = (instructorId: string) => {

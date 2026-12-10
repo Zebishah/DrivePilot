@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { StudentBooking } from "../../types/Bookings";
 import { useAuth } from "../../context/AuthContext";
-import { GET_INSTRUCTOR_BOOKINGS_BY_ID } from "../../graphql/Queries/AdminBookingShowcase";
+import { GET_INSTRUCTOR_BOOKINGS_BY_ID } from "../../graphql/queries/AdminBookingShowcase";
 import { UPDATE_SLOT_STATUS } from "../../graphql/mutations/studentBooking";
 import { createPortal } from "react-dom";
 import {

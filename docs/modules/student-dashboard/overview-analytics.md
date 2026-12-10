@@ -18,16 +18,16 @@ This screen is the student home dashboard. It summarizes the student’s learnin
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/student-dashboard/studentOverview.tsx` | Main overview page | Calls dashboard stats, lesson list, and feedback queries; composes stat cards, table-like lesson list, CTA, and feedback modal flow. |
-| `Frontend/src/components/StudentComponents/StudentDashboard/LoadingCard.tsx` | Loading placeholder card | Used while dashboard stat blocks are loading. |
-| `Frontend/src/components/StudentComponents/StudentDashboard/CircularProgressDashboard.tsx` | Circular progress card UI | Used for dashboard metric visualisation where applicable. |
-| `Frontend/src/components/StudentComponents/StudentDashboard/FeedBackModal.tsx` | Feedback detail modal | Renders instructor note/feedback details selected from the overview. |
+| `Frontend/src/components/student/student-dashboard/LoadingCard.tsx` | Loading placeholder card | Used while dashboard stat blocks are loading. |
+| `Frontend/src/components/student/student-dashboard/CircularProgressDashboard.tsx` | Circular progress card UI | Used for dashboard metric visualisation where applicable. |
+| `Frontend/src/components/student/student-dashboard/FeedBackModal.tsx` | Feedback detail modal | Renders instructor note/feedback details selected from the overview. |
 | `Frontend/src/context/AuthContext.tsx` | Auth state | Supplies current student id for query variables. |
 
 ## Frontend GraphQL
 
 ### `GET_STUDENT_DASHBOARD_STATS`
 
-- File: `Frontend/src/graphql/Queries/StudentDashboard.ts`
+- File: `Frontend/src/graphql/queries/StudentDashboard.ts`
 - Query field: `getStudentDashboardStats(studentId: ID!)`
 - Returns:
   - `totalLessons`
@@ -41,7 +41,7 @@ This screen is the student home dashboard. It summarizes the student’s learnin
 
 ### `GET_STUDENT_LESSONS`
 
-- File: `Frontend/src/graphql/Queries/StudentDashboard.ts`
+- File: `Frontend/src/graphql/queries/StudentDashboard.ts`
 - Query field: `getStudentLesson(studentId: ID!)`
 - Returns lesson rows with:
   - `lessonId`
@@ -57,7 +57,7 @@ This screen is the student home dashboard. It summarizes the student’s learnin
 
 ### `GET_STUDENT_FEEDBACKS`
 
-- File: `Frontend/src/graphql/Queries/StudentDashboard.ts`
+- File: `Frontend/src/graphql/queries/StudentDashboard.ts`
 - Query field: `getStudentFeedbacks(studentId: ID!)`
 - Returns instructor feedback metadata and message content.
 - Used by: instructor-notes area and `FeedBackModal`.

@@ -46,7 +46,7 @@ The previous **Money Earned** card used a separate earnings value that could div
 
 ### File updated
 
-- `Frontend/src/components/InstructorComponent/InstructorAnalytics/InstructorAnalyticsDashboard.tsx`
+- `Frontend/src/components/instructor/analytics/InstructorAnalyticsDashboard.tsx`
 
 ### Result
 

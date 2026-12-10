@@ -17,8 +17,8 @@ This module lets instructors inspect their bookings and update slot status direc
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/components/InstructorComponent/StudentBookingWInst.tsx` | Main booking-management screen | Calls `GET_INSTRUCTOR_BOOKINGS_BY_ID` and `UPDATE_SLOT_STATUS`; contains confirmation modal, status dropdown, and detail modal. |
-| `Frontend/src/graphql/Queries/AdminBookingShowcase.ts` | Instructor booking query source | Defines `GET_INSTRUCTOR_BOOKINGS_BY_ID`. |
+| `Frontend/src/components/instructor/InstructorStudentBookings.tsx` | Main booking-management screen | Calls `GET_INSTRUCTOR_BOOKINGS_BY_ID` and `UPDATE_SLOT_STATUS`; contains confirmation modal, status dropdown, and detail modal. |
+| `Frontend/src/graphql/queries/AdminBookingShowcase.ts` | Instructor booking query source | Defines `GET_INSTRUCTOR_BOOKINGS_BY_ID`. |
 | `Frontend/src/graphql/mutations/studentBooking.ts` | Slot-status mutation source | Defines `UPDATE_SLOT_STATUS`. |
 | `Frontend/src/layouts/TeacherLayout.tsx` | Sidebar badge integration | Clears unseen booking count when this route is visited. |
 | `Frontend/src/utils/useBookingNotification.ts` | Notification hook | Drives unseen booking count and socket registration. |
@@ -27,7 +27,7 @@ This module lets instructors inspect their bookings and update slot status direc
 
 ### `GET_INSTRUCTOR_BOOKINGS_BY_ID`
 
-- File: `Frontend/src/graphql/Queries/AdminBookingShowcase.ts`
+- File: `Frontend/src/graphql/queries/AdminBookingShowcase.ts`
 - Query field: `getInstructorBookingsById(instructorId: ID!)`
 - Used by: `StudentBookingWInst.tsx`
 

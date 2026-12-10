@@ -11,7 +11,7 @@ import toast from "react-hot-toast";
 import {
   StudentBooking,
 } from "../../types/AdminBookingShowcase";
-import { GET_ALL_STUDENT_BOOKINGS } from "../../graphql/Queries/AdminBookingShowcase";
+import { GET_ALL_STUDENT_BOOKINGS } from "../../graphql/queries/AdminBookingShowcase";
 import { UPDATE_BOOKING_STATUS } from "../../graphql/mutations/AdminBookingsShowcase";
 import ConfirmationModal from "./ConfirmationModal";
 import { AdminModal } from "../admin/AdminModal";

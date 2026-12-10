@@ -1,7 +1,7 @@
 import React from "react";
 import { Star, GraduationCap, Car, Settings, Eye } from "lucide-react";
 import { Instructor } from "../../types/Instructor";
-import { StarRating } from "../StudentComponents/ReviewTab/RatingComponent";
+import { StarRating } from "../student/reviews/RatingComponent";
 
 interface InstructorCardProps {
   instructor: Instructor;

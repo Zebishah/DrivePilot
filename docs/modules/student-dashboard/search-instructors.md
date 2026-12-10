@@ -18,15 +18,15 @@ This feature covers student-side instructor discovery and the transition from br
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/student-dashboard/searchInstructor.tsx` | Route entry for search | Thin wrapper for the instructor-discovery UI. |
-| `Frontend/src/components/ProfessionalInstructor/InstructorInfo.tsx` | Main search/discovery implementation | Calls instructor public queries; manages filters, location, map/list rendering, and navigation to instructor detail. |
+| `Frontend/src/components/professional-instructors/InstructorInfo.tsx` | Main search/discovery implementation | Calls instructor public queries; manages filters, location, map/list rendering, and navigation to instructor detail. |
 | `Frontend/src/components/FilterPopover.tsx` | Filter UI | Collects radius, address, rating, gender, transmission, price, and date filters. |
 | `Frontend/src/components/AddressSearch.tsx` | Address search helper | Supports geocoded location input used by the filter flow. |
 | `Frontend/src/pages/public/OurInstructor.tsx` | Instructor detail route entry | Mounts instructor detail surface from the student route. |
-| `Frontend/src/components/InstructorComponent/PostSummary.tsx` | Instructor detail shell | Loads instructor profile, slots/packages, and review snippets. |
-| `Frontend/src/components/InstructorComponent/Availability.tsx` | Availability picker | Lets students inspect/select slots before booking. |
-| `Frontend/src/components/InstructorComponent/Summary.tsx` | Detail summary | Shows instructor info, pricing, and booking CTA context. |
-| `Frontend/src/components/InstructorComponent/BulkPackageCard.tsx` | Package display | Shows bulk lesson/package options where available. |
-| `Frontend/src/components/StudentComponents/InstructorReviews.tsx` | Student-facing reviews | Shows instructor review content on the detail page. |
+| `Frontend/src/components/instructor/PostSummary.tsx` | Instructor detail shell | Loads instructor profile, slots/packages, and review snippets. |
+| `Frontend/src/components/instructor/Availability.tsx` | Availability picker | Lets students inspect/select slots before booking. |
+| `Frontend/src/components/instructor/Summary.tsx` | Detail summary | Shows instructor info, pricing, and booking CTA context. |
+| `Frontend/src/components/instructor/BulkPackageCard.tsx` | Package display | Shows bulk lesson/package options where available. |
+| `Frontend/src/components/student/InstructorReviews.tsx` | Student-facing reviews | Shows instructor review content on the detail page. |
 
 ## Frontend GraphQL
 
@@ -42,7 +42,7 @@ This feature covers student-side instructor discovery and the transition from br
 
 ### Reviews
 
-- File: `Frontend/src/graphql/Queries/ReviewQueries.ts`
+- File: `Frontend/src/graphql/queries/ReviewQueries.ts`
 - Relevant operation:
   - `GET_INSTRUCTOR_REVIEWS`
 - Used by:

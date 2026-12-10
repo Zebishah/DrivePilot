@@ -17,7 +17,7 @@ import { StudentDetail, StudentFilterOptions } from "../../../types/Student";
 import {
   DELETE_STUDENTS,
   GET_ALL_STUDENTS_ADMIN,
-} from "../../../graphql/Queries/StudentQueries";
+} from "../../../graphql/queries/StudentQueries";
 import { StudentDetailModal } from "../../../components/admin/StudentDetailModal";
 
 export const StudentManagement: React.FC = () => {

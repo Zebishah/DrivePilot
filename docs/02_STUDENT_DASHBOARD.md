@@ -68,14 +68,14 @@ Each section below lists the **route**, **main frontend files**, **what the scre
 - **What it does:** Shows top-level student stats, a lesson list/history block, and notes/feedback from instructors. Provides a CTA to search for instructors.
 - **Frontend files:**
   - `Frontend/src/pages/private/student-dashboard/studentOverview.tsx`
-  - `Frontend/src/components/StudentComponents/StudentDashboard/LoadingCard.tsx`
-  - `Frontend/src/components/StudentComponents/StudentDashboard/CircularProgressDashboard.tsx`
-  - `Frontend/src/components/StudentComponents/StudentDashboard/FeedBackModal.tsx`
+  - `Frontend/src/components/student/student-dashboard/LoadingCard.tsx`
+  - `Frontend/src/components/student/student-dashboard/CircularProgressDashboard.tsx`
+  - `Frontend/src/components/student/student-dashboard/FeedBackModal.tsx`
 - **Frontend GraphQL:**
   - `GET_STUDENT_DASHBOARD_STATS`
   - `GET_STUDENT_LESSONS`
   - `GET_STUDENT_FEEDBACKS`
-  - File: `Frontend/src/graphql/Queries/StudentDashboard.ts`
+  - File: `Frontend/src/graphql/queries/StudentDashboard.ts`
 - **Backend:**
   - TypeDefs: `server/src/graphql/typeDefs/studentDashboard.js`
   - Resolvers: `server/src/graphql/resolvers/studentDashboard.resolver.js`
@@ -89,20 +89,20 @@ Each section below lists the **route**, **main frontend files**, **what the scre
 - **Routes:** `/student-dashboard/search`, `/student-dashboard/search/instructors/:id`
 - **Primary pages/components:**
   - `Frontend/src/pages/private/student-dashboard/searchInstructor.tsx`
-  - `Frontend/src/components/ProfessionalInstructor/InstructorInfo.tsx`
+  - `Frontend/src/components/professional-instructors/InstructorInfo.tsx`
   - `Frontend/src/pages/public/OurInstructor.tsx`
-  - `Frontend/src/components/InstructorComponent/PostSummary.tsx`
+  - `Frontend/src/components/instructor/PostSummary.tsx`
 - **What it does:** Lets the student browse/filter instructors, see location/map context, open a specific instructor, inspect availability/packages/reviews, and start booking.
 - **Frontend files:**
   - `Frontend/src/components/FilterPopover.tsx`
   - `Frontend/src/components/AddressSearch.tsx`
-  - `Frontend/src/components/InstructorComponent/Availability.tsx`
-  - `Frontend/src/components/InstructorComponent/Summary.tsx`
-  - `Frontend/src/components/InstructorComponent/BulkPackageCard.tsx`
-  - `Frontend/src/components/StudentComponents/InstructorReviews.tsx`
+  - `Frontend/src/components/instructor/Availability.tsx`
+  - `Frontend/src/components/instructor/Summary.tsx`
+  - `Frontend/src/components/instructor/BulkPackageCard.tsx`
+  - `Frontend/src/components/student/InstructorReviews.tsx`
 - **Frontend GraphQL:**
   - Instructor public/discovery queries from `Frontend/src/graphql/mutations/instructorPublic.ts`
-  - Review queries from `Frontend/src/graphql/Queries/ReviewQueries.ts`
+  - Review queries from `Frontend/src/graphql/queries/ReviewQueries.ts`
 - **Backend:**
   - TypeDefs: `server/src/graphql/typeDefs/instructorPublic.typeDefs.js`, `server/src/graphql/typeDefs/ReviewTypes.js`
   - Resolvers: `server/src/graphql/resolvers/instructorPublic.resolver.js`, `server/src/graphql/resolvers/Review.resolver.js`
@@ -174,13 +174,13 @@ Each section below lists the **route**, **main frontend files**, **what the scre
 - **Primary page:** `Frontend/src/pages/private/teacher-dashboard/HelpSupportPage.tsx` (shared with teacher-side support UI)
 - **What it does:** Shows FAQs and a contact form for support inquiries.
 - **Frontend files:**
-  - `Frontend/src/components/InstructorComponent/help-support/TabPanel.tsx`
-  - `Frontend/src/components/InstructorComponent/help-support/FaqList.tsx`
-  - `Frontend/src/components/InstructorComponent/help-support/ContactSection.tsx`
-  - `Frontend/src/components/InstructorComponent/help-support/ContactForm.tsx`
+  - `Frontend/src/components/instructor/help-support/TabPanel.tsx`
+  - `Frontend/src/components/instructor/help-support/FaqList.tsx`
+  - `Frontend/src/components/instructor/help-support/ContactSection.tsx`
+  - `Frontend/src/components/instructor/help-support/ContactForm.tsx`
   - `Frontend/src/hooks/useFaqs.ts`
 - **Frontend GraphQL:**
-  - `GET_ALL_FAQS` from `Frontend/src/graphql/Queries/Faqs.ts`
+  - `GET_ALL_FAQS` from `Frontend/src/graphql/queries/Faqs.ts`
   - `SEND_CONTACT_EMAIL` from `Frontend/src/graphql/mutations/AdminContact.ts`
 - **Backend:**
   - TypeDefs: `server/src/graphql/typeDefs/faq.typeDefs.js`, `server/src/graphql/typeDefs/AdminContactTypes.js`
@@ -199,7 +199,7 @@ Each section below lists the **route**, **main frontend files**, **what the scre
   - `GET_STUDENT_TRANSACTIONS`
   - `GET_STUDENT_TRANSACTIONS_COUNT`
   - `GET_STUDENT_TRANSACTION_STATS`
-  - File: `Frontend/src/graphql/Queries/transactionQueries.ts`
+  - File: `Frontend/src/graphql/queries/transactionQueries.ts`
 - **Backend:**
   - TypeDefs: `server/src/graphql/typeDefs/transaction.typeDefs.js`, `server/src/graphql/typeDefs/refundRequest.typeDefs.js`
   - Resolvers: `server/src/graphql/resolvers/transaction.resolver.js`, `server/src/graphql/resolvers/refundRequest.resolver.js`
@@ -211,19 +211,19 @@ Each section below lists the **route**, **main frontend files**, **what the scre
 ### 3.7 Progress Tracking
 
 - **Routes:** `/student-dashboard/reviews`, `/student-dashboard/allBookingSlots`
-- **Primary page/component:** `Frontend/src/components/StudentComponents/ReviewTab/Dashboard.tsx`
+- **Primary page/component:** `Frontend/src/components/student/reviews/Dashboard.tsx`
 - **What it does:** Shows completed/remaining lesson hours, days since last lesson, and a booking-slot table that connects to review/feedback actions.
 - **Frontend files:**
-  - `Frontend/src/components/StudentComponents/ReviewTab/StudentHourPercentage.tsx`
-  - `Frontend/src/components/StudentComponents/ReviewTab/BookingSlotTable.tsx`
-  - `Frontend/src/components/StudentComponents/ReviewTab/AllBookingSlotPage.tsx`
+  - `Frontend/src/components/student/reviews/StudentHourPercentage.tsx`
+  - `Frontend/src/components/student/reviews/BookingSlotTable.tsx`
+  - `Frontend/src/components/student/reviews/AllBookingSlotPage.tsx`
   - `Frontend/src/hooks/ReviewSystem.ts`
   - `Frontend/src/hooks/UseReview.ts`
   - `Frontend/src/hooks/UseStudentHourProgress.ts`
 - **Frontend GraphQL:**
   - `GET_STUDENT_HOURS_PROGRESS`
   - `GET_ALL_STUDENT_BOOKING_SLOTS`
-  - File: `Frontend/src/graphql/Queries/ReviewQueries.ts`
+  - File: `Frontend/src/graphql/queries/ReviewQueries.ts`
 - **Backend:**
   - TypeDefs: `server/src/graphql/typeDefs/student.typeDefs.js`, `server/src/graphql/typeDefs/ReviewTypes.js`
   - Resolvers: `server/src/graphql/resolvers/student.resolver.js`, `server/src/graphql/resolvers/Review.resolver.js`, `server/src/graphql/resolvers/studentDashboard.resolver.js`
@@ -236,9 +236,9 @@ Each section below lists the **route**, **main frontend files**, **what the scre
 
 - **Routes:** `/student-dashboard/Feedback`, `/student-dashboard/review-form`, `/student-dashboard/review-display`
 - **Primary files:**
-  - `Frontend/src/components/StudentComponents/ReviewTab/OnlyReviewsTab.tsx`
-  - `Frontend/src/components/StudentComponents/ReviewTab/ReviewForm.tsx`
-  - `Frontend/src/components/StudentComponents/ReviewTab/ReviewDisplay.tsx`
+  - `Frontend/src/components/student/reviews/OnlyReviewsTab.tsx`
+  - `Frontend/src/components/student/reviews/ReviewForm.tsx`
+  - `Frontend/src/components/student/reviews/ReviewDisplay.tsx`
 - **What it does:** Lets students leave ratings/reviews for instructors per lesson slot, view existing reviews, edit them, or delete them.
 - **Frontend GraphQL:**
   - `GET_ALL_STUDENT_BOOKING_SLOTS`
@@ -247,7 +247,7 @@ Each section below lists the **route**, **main frontend files**, **what the scre
   - `CREATE_REVIEW`
   - `UPDATE_REVIEW`
   - `DELETE_REVIEW`
-  - File: `Frontend/src/graphql/Queries/ReviewQueries.ts`
+  - File: `Frontend/src/graphql/queries/ReviewQueries.ts`
 - **Backend:**
   - TypeDefs: `server/src/graphql/typeDefs/ReviewTypes.js`
   - Resolvers: `server/src/graphql/resolvers/Review.resolver.js`
@@ -271,7 +271,7 @@ Each section below lists the **route**, **main frontend files**, **what the scre
   - `GET_MESSAGES`
   - `SEND_MESSAGE`
   - `NEW_MESSAGE_SUBSCRIPTION`
-  - File: `Frontend/src/graphql/Queries/Chat.ts`
+  - File: `Frontend/src/graphql/queries/Chat.ts`
 - **Backend:**
   - TypeDefs: `server/src/graphql/typeDefs/chat.typeDefs.js`
   - Resolvers: `server/src/graphql/resolvers/chat.resolvers.js`

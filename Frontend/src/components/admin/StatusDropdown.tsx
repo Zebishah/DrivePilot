@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { ChevronDown, Check, Clock, X } from "lucide-react";
 import { useMutation } from "@apollo/client";
 import { InstructorDocument } from "../../types/Instructor";
-import { UPDATE_DOCUMENT_STATUS } from "../InstructorComponent/DocumentUpdate/DocumentUpdateModal";
-import { GET_ALL_INSTRUCTORS } from "../../graphql/Queries/InstructorProfiles";
+import { UPDATE_DOCUMENT_STATUS } from "../instructor/document-update/DocumentUpdateModal";
+import { GET_ALL_INSTRUCTORS } from "../../graphql/queries/InstructorProfiles";
 import toast from "react-hot-toast";
 
 interface StatusDropdownProps {

@@ -28,7 +28,7 @@ import {
 
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
-import HourSlotModal from "../StudentComponents/HourSlotModal";
+import HourSlotModal from "../student/HourSlotModal";
 import { getDurationInHours } from "../../utils/HourSlotsUtills";
 import { IoTimeOutline } from "react-icons/io5";
 import { Slot } from "../../types/Student";

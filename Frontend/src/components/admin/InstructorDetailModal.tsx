@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 import { useMutation, gql } from "@apollo/client";
 import toast from "react-hot-toast";
-import { StarRating } from "../StudentComponents/ReviewTab/RatingComponent";
-import { UPDATE_INSTRUCTOR_COMMISSION } from "../../graphql/Queries/InstructorProfiles";
+import { StarRating } from "../student/reviews/RatingComponent";
+import { UPDATE_INSTRUCTOR_COMMISSION } from "../../graphql/queries/InstructorProfiles";
 import { AdminModal } from "../admin/AdminModal";
 
 // Simple date formatter

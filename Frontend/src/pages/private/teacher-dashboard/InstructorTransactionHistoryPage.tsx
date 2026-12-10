@@ -36,7 +36,7 @@ import {
   GET_INSTRUCTOR_TRANSACTIONS,
   GET_INSTRUCTOR_TRANSACTIONS_COUNT,
   GET_INSTRUCTOR_TRANSACTION_STATS,
-} from "../../../graphql/Queries/transactionQueries";
+} from "../../../graphql/queries/transactionQueries";
 
 type HistoryFilter =
   | "all"

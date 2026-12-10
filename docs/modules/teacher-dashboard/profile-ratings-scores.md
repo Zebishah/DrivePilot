@@ -11,9 +11,9 @@ This tab shows the instructor’s reviews and rating details.
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/teacher-dashboard/tabs/RatingsTab.tsx` | Tab wrapper | Reads `user.id` from `useAuth` and renders `InstructorReviews`. |
-| `Frontend/src/components/StudentComponents/InstructorReviews.tsx` | Main reviews UI | Loads and renders instructor reviews. |
+| `Frontend/src/components/student/InstructorReviews.tsx` | Main reviews UI | Loads and renders instructor reviews. |
 | `Frontend/src/hooks/UseReview.ts` | Reusable review hook layer | Provides helpers like `useInstructorReviews` on top of review queries. |
-| `Frontend/src/graphql/Queries/ReviewQueries.ts` | Review GraphQL | Defines `GET_INSTRUCTOR_REVIEWS` and related review operations. |
+| `Frontend/src/graphql/queries/ReviewQueries.ts` | Review GraphQL | Defines `GET_INSTRUCTOR_REVIEWS` and related review operations. |
 
 ## Frontend GraphQL
 
@@ -21,7 +21,7 @@ This tab shows the instructor’s reviews and rating details.
 
 - Source:
   - inline inside `InstructorReviews.tsx`
-  - also represented in `Frontend/src/graphql/Queries/ReviewQueries.ts`
+  - also represented in `Frontend/src/graphql/queries/ReviewQueries.ts`
 - Query field: `getInstructorReviews(instructorId: ID!)`
 - Used by: instructor reviews UI inside the Ratings tab
 

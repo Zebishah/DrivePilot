@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "@apollo/client";
 import { Alert, Box, CircularProgress, FormControlLabel, Paper, Switch, Typography } from "@mui/material";
 import { useState } from "react";
-import { GET_NOTIFICATION_PREFERENCES, UPDATE_NOTIFICATION_PREFERENCES } from "../../../graphql/Queries/productCapabilities";
+import { GET_NOTIFICATION_PREFERENCES, UPDATE_NOTIFICATION_PREFERENCES } from "../../../graphql/queries/productCapabilities";
 
 const labels: Record<string, string> = { bookingUpdates: "Booking updates", lessonReminders: "Lesson reminders", messages: "Messages", paymentUpdates: "Payment and refund updates", feedbackNotifications: "Feedback notifications", emailNotifications: "Email notifications", reviews: "Reviews", documentStatus: "Document status" };
 export default function NotificationPreferencesPage() {

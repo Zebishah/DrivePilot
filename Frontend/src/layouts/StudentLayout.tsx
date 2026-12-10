@@ -21,7 +21,7 @@ import { useAuth } from "../context/AuthContext";
 import { useNavigate, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useQuery } from "@apollo/client";
-import { GET_STUDENT_BOOKINGS } from "../graphql/Queries/StudentQueries";
+import { GET_STUDENT_BOOKINGS } from "../graphql/queries/StudentQueries";
 import { StudentBooking } from "../types/Bookings";
 import { ConversationType, MessageType, UserType } from "../types/chatTypes";
 import { getSocket, initSocket } from "../utils/socket";

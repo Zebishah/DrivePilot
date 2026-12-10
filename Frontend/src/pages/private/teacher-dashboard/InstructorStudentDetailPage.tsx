@@ -1,7 +1,7 @@
 import { useQuery } from "@apollo/client";
 import { Alert, Avatar, Box, CircularProgress, Paper, Stack, Typography } from "@mui/material";
 import { useParams } from "react-router-dom";
-import { GET_INSTRUCTOR_STUDENT_DETAIL } from "../../../graphql/Queries/productCapabilities";
+import { GET_INSTRUCTOR_STUDENT_DETAIL } from "../../../graphql/queries/productCapabilities";
 
 export default function InstructorStudentDetailPage() {
   const { studentId } = useParams<{ studentId: string }>();

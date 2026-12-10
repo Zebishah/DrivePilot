@@ -58,7 +58,7 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
   - `GET_ALL_INSTRUCTORS` – used for instructor filter dropdown (id, firstName, lastName).
 - **Frontend files:**
   - `Frontend/src/pages/private/admin-dashboard/adminOverview.tsx`
-  - `Frontend/src/graphql/Queries/AdminContact.ts` (defines `GET_ADMIN_ANALYTICS`, `GET_ALL_INSTRUCTORS`)
+  - `Frontend/src/graphql/queries/AdminContact.ts` (defines `GET_ADMIN_ANALYTICS`, `GET_ALL_INSTRUCTORS`)
   - `Frontend/src/types/AdminContact.ts` (types for analytics and filter)
 - **Backend:**
   - **Resolvers:** `server/src/graphql/resolvers/AdminAnalytics.resolver.js` – `getAdminAnalytics`, `getAllInstructors` (the analytics `getAllInstructors` here may be the same as or merged with the one in main resolvers; the typeDefs live in AdminOverallAnalyticsTypes).
@@ -93,11 +93,11 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
 - **Detail route:** `/admin-dashboard/document-details/:instructorId/:documentType`
 - **Detail component:** `DocumentDetailsPage` in `Frontend/src/pages/private/admin-dashboard/DocumentsDetailPage.tsx` – shows one instructor’s documents of a given type; uses `GET_ALL_INSTRUCTORS` and then finds the instructor and document set on the client (or a dedicated query if added).
 - **Frontend – GraphQL:**
-  - `GET_ALL_INSTRUCTORS` from `Frontend/src/graphql/Queries/InstructorProfiles.ts` – query name `GetAllInstructors`, field `allInstructors` with `documents` (documentType, documentUrl, status, etc.). Used by `InstructorDocumentsTable`. Documents detail page may use the same or a single-instructor query.
+  - `GET_ALL_INSTRUCTORS` from `Frontend/src/graphql/queries/InstructorProfiles.ts` – query name `GetAllInstructors`, field `allInstructors` with `documents` (documentType, documentUrl, status, etc.). Used by `InstructorDocumentsTable`. Documents detail page may use the same or a single-instructor query.
 - **Frontend files:**
   - `Frontend/src/components/admin/InstructorDocumentsTable.tsx`
   - `Frontend/src/pages/private/admin-dashboard/DocumentsDetailPage.tsx`
-  - `Frontend/src/graphql/Queries/InstructorProfiles.ts`
+  - `Frontend/src/graphql/queries/InstructorProfiles.ts`
   - `Frontend/src/types/Instructor.ts` (e.g. `FlattenedDocument`)
 - **Backend:**
   - **Resolvers:** `allInstructors` is implemented in `server/src/graphql/resolvers.js` (main resolvers), returning instructors with their `documents` from the Instructor model.
@@ -116,7 +116,7 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
   - Mutation: `DELETE_INSTRUCTORS` (variable `instructorIds: [ID!]!`).
 - **Frontend files:**
   - `Frontend/src/pages/private/admin-dashboard/InstructorManagement.tsx`
-  - `Frontend/src/graphql/Queries/InstructorProfiles.ts` (`GET_ALL_INSTRUCTORS_DETAILS`, `DELETE_INSTRUCTORS`)
+  - `Frontend/src/graphql/queries/InstructorProfiles.ts` (`GET_ALL_INSTRUCTORS_DETAILS`, `DELETE_INSTRUCTORS`)
   - `Frontend/src/types/Instructor.ts`
   - `Frontend/src/components/admin/FilterPopOver.tsx`, `InstructorCard.tsx`, `InstructorDetailModal.tsx`, `DeleteConfirmation.tsx`
 - **Backend:**
@@ -136,7 +136,7 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
   - Mutations: `UPDATE_BOOKING_STATUS` (update a slot’s status), `CANCEL_BOOKING_ADMIN` (cancel a booking/slot as admin).
 - **Frontend files:**
   - `Frontend/src/components/admin/StudentBookingTable.tsx`
-  - `Frontend/src/graphql/Queries/AdminBookingShowcase.ts` (`GET_ALL_STUDENT_BOOKINGS`)
+  - `Frontend/src/graphql/queries/AdminBookingShowcase.ts` (`GET_ALL_STUDENT_BOOKINGS`)
   - `Frontend/src/graphql/mutations/AdminBookingsShowcase.ts` (`UPDATE_BOOKING_STATUS`, `CANCEL_BOOKING_ADMIN`)
   - `Frontend/src/types/AdminBookingShowcase.ts`
 - **Backend:**
@@ -156,7 +156,7 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
   - Mutation: `DELETE_STUDENTS` (variable `studentIds: [ID!]!` or similar).
 - **Frontend files:**
   - `Frontend/src/pages/private/admin-dashboard/StudentManagement.tsx`
-  - `Frontend/src/graphql/Queries/StudentQueries.ts` (`GET_ALL_STUDENTS_ADMIN`, `DELETE_STUDENTS`)
+  - `Frontend/src/graphql/queries/StudentQueries.ts` (`GET_ALL_STUDENTS_ADMIN`, `DELETE_STUDENTS`)
   - `Frontend/src/types/Student.ts`
   - `Frontend/src/components/admin/StudentFilterPopover.tsx`, `StudentCard.tsx`, `StudentDetailModal.tsx`, `StudentDeleteConfirmationModal.tsx`
 - **Backend:**
@@ -176,7 +176,7 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
   - Mutation: `UPDATE_PLATFORM_COMMISSION_SETTINGS` (when editing commission).
 - **Frontend files:**
   - `Frontend/src/pages/private/admin-dashboard/AdminTransactionsPage.tsx`
-  - `Frontend/src/graphql/Queries/transactionQueries.ts`
+  - `Frontend/src/graphql/queries/transactionQueries.ts`
 - **Backend:**
   - **Resolvers:** `server/src/graphql/resolvers/transaction.resolver.js` – `getAdminTransactions`, `getAdminTransactionCount`, `getAdminTransactionStats`, and commission-related queries/mutations if they live here or in another resolver.
   - **TypeDefs:** `server/src/graphql/typeDefs/transaction.typeDefs.js` – Transaction type, filters, `Query.getAdminTransactions(limit, offset, filter)`, `Query.getAdminTransactionCount(filter)`, `Query.getAdminTransactionStats`, and platform commission types/mutations.
@@ -210,13 +210,13 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
   - **FAQ tab:** List of FAQs for the admin; add/edit/delete FAQs. Uses `FaqTab` → `FaqForm`, `FaqList`; `FaqList` uses `GET_FAQS_BY_ADMIN`; create/update/delete use the FAQ mutations.
   - **Contact details tab:** Manage support contact (e.g. email). Uses `GET_MY_CONTACT_DETAIL` and `CREATE_CONTACT_DETAIL` / `UPDATE_CONTACT_DETAIL`.
 - **Frontend – GraphQL:**
-  - FAQ: `GET_FAQS_BY_ADMIN` (adminId), and FAQ create/update/delete mutations (from `Frontend/src/graphql/Queries/Faqs.ts` and related mutation files).
-  - Contact: `GET_MY_CONTACT_DETAIL`, `CREATE_CONTACT_DETAIL`, `UPDATE_CONTACT_DETAIL` from `Frontend/src/graphql/Queries/AdminContact.ts` and `Frontend/src/graphql/mutations/AdminContact.ts` (or equivalent).
+  - FAQ: `GET_FAQS_BY_ADMIN` (adminId), and FAQ create/update/delete mutations (from `Frontend/src/graphql/queries/Faqs.ts` and related mutation files).
+  - Contact: `GET_MY_CONTACT_DETAIL`, `CREATE_CONTACT_DETAIL`, `UPDATE_CONTACT_DETAIL` from `Frontend/src/graphql/queries/AdminContact.ts` and `Frontend/src/graphql/mutations/AdminContact.ts` (or equivalent).
 - **Frontend files:**
   - `Frontend/src/pages/private/admin-dashboard/HelpSupport.tsx`
   - `Frontend/src/components/admin/FaqTab.tsx`, `FaqForm.tsx`, `FaqList.tsx`
   - `Frontend/src/components/admin/ContactDetails.tsx`
-  - `Frontend/src/graphql/Queries/Faqs.ts`, `Frontend/src/graphql/Queries/AdminContact.ts`, and AdminContact mutations
+  - `Frontend/src/graphql/queries/Faqs.ts`, `Frontend/src/graphql/queries/AdminContact.ts`, and AdminContact mutations
 - **Backend:**
   - **Resolvers:** FAQ: `server/src/graphql/resolvers/Faqs.resolver.js` (e.g. getFaqsByAdmin, createFaq, updateFaq, deleteFaq). Contact: `server/src/graphql/resolvers/ContactDetail.resolver.js` – `getMyContactDetail`, `getAllContactDetails`; create/update in same or Contact service.
   - **TypeDefs:** FAQ types in `server/src/graphql/typeDefs/faq.typeDefs.js` (or similar). Contact in `server/src/graphql/typeDefs/AdminContactTypes.js`.

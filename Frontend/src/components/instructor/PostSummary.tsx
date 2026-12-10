@@ -29,7 +29,7 @@ import { useAuth } from "../../context/AuthContext";
 import { Reviews } from "@mui/icons-material";
 import { BackButton } from "./common/BackButton";
 import { IoStarOutline, IoStarSharp } from "react-icons/io5";
-import InstructorReviews from "../StudentComponents/InstructorReviews";
+import InstructorReviews from "../student/InstructorReviews";
 
 // GraphQL Query remains the same as previous implementation
 

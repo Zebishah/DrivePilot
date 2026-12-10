@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import InstructorInfo from "../../../components/ProfessionalInstructor/InstructorInfo";
+import InstructorInfo from "../../../components/professional-instructors/InstructorInfo";
 import { useAuth } from "../../../context/AuthContext";
 import { Navigate } from "react-router-dom";
 import { Search } from "lucide-react";

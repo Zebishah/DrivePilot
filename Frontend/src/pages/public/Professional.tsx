@@ -1,5 +1,5 @@
 import type React from 'react';
-import Allinstructor from '../../components/ProfessionalInstructor/Allinstructor';
+import Allinstructor from '../../components/professional-instructors/AllInstructors';
 
 
 const Professional: React.FC = () => {

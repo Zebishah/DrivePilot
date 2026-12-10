@@ -21,8 +21,8 @@ import {
 } from "../../../graphql/mutations/studentBooking";
 import { GET_MY_REFUND_REQUESTS } from "../../../graphql/mutations/refundRequest";
 import { BookingList } from "../../../components/BookingList";
-import { getSlotDurationInHours } from "../../../components/StudentComponents/GetSlotDurationInHours";
-import { BackButton } from "../../../components/InstructorComponent/common/BackButton";
+import { getSlotDurationInHours } from "../../../components/student/GetSlotDurationInHours";
+import { BackButton } from "../../../components/instructor/common/BackButton";
 import { Slot } from "../../../types/Bookings";
 
 interface AvailabilitySlot {

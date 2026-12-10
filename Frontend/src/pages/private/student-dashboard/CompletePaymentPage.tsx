@@ -17,7 +17,7 @@ import {
   COMPLETE_T48_SLOT_PAYMENT,
   CREATE_CHECKOUT_SESSION_FOR_PENDING_BOOKING,
 } from "../../../graphql/mutations/studentBooking";
-import { BackButton } from "../../../components/InstructorComponent/common/BackButton";
+import { BackButton } from "../../../components/instructor/common/BackButton";
 
 const stripePromise = loadStripe(
   import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || ""

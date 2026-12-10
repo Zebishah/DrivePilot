@@ -16,7 +16,7 @@ import {
   Delete as DeleteIcon,
 } from "@mui/icons-material";
 import { useQuery, useMutation } from "@apollo/client";
-import { GET_FAQS_BY_ADMIN } from "../../graphql/Queries/Faqs";
+import { GET_FAQS_BY_ADMIN } from "../../graphql/queries/Faqs";
 import { DELETE_FAQ, UPDATE_FAQ } from "../../graphql/mutations/Faqs";
 import { Faq } from "../../types/Faq";
 import { AdminButton } from "../admin/AdminPrimitives";

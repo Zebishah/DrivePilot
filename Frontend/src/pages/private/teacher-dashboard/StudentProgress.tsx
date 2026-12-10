@@ -2,15 +2,15 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import DashboardBackLink from "../../../components/dashboard/DashboardBackLink";
 
-import { ProgressChart } from "../../../components/InstructorComponent/StudentsTracking/ProgressChart";
+import { ProgressChart } from "../../../components/instructor/student-tracking/ProgressChart";
 
-import StudentBookingWInst from "../../../components/InstructorComponent/StudentBookingWInst";
-import { LoadingState } from "../../../components/InstructorComponent/StudentsTracking/LoadingState";
-import { ErrorState } from "../../../components/InstructorComponent/StudentsTracking/ErrorState";
-import { NotFoundState } from "../../../components/InstructorComponent/StudentsTracking/NotFoundState";
-import { StudentInfoCard } from "../../../components/InstructorComponent/StudentsTracking/StudentInfoCard";
+import StudentBookingWInst from "../../../components/instructor/InstructorStudentBookings";
+import { LoadingState } from "../../../components/instructor/student-tracking/LoadingState";
+import { ErrorState } from "../../../components/instructor/student-tracking/ErrorState";
+import { NotFoundState } from "../../../components/instructor/student-tracking/NotFoundState";
+import { StudentInfoCard } from "../../../components/instructor/student-tracking/StudentInfoCard";
 import { useStudentDashboard } from "../../../hooks/UseStudentDashboard";
-import { formatDuration } from "../../../components/InstructorComponent/common/FormatDuration";
+import { formatDuration } from "../../../components/instructor/common/FormatDuration";
 import { DashboardPageHeader } from "../../../components/dashboard/OverviewWidgets";
 const StudentDashboard: React.FC = () => {
   const { studentId } = useParams<{ studentId: string }>();

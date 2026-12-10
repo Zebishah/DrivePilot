@@ -18,7 +18,7 @@ This module shows all bookings across the platform and lets the admin inspect bo
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/components/admin/StudentBookingTable.tsx` | Main admin booking screen | Calls `GET_ALL_STUDENT_BOOKINGS`, `UPDATE_BOOKING_STATUS`, and `CANCEL_BOOKING_ADMIN`; contains local `StatusDropdown` and `ViewDetailsModal` helpers. |
-| `Frontend/src/graphql/Queries/AdminBookingShowcase.ts` | Booking queries | Defines `GET_ALL_STUDENT_BOOKINGS` and `GET_INSTRUCTOR_BOOKINGS_BY_ID`. |
+| `Frontend/src/graphql/queries/AdminBookingShowcase.ts` | Booking queries | Defines `GET_ALL_STUDENT_BOOKINGS` and `GET_INSTRUCTOR_BOOKINGS_BY_ID`. |
 | `Frontend/src/graphql/mutations/AdminBookingsShowcase.ts` | Booking mutations | Defines `UPDATE_BOOKING_STATUS` and `CANCEL_BOOKING_ADMIN`. |
 | `Frontend/src/types/AdminBookingShowcase.ts` | TS booking contracts | Shared booking input/output typing for the page. |
 | `Frontend/src/layouts/AdminLayout.tsx` | Shared admin layout behavior | Uses `useBookingNotifications` and `initSocket`; shows unseen booking badge on this menu item and clears it when this route is opened. |
@@ -27,7 +27,7 @@ This module shows all bookings across the platform and lets the admin inspect bo
 
 ### `GET_ALL_STUDENT_BOOKINGS`
 
-- File: `Frontend/src/graphql/Queries/AdminBookingShowcase.ts`
+- File: `Frontend/src/graphql/queries/AdminBookingShowcase.ts`
 - Query field: `getAllStudentBookings`
 - Returns student, instructor, slot list, payment method, booking status, timestamps
 - Used by: `StudentBookingTable.tsx`

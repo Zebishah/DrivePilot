@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@apollo/client";
 import { CalendarDays, CheckCircle2, Clock3, MessageCircle } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { GET_BOOKING_DETAIL } from "../../../graphql/Queries/productCapabilities";
+import { GET_BOOKING_DETAIL } from "../../../graphql/queries/productCapabilities";
 import DashboardBackLink from "../../../components/dashboard/DashboardBackLink";
 import { DashboardCard, DashboardPageHeader } from "../../../components/dashboard/OverviewWidgets";
 import { EmptyState, ErrorState } from "../../../components/dashboard/DashboardStates";

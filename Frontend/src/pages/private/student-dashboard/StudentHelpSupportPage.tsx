@@ -11,9 +11,9 @@ import {
 } from "@mui/icons-material";
 import { useFAQs } from "../../../hooks/useFaqs";
 import { ContactFormData } from "../../../types/Faq";
-import { TabPanel } from "../../../components/InstructorComponent/help-support/TabPanel";
-import { FAQList } from "../../../components/InstructorComponent/help-support/FaqList";
-import { ContactSection } from "../../../components/InstructorComponent/help-support/ContactSection";
+import { TabPanel } from "../../../components/instructor/help-support/TabPanel";
+import { FAQList } from "../../../components/instructor/help-support/FaqList";
+import { ContactSection } from "../../../components/instructor/help-support/ContactSection";
 import { DashboardPageHeader } from "../../../components/dashboard/OverviewWidgets";
 
 const StudentHelpSupportPage: React.FC = () => {

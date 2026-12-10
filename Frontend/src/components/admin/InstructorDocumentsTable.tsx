@@ -12,7 +12,7 @@ import {
 import { StatusDropdown } from "./StatusDropdown";
 
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { GET_ALL_INSTRUCTORS } from "../../graphql/Queries/InstructorProfiles";
+import { GET_ALL_INSTRUCTORS } from "../../graphql/queries/InstructorProfiles";
 import { FlattenedDocument, Instructor } from "../../types/Instructor";
 
 export const InstructorDocumentsTable: React.FC = () => {

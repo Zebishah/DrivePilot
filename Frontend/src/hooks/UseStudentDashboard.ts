@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@apollo/client";
 import { useParams } from "react-router-dom";
 import { DashboardData, DateFilter } from "../types/Student";
-import { GET_STUDENT_DASHBOARD } from "../graphql/Queries/StudentQueries";
+import { GET_STUDENT_DASHBOARD } from "../graphql/queries/StudentQueries";
 
 export const useStudentDashboard = () => {
   const { studentId } = useParams<{ studentId: string }>();

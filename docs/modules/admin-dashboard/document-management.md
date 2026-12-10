@@ -20,16 +20,16 @@ This module shows uploaded instructor documents, groups Swiss driving-license fi
 | `Frontend/src/components/admin/InstructorDocumentsTable.tsx` | Main documents list screen used by the route | Calls `GET_ALL_INSTRUCTORS`, flattens `instructor.documents`, groups Swiss License front/back, filters in the client, navigates to detail page. |
 | `Frontend/src/pages/private/admin-dashboard/DocumentsDetailPage.tsx` | Detail page for one instructor and one document type | Reuses `GET_ALL_INSTRUCTORS`, finds the target instructor and document set in memory, renders profile + document viewer + status control. |
 | `Frontend/src/components/admin/StatusDropdown.tsx` | Status change control | Calls `UPDATE_DOCUMENT_STATUS`, refetches `GET_ALL_INSTRUCTORS`, supports collective update for grouped Swiss-license documents. |
-| `Frontend/src/components/InstructorComponent/DocumentUpdate/DocumentUpdateModal.tsx` | Defines shared document GraphQL for admin/instructor tooling | Exports `UPDATE_DOCUMENT_STATUS`; also defines `GET_INSTRUCTOR_DOCUMENTS` and upload/update mutations used by broader document flows. |
+| `Frontend/src/components/instructor/document-update/DocumentUpdateModal.tsx` | Defines shared document GraphQL for admin/instructor tooling | Exports `UPDATE_DOCUMENT_STATUS`; also defines `GET_INSTRUCTOR_DOCUMENTS` and upload/update mutations used by broader document flows. |
 | `Frontend/src/components/admin/DocumentSlider.tsx` | Media/document preview helper | Used inside the detail page to browse document assets. |
-| `Frontend/src/graphql/Queries/InstructorProfiles.ts` | Shared instructor queries | Defines `GET_ALL_INSTRUCTORS`. |
+| `Frontend/src/graphql/queries/InstructorProfiles.ts` | Shared instructor queries | Defines `GET_ALL_INSTRUCTORS`. |
 | `Frontend/src/types/Instructor.ts` | TS models for instructor and document rows | Used by table/detail page. |
 
 ## Frontend GraphQL
 
 ### `GET_ALL_INSTRUCTORS`
 
-- File: `Frontend/src/graphql/Queries/InstructorProfiles.ts`
+- File: `Frontend/src/graphql/queries/InstructorProfiles.ts`
 - Query field: `allInstructors`
 - Returns instructor profile basics plus `documents { _id, documentType, documentUrl, status, createdAt, reSubmitted }`
 - Used by:
@@ -38,14 +38,14 @@ This module shows uploaded instructor documents, groups Swiss driving-license fi
 
 ### `UPDATE_DOCUMENT_STATUS`
 
-- File: `Frontend/src/components/InstructorComponent/DocumentUpdate/DocumentUpdateModal.tsx`
+- File: `Frontend/src/components/instructor/document-update/DocumentUpdateModal.tsx`
 - Mutation field: `updateDocumentStatus(documentId: ID!, status: String!)`
 - Used by: `StatusDropdown.tsx`
 - Refetch behavior: refetches `GET_ALL_INSTRUCTORS`
 
 ### `GET_INSTRUCTOR_DOCUMENTS`
 
-- File: `Frontend/src/components/InstructorComponent/DocumentUpdate/DocumentUpdateModal.tsx`
+- File: `Frontend/src/components/instructor/document-update/DocumentUpdateModal.tsx`
 - Query field: `getInstructorDocuments(instructorId: ID!)`
 - Note: part of the same document module, but the current admin documents table/detail flow mainly uses `GET_ALL_INSTRUCTORS` and filters client-side instead of using this query directly.
 

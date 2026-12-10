@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useQuery } from "@apollo/client";
 import { gql } from "@apollo/client";
 import { BarChart3, MessageCircle, Star, User } from "lucide-react";
-import { LoadingSpinner } from "../InstructorComponent/StudentsTracking/StudentHeader";
-import { StarRating } from "./ReviewTab/RatingComponent";
+import { LoadingSpinner } from "../instructor/student-tracking/StudentHeader";
+import { StarRating } from "./reviews/RatingComponent";
 
 // GraphQL Query
 const GET_INSTRUCTOR_REVIEWS = gql`

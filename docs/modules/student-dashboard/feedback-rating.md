@@ -16,18 +16,18 @@ This feature is the student-to-instructor review and rating system. It lets stud
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/components/StudentComponents/ReviewTab/OnlyReviewsTab.tsx` | Main feedback/rating page | Entry surface for review-specific flow using the booking-slot system. |
-| `Frontend/src/components/StudentComponents/ReviewTab/ReviewForm.tsx` | Create/edit review form | Sends create/update review mutations and captures rating + description. |
-| `Frontend/src/components/StudentComponents/ReviewTab/ReviewDisplay.tsx` | Review detail page | Loads existing review data, shows success state, and supports edit/delete. |
-| `Frontend/src/components/StudentComponents/ReviewTab/BookingSlotTable.tsx` | Shared slot table | Drives the “which lesson can be reviewed” UX. |
-| `Frontend/src/components/StudentComponents/ReviewTab/RatingComponent.tsx` | Rating UI | Renders star/half-star controls and rating display. |
-| `Frontend/src/components/StudentComponents/ReviewTab/AllBookingSlotPage.tsx` | Supporting route | Full list of review-eligible booking slots. |
+| `Frontend/src/components/student/reviews/OnlyReviewsTab.tsx` | Main feedback/rating page | Entry surface for review-specific flow using the booking-slot system. |
+| `Frontend/src/components/student/reviews/ReviewForm.tsx` | Create/edit review form | Sends create/update review mutations and captures rating + description. |
+| `Frontend/src/components/student/reviews/ReviewDisplay.tsx` | Review detail page | Loads existing review data, shows success state, and supports edit/delete. |
+| `Frontend/src/components/student/reviews/BookingSlotTable.tsx` | Shared slot table | Drives the “which lesson can be reviewed” UX. |
+| `Frontend/src/components/student/reviews/RatingComponent.tsx` | Rating UI | Renders star/half-star controls and rating display. |
+| `Frontend/src/components/student/reviews/AllBookingSlotPage.tsx` | Supporting route | Full list of review-eligible booking slots. |
 
 ## Frontend GraphQL
 
 ### Review list and slot lookup
 
-- File: `Frontend/src/graphql/Queries/ReviewQueries.ts`
+- File: `Frontend/src/graphql/queries/ReviewQueries.ts`
 - Relevant queries:
   - `GET_ALL_STUDENT_BOOKING_SLOTS`
   - `GET_REVIEW_BY_LESSON_SLOT`
@@ -36,7 +36,7 @@ This feature is the student-to-instructor review and rating system. It lets stud
 
 ### Review mutations
 
-- File: `Frontend/src/graphql/Queries/ReviewQueries.ts`
+- File: `Frontend/src/graphql/queries/ReviewQueries.ts`
 - Relevant mutations:
   - `CREATE_REVIEW`
   - `UPDATE_REVIEW`

@@ -14,7 +14,7 @@ import {
   CREATE_CONTACT_DETAIL,
   UPDATE_CONTACT_DETAIL,
 } from "../../graphql/mutations/AdminContact";
-import { GET_MY_CONTACT_DETAIL } from "../../graphql/Queries/AdminContact";
+import { GET_MY_CONTACT_DETAIL } from "../../graphql/queries/AdminContact";
 import { ContactDetail } from "../../types/AdminContact";
 
 const ContactDetails: React.FC = () => {

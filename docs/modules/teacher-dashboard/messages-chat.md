@@ -15,7 +15,7 @@ This module provides instructor-to-student chat with a conversation list, messag
 | `Frontend/src/components/Chat/ChatList.tsx` | Conversation list UI | Shows available chat threads. |
 | `Frontend/src/components/Chat/ChatWindow.tsx` | Message thread UI | Uses GraphQL and socket integration for messages. |
 | `Frontend/src/store/slices/chatSlice.ts` | Chat Redux slice | Stores conversations, selected conversation, unread state, and messages. |
-| `Frontend/src/graphql/Queries/Chat.ts` | Chat GraphQL | Defines `GET_MESSAGES`, `SEND_MESSAGE`, `NEW_MESSAGE_SUBSCRIPTION`. |
+| `Frontend/src/graphql/queries/Chat.ts` | Chat GraphQL | Defines `GET_MESSAGES`, `SEND_MESSAGE`, `NEW_MESSAGE_SUBSCRIPTION`. |
 
 ## Frontend GraphQL
 

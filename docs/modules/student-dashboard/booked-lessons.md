@@ -21,8 +21,8 @@ This feature owns the student’s active booking lifecycle: viewing booked lesso
 | `Frontend/src/components/BookingList.tsx` | Booking card/list renderer | Renders tabs, booking cards, payment status chips, action buttons, and summary labels. |
 | `Frontend/src/pages/private/student-dashboard/bookingDetails.tsx` | Booking detail screen | Handles returned Stripe state, specific slot actions, cancel/refund UI, and detailed booking display. |
 | `Frontend/src/pages/private/student-dashboard/CompletePaymentPage.tsx` | Stripe.js payment completion screen | Completes T-48/3DS later-payment flows using a client secret. |
-| `Frontend/src/components/StudentComponents/GetSlotDurationInHours.ts` | Slot duration helper | Used to convert slots into duration/hour displays. |
-| `Frontend/src/components/InstructorComponent/common/BackButton.tsx` | Shared navigation helper | Used on nested detail flows. |
+| `Frontend/src/components/student/GetSlotDurationInHours.ts` | Slot duration helper | Used to convert slots into duration/hour displays. |
+| `Frontend/src/components/instructor/common/BackButton.tsx` | Shared navigation helper | Used on nested detail flows. |
 
 ## Frontend GraphQL
 

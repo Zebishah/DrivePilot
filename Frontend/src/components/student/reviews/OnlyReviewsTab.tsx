@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@apollo/client";
 import { useAuth } from "../../../context/AuthContext";
-import { GET_STUDENT_FEEDBACKS_LIST } from "../../../graphql/Queries/LessonFeedback";
+import { GET_STUDENT_FEEDBACKS_LIST } from "../../../graphql/queries/LessonFeedback";
 import { DashboardPageHeader } from "../../../components/dashboard/OverviewWidgets";
 import { DashboardLoadingSkeleton } from "../../../components/dashboard/OverviewWidgets";
 import { MessageCircle, Star, ArrowUpRight } from "lucide-react";

@@ -187,7 +187,7 @@ Frontend:
 Supporting type/query surface updates done in same delivery wave:
 - `Frontend/src/types/Bookings.ts`
 - `Frontend/src/types/Student.ts`
-- `Frontend/src/graphql/Queries/AdminBookingShowcase.ts`
+- `Frontend/src/graphql/queries/AdminBookingShowcase.ts`
 
 ---
 

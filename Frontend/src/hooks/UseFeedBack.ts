@@ -10,8 +10,8 @@ import {
   DELETE_FEEDBACK,
   GET_FEEDBACK_BY_LESSON_ID,
   GET_STUDENT_LESSON_HOURS,
-} from "../graphql/Queries/LessonFeedback";
-import { GET_BOOKING_DETAIL } from "../graphql/Queries/productCapabilities";
+} from "../graphql/queries/LessonFeedback";
+import { GET_BOOKING_DETAIL } from "../graphql/queries/productCapabilities";
 
 type ValidationErrors = Partial<Record<"skills" | "hoursRemaining" | "pointsToWorkOn", string>>;
 

@@ -31,7 +31,7 @@ import {
   GET_UNREAD_NOTIFICATION_COUNT,
   MARK_ALL_NOTIFICATIONS_READ,
   MARK_NOTIFICATION_READ,
-} from "../../../graphql/Queries/productCapabilities";
+} from "../../../graphql/queries/productCapabilities";
 
 type NotificationFilter = "all" | "unread";
 

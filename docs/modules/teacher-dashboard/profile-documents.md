@@ -11,7 +11,7 @@ This tab is where instructors view uploaded documents, refresh the list, preview
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/teacher-dashboard/tabs/DocumentsTab.tsx` | Tab UI | Receives documents from `profileSetting.tsx`; opens preview modal and `InstructorDocumentUpdate`; supports resubmission for rejected docs. |
-| `Frontend/src/components/InstructorComponent/DocumentUpdate/DocumentUpdateModal.tsx` | Main document upload/update engine | Defines `GET_INSTRUCTOR_DOCUMENTS`, `UPDATE_INSTRUCTOR_DOCUMENTS`, and `UPDATE_DOCUMENT_STATUS`; uses `useFileUpload`; handles special document categories. |
+| `Frontend/src/components/instructor/document-update/DocumentUpdateModal.tsx` | Main document upload/update engine | Defines `GET_INSTRUCTOR_DOCUMENTS`, `UPDATE_INSTRUCTOR_DOCUMENTS`, and `UPDATE_DOCUMENT_STATUS`; uses `useFileUpload`; handles special document categories. |
 | `Frontend/src/hooks/useUploadURL.ts` | File-upload helper | Calls backend signed-upload URL flow before uploading files. |
 | `Frontend/src/components/public/DocumentUploaderInstructor.tsx` | Upload UI helper | Used from document update modal. |
 | `Frontend/src/pages/private/teacher-dashboard/profileSetting.tsx` | Parent shell | Supplies current documents and `refetch()` callback to the tab. |
@@ -26,7 +26,7 @@ This tab is where instructors view uploaded documents, refresh the list, preview
 
 ### Document update operations
 
-- File: `Frontend/src/components/InstructorComponent/DocumentUpdate/DocumentUpdateModal.tsx`
+- File: `Frontend/src/components/instructor/document-update/DocumentUpdateModal.tsx`
 - `GET_INSTRUCTOR_DOCUMENTS(instructorId: ID!)`
   - Loads document state directly when needed
 - `UPDATE_INSTRUCTOR_DOCUMENTS(input: UpdateInstructorDocumentsInput!)`

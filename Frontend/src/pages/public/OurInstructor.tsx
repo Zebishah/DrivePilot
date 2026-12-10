@@ -1,5 +1,5 @@
 import type React from 'react';
-import ProfileSummary from '../../components/InstructorComponent/PostSummary';
+import ProfileSummary from '../../components/instructor/PostSummary';
 
 const OurInstructor: React.FC = () => {
   return (

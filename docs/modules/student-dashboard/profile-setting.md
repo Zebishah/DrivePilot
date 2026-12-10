@@ -20,7 +20,7 @@ This feature covers the student’s personal profile view/edit flow and the less
 | `Frontend/src/pages/private/student-dashboard/EditStudentProfile.tsx` | Edit profile form | Sends profile updates, image upload flow, address lookup, and validation UX. |
 | `Frontend/src/pages/private/student-dashboard/StudentBookings.tsx` | Related lesson-history surface | Used from settings/profile flows to show booking history context. |
 | `Frontend/src/hooks/useFileUpload.ts` | Upload helper | Handles upload URL + file upload flow for profile image/documents. |
-| `Frontend/src/components/InstructorComponent/common/BackButton.tsx` | Shared back-navigation UI | Used in nested edit flow. |
+| `Frontend/src/components/instructor/common/BackButton.tsx` | Shared back-navigation UI | Used in nested edit flow. |
 
 ## Frontend GraphQL
 

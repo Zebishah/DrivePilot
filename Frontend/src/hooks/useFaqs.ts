@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@apollo/client";
-import { GET_ALL_FAQS } from "../graphql/Queries/Faqs";
+import { GET_ALL_FAQS } from "../graphql/queries/Faqs";
 
 export const useFAQs = (itemsPerLoad = 5) => {
   const [displayCount, setDisplayCount] = useState(itemsPerLoad);

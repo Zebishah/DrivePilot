@@ -17,7 +17,7 @@ import {
   InstructorAnalytics,
   StudentBookingNew,
 } from "../../../types/InstructorAnalytics";
-import { GET_INSTRUCTOR_TRANSACTION_STATS } from "../../../graphql/Queries/transactionQueries";
+import { GET_INSTRUCTOR_TRANSACTION_STATS } from "../../../graphql/queries/transactionQueries";
 import { ErrorState } from "../../dashboard/DashboardStates";
 import {
   ActivityItem,

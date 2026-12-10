@@ -17,17 +17,17 @@ This feature provides the student-facing FAQ browser and support contact form. I
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/teacher-dashboard/HelpSupportPage.tsx` | Reused route-level page | Mounted by the student route; owns tab switching between FAQs and contact form. |
-| `Frontend/src/components/InstructorComponent/help-support/TabPanel.tsx` | Shared tab wrapper | Used for FAQ/contact tab composition. |
-| `Frontend/src/components/InstructorComponent/help-support/FaqList.tsx` | FAQ list renderer | Consumes FAQ data with show-more/show-less behavior. |
-| `Frontend/src/components/InstructorComponent/help-support/ContactSection.tsx` | Contact shell | Hosts the contact form inside the help/support route. |
-| `Frontend/src/components/InstructorComponent/help-support/ContactForm.tsx` | Student support form | Collects student message, validates inputs, and triggers send-contact mutation. |
+| `Frontend/src/components/instructor/help-support/TabPanel.tsx` | Shared tab wrapper | Used for FAQ/contact tab composition. |
+| `Frontend/src/components/instructor/help-support/FaqList.tsx` | FAQ list renderer | Consumes FAQ data with show-more/show-less behavior. |
+| `Frontend/src/components/instructor/help-support/ContactSection.tsx` | Contact shell | Hosts the contact form inside the help/support route. |
+| `Frontend/src/components/instructor/help-support/ContactForm.tsx` | Student support form | Collects student message, validates inputs, and triggers send-contact mutation. |
 | `Frontend/src/hooks/useFaqs.ts` | FAQ hook | Wraps FAQ query logic. |
 
 ## Frontend GraphQL
 
 ### FAQs
 
-- File: `Frontend/src/graphql/Queries/Faqs.ts`
+- File: `Frontend/src/graphql/queries/Faqs.ts`
 - Relevant operation:
   - `GET_ALL_FAQS` → `getAllFaqs`
 - Used by:

@@ -14,11 +14,11 @@ import {
   WalletCards,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { GET_ADMIN_ANALYTICS } from "../../../graphql/Queries/AdminContact";
-import { GET_ALL_INSTRUCTORS_DETAILS } from "../../../graphql/Queries/InstructorProfiles";
+import { GET_ADMIN_ANALYTICS } from "../../../graphql/queries/AdminContact";
+import { GET_ALL_INSTRUCTORS_DETAILS } from "../../../graphql/queries/InstructorProfiles";
 import { GET_REFUND_REQUESTS } from "../../../graphql/mutations/refundRequest";
-import { GET_ADMIN_TRANSACTION_STATS } from "../../../graphql/Queries/transactionQueries";
-import { GET_UNREAD_NOTIFICATION_COUNT } from "../../../graphql/Queries/productCapabilities";
+import { GET_ADMIN_TRANSACTION_STATS } from "../../../graphql/queries/transactionQueries";
+import { GET_UNREAD_NOTIFICATION_COUNT } from "../../../graphql/queries/productCapabilities";
 import {
   AdminAvatar,
   AdminLinkButton,

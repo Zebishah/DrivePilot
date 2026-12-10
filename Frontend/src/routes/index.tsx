@@ -50,7 +50,7 @@ const router = createBrowserRouter([
             path: "professional",
             element: lazyPage(
               () =>
-                import("../components/ProfessionalInstructor/Allinstructor"),
+                import("../components/professional-instructors/AllInstructors"),
             ),
           },
         ],
@@ -73,7 +73,7 @@ const router = createBrowserRouter([
           {
             path: "forgot-password",
             element: lazyPage(
-              () => import("../pages/public/auth/ForgotPassoword"),
+              () => import("../pages/public/auth/ForgotPassword"),
             ),
           },
           {
@@ -84,7 +84,7 @@ const router = createBrowserRouter([
           },
           {
             path: "auth-success",
-            element: lazyPage(() => import("../pages/public/auth/AuthSucess")),
+            element: lazyPage(() => import("../pages/public/auth/AuthSuccess")),
           },
           {
             path: "verify-email",
@@ -243,42 +243,42 @@ const router = createBrowserRouter([
             path: "reviews",
             element: lazyPage(
               () =>
-                import("../components/StudentComponents/ReviewTab/Dashboard"),
+                import("../components/student/reviews/Dashboard"),
             ),
           },
           {
             path: "Feedback",
             element: lazyPage(
               () =>
-                import("../components/StudentComponents/ReviewTab/OnlyReviewsTab"),
+                import("../components/student/reviews/OnlyReviewsTab"),
             ),
           },
           {
             path: "feedback-details",
             element: lazyPage(
               () =>
-                import("../components/StudentComponents/ReviewTab/FeedbackDetailsPage"),
+                import("../components/student/reviews/FeedbackDetailsPage"),
             ),
           },
           {
             path: "review-form",
             element: lazyPage(
               () =>
-                import("../components/StudentComponents/ReviewTab/ReviewForm"),
+                import("../components/student/reviews/ReviewForm"),
             ),
           },
           {
             path: "review-display",
             element: lazyPage(
               () =>
-                import("../components/StudentComponents/ReviewTab/ReviewDisplay"),
+                import("../components/student/reviews/ReviewDisplay"),
             ),
           },
           {
             path: "allBookingSlots",
             element: lazyPage(
               () =>
-                import("../components/StudentComponents/ReviewTab/AllBookingSlotPage"),
+                import("../components/student/reviews/AllBookingSlotPage"),
             ),
           },
           {
@@ -316,7 +316,7 @@ const router = createBrowserRouter([
           {
             path: "overview",
             element: lazyPage(() =>
-              import("../components/InstructorComponent/InstructorAnalytics/InstructorAnalyticsDashboard").then(
+              import("../components/instructor/analytics/InstructorAnalyticsDashboard").then(
                 (module) => ({ default: module.InstructorAnalyticsDashboard }),
               ),
             ),
@@ -398,7 +398,7 @@ const router = createBrowserRouter([
             path: "bookingManagement",
             element: lazyPage(
               () =>
-                import("../components/InstructorComponent/StudentBookingWInst"),
+                import("../components/instructor/InstructorStudentBookings"),
             ),
           },
           {

@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { AdminButton } from "../admin/AdminPrimitives";
 import { AdminModal } from "../admin/AdminModal";
 import { useMutation } from "@apollo/client";
-import { GET_FAQS_BY_ADMIN } from "../../graphql/Queries/Faqs";
+import { GET_FAQS_BY_ADMIN } from "../../graphql/queries/Faqs";
 import { CREATE_FAQ } from "../../graphql/mutations/Faqs";
 import { CreateFaqInput } from "../../types/Faq";
 import toast from "react-hot-toast";

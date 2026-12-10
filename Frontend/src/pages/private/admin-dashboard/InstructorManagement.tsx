@@ -11,7 +11,7 @@ import {
 import {
   DELETE_INSTRUCTORS,
   GET_ALL_INSTRUCTORS_DETAILS,
-} from "../../../graphql/Queries/InstructorProfiles";
+} from "../../../graphql/queries/InstructorProfiles";
 import { FilterPopover } from "../../../components/admin/FilterPopOver";
 import { InstructorCard } from "../../../components/admin/InstructorCard";
 import { InstructorDetailModal } from "../../../components/admin/InstructorDetailModal";

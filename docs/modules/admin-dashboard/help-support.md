@@ -21,9 +21,9 @@ This module lets a super admin manage FAQs and the support contact email used by
 | `Frontend/src/components/admin/FaqForm.tsx` | Create FAQ dialog | Calls `CREATE_FAQ`; refetches `GET_FAQS_BY_ADMIN`. |
 | `Frontend/src/components/admin/FaqList.tsx` | FAQ list and edit/delete UI | Calls `GET_FAQS_BY_ADMIN`, `UPDATE_FAQ`, `DELETE_FAQ`. |
 | `Frontend/src/components/admin/ContactDetails.tsx` | Support-email management UI | Calls `GET_MY_CONTACT_DETAIL`, `CREATE_CONTACT_DETAIL`, `UPDATE_CONTACT_DETAIL`. |
-| `Frontend/src/graphql/Queries/Faqs.ts` | FAQ queries | Defines `GET_ALL_FAQS`, `GET_FAQS_BY_ADMIN`, `GET_FAQ_BY_ID`. |
+| `Frontend/src/graphql/queries/Faqs.ts` | FAQ queries | Defines `GET_ALL_FAQS`, `GET_FAQS_BY_ADMIN`, `GET_FAQ_BY_ID`. |
 | `Frontend/src/graphql/mutations/Faqs.ts` | FAQ mutations | Defines `CREATE_FAQ`, `UPDATE_FAQ`, `DELETE_FAQ`. |
-| `Frontend/src/graphql/Queries/AdminContact.ts` | Contact queries | Defines `GET_MY_CONTACT_DETAIL` and `GET_ALL_CONTACT_DETAILS`. |
+| `Frontend/src/graphql/queries/AdminContact.ts` | Contact queries | Defines `GET_MY_CONTACT_DETAIL` and `GET_ALL_CONTACT_DETAILS`. |
 | `Frontend/src/graphql/mutations/AdminContact.ts` | Contact mutations | Defines `CREATE_CONTACT_DETAIL`, `UPDATE_CONTACT_DETAIL`, `DELETE_CONTACT_DETAIL`, `SEND_CONTACT_EMAIL`. |
 
 ## Frontend GraphQL used by this module

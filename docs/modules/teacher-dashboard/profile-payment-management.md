@@ -23,7 +23,7 @@ This feature handles instructor Stripe onboarding and payment readiness. It also
 | `Frontend/src/pages/private/teacher-dashboard/StripePaymentRefresh.tsx` | Refresh route | Re-triggers Stripe account link flow. |
 | `Frontend/src/pages/private/teacher-dashboard/StripePaymentComplete.tsx` | Completion route | Verifies onboarding status after Stripe returns to the app. |
 | `Frontend/src/graphql/mutations/profile.ts` | Profile and Stripe GraphQL | Defines `GET_TEACHER_PROFILE`, `CREATE_STRIPE_ACCOUNT`, `REGENERATE_STRIPE_LINK`, `VERIFY_STRIPE_ONBOARDING`, and related profile operations. |
-| `Frontend/src/graphql/Queries/transactionQueries.ts` | Transaction queries | Used by `PaymentTab.tsx` for the dormant/history branch and stats. |
+| `Frontend/src/graphql/queries/transactionQueries.ts` | Transaction queries | Used by `PaymentTab.tsx` for the dormant/history branch and stats. |
 
 ## Frontend GraphQL
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@apollo/client";
 import { MessageSquare, Search, Star } from "lucide-react";
-import { GET_ALL_REVIEWS } from "../../../graphql/Queries/ReviewQueries";
+import { GET_ALL_REVIEWS } from "../../../graphql/queries/ReviewQueries";
 import { AdminAvatar, AdminButton, AdminPage, AdminPageHeader, AdminSection, AdminState, AdminStatus, formatAdminDate } from "../../../components/admin/AdminPrimitives";
 import { AdminModal } from "../../../components/admin/AdminModal";
 
