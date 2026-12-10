@@ -26,6 +26,7 @@ import {
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import AuthLayout from "../../../layouts/AuthLayout";
 import Logo from "../../../components/Logo";
+import GoogleAuthLink from "../../../components/public/GoogleAuthLink";
 import { useAuth } from "../../../context/AuthContext";
 import { LOGIN_DEMO, SIGN_IN } from "../../../graphql/mutations/auth";
 import { useMutation } from "@apollo/client";
@@ -67,7 +68,6 @@ const demoOptions: Array<{
   },
 ];
 
-const backendAuth = import.meta.env.VITE_APP_AUTH_URL;
 const SignIn: React.FC = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
@@ -338,16 +338,7 @@ const SignIn: React.FC = () => {
             </Typography>
           </Box>
 
-          <Box className="dsp-auth-social">
-            <a href={`${backendAuth}auth/google`}>
-              <img src="/auth/google_logo.png" alt="" />
-              Continue with Google
-            </a>
-            <a href={`${backendAuth}auth/facebook`}>
-              <img src="/auth/facebook_logo.png" alt="" />
-              Continue with Facebook
-            </a>
-          </Box>
+          <GoogleAuthLink />
 
           <Box sx={{ textAlign: "center", mt: 2 }}>
             <Typography variant="body2">

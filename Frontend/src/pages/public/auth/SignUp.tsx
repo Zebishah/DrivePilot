@@ -22,6 +22,7 @@ import {
 import { Eye, EyeOff } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import AuthLayout from "../../../layouts/AuthLayout";
+import GoogleAuthLink from "../../../components/public/GoogleAuthLink";
 import { useMutation, useQuery } from "@apollo/client";
 import {
   GET_SIGNUP_TOKEN_DETAILS,
@@ -52,8 +53,6 @@ const signUpSchema = z
     message: "Passwords don't match",
     path: ["confirmPassword"],
   });
-
-const backendAuth = import.meta.env.VITE_APP_AUTH_URL;
 
 type SignUpFormValues = z.infer<typeof signUpSchema>;
 
@@ -394,16 +393,7 @@ const SignUp: React.FC = () => {
             </Typography>
           </Box>
 
-          <Box className="dsp-auth-social">
-            <a href={`${backendAuth}auth/google`}>
-              <img src="/auth/google_logo.png" alt="" />
-              Continue with Google
-            </a>
-            <a href={`${backendAuth}auth/facebook`}>
-              <img src="/auth/facebook_logo.png" alt="" />
-              Continue with Facebook
-            </a>
-          </Box>
+          <GoogleAuthLink />
 
           <Typography className="dsp-auth-account-link" variant="body2">
             Already have an account? <Link to="/auth/signin">Sign in</Link>

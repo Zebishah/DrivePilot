@@ -762,8 +762,8 @@ const InstructorProfileSetup: React.FC = () => {
               <TextField
                 {...field}
                 fullWidth
+                className="dsp-instructor-description"
                 id="description"
-                placeholder="Personal Description"
                 multiline
                 rows={4}
                 error={!!errors.description}
@@ -782,28 +782,40 @@ const InstructorProfileSetup: React.FC = () => {
       sx={{ overflowY: "auto", height: "100%" }}
     >
       <Box sx={{ mt: 2 }}>
-        {/* Experience Selector (unchanged) */}
-        <FormControl fullWidth margin="normal" error={!!errors.experience}>
-          <InputLabel>Experience</InputLabel>
+        <Box sx={{ mb: 1 }}>
+          <InputLabel id="instructor-experience-label" htmlFor="experience">
+            Experience
+          </InputLabel>
           <Controller
             name="experience"
             control={control}
             render={({ field }) => (
-              <Select {...field} label="Experience">
+              <TextField
+                {...field}
+                id="experience"
+                fullWidth
+                select
+                error={!!errors.experience}
+                helperText={errors.experience?.message}
+                slotProps={{
+                  select: {
+                    displayEmpty: true,
+                    labelId: "instructor-experience-label",
+                  },
+                }}
+              >
+                <MenuItem value="" disabled>
+                  Select your experience
+                </MenuItem>
                 <MenuItem value="0-1">0-1 years</MenuItem>
                 <MenuItem value="1-3">1-3 years</MenuItem>
                 <MenuItem value="3-5">3-5 years</MenuItem>
                 <MenuItem value="5-10">5-10 years</MenuItem>
                 <MenuItem value="10+">10+ years</MenuItem>
-              </Select>
+              </TextField>
             )}
           />
-          {errors.experience && (
-            <Typography variant="body2" color="error">
-              {errors.experience.message}
-            </Typography>
-          )}
-        </FormControl>
+        </Box>
 
         <Typography variant="h6" sx={{ mt: 2, mb: 2 }}>
           Upload Documents
@@ -1187,6 +1199,7 @@ const InstructorProfileSetup: React.FC = () => {
         ))}
       </Stepper>
       <Box
+        key={activeStep}
         sx={{
           maxHeight: "50vh", // Adjust this value as needed
           overflowY: "auto",
