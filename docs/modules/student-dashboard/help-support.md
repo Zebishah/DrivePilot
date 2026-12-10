@@ -21,7 +21,7 @@ This feature provides the student-facing FAQ browser and support contact form. I
 | `Frontend/src/components/InstructorComponent/Help&Support/FaqList.tsx` | FAQ list renderer | Consumes FAQ data with show-more/show-less behavior. |
 | `Frontend/src/components/InstructorComponent/Help&Support/ContactSection.tsx` | Contact shell | Hosts the contact form inside the help/support route. |
 | `Frontend/src/components/InstructorComponent/Help&Support/ContactForm.tsx` | Student support form | Collects student message, validates inputs, and triggers send-contact mutation. |
-| `Frontend/src/hooks/UseFaqs's.ts` | FAQ hook | Wraps FAQ query logic. |
+| `Frontend/src/hooks/useFaqs.ts` | FAQ hook | Wraps FAQ query logic. |
 
 ## Frontend GraphQL
 
@@ -45,7 +45,7 @@ This feature provides the student-facing FAQ browser and support contact form. I
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/Faq'sTypes.js`
+- File: `server/src/graphql/typeDefs/faq.typeDefs.js`
   - Exposes FAQ query types.
 - File: `server/src/graphql/typeDefs/AdminContactTypes.js`
   - Exposes contact-detail and contact-email mutation shapes.
@@ -62,7 +62,7 @@ This feature provides the student-facing FAQ browser and support contact form. I
 
 | File | Role |
 |---|---|
-| `server/src/models/FAQ's.js` | FAQ records managed by admin |
+| `server/src/models/faq.model.js` | FAQ records managed by admin |
 | `server/src/models/AdminContact.js` | Contact-detail configuration source |
 | `server/src/services/FaqServices.js` | FAQ service layer |
 | `server/src/services/ContactAdminServices.js` | Admin contact-detail service layer |

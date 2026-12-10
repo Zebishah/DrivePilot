@@ -9,7 +9,7 @@ import {
   Person,
   QuestionAnswer,
 } from "@mui/icons-material";
-import { useFAQs } from "../../../hooks/UseFaqs's";
+import { useFAQs } from "../../../hooks/useFaqs";
 import { ContactFormData } from "../../../types/Faq";
 import { TabPanel } from "../../../components/InstructorComponent/Help&Support/TabPanel";
 import { FAQList } from "../../../components/InstructorComponent/Help&Support/FaqList";

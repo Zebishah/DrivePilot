@@ -219,7 +219,7 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
   - `Frontend/src/graphql/Queries/Faqs.ts`, `Frontend/src/graphql/Queries/AdminContact.ts`, and AdminContact mutations
 - **Backend:**
   - **Resolvers:** FAQ: `server/src/graphql/resolvers/Faqs.resolver.js` (e.g. getFaqsByAdmin, createFaq, updateFaq, deleteFaq). Contact: `server/src/graphql/resolvers/ContactDetail.resolver.js` – `getMyContactDetail`, `getAllContactDetails`; create/update in same or Contact service.
-  - **TypeDefs:** FAQ types in `server/src/graphql/typeDefs/Faq'sTypes.js` (or similar). Contact in `server/src/graphql/typeDefs/AdminContactTypes.js`.
+  - **TypeDefs:** FAQ types in `server/src/graphql/typeDefs/faq.typeDefs.js` (or similar). Contact in `server/src/graphql/typeDefs/AdminContactTypes.js`.
 - **Data flow:** FAQ: load list by admin → add/edit/delete via mutations → refetch. Contact: load current detail → create or update → refetch.
 
 ---
@@ -236,7 +236,7 @@ For each screen we list: **route**, **component(s)**, **what it does**, **GraphQ
 | Student management   | `/admin-dashboard/StudentManagement`   | `StudentManagement.tsx` + AdminComponents                         | `StudentQueries.ts`: GET_ALL_STUDENTS_ADMIN, DELETE_STUDENTS | resolvers.js: allStudentsWithLessonStats, deleteStudents |
 | Transactions         | `/admin-dashboard/transactions` | `AdminTransactionsPage.tsx`                                       | `transactionQueries.ts`: GET_ADMIN_*, GET_PLATFORM_COMMISSION_*, UPDATE_* | transaction.resolver, transaction.typeDefs |
 | Refund requests      | `/admin-dashboard/refund-requests`      | `AdminRefundRequestsPage.tsx`                                     | `refundRequest.ts`: GET_REFUND_REQUESTS, APPROVE/REJECT       | refundRequest.resolver, refundRequest.typeDefs |
-| Help & Support       | `/admin-dashboard/help-support` | `HelpSupport.tsx`, FaqTab, ContactDetails                         | Faqs.ts, AdminContact.ts + mutations        | Faqs.resolver, ContactDetail.resolver, Faq'sTypes, AdminContactTypes |
+| Help & Support       | `/admin-dashboard/help-support` | `HelpSupport.tsx`, FaqTab, ContactDetails                         | Faqs.ts, AdminContact.ts + mutations        | Faqs.resolver, ContactDetail.resolver, faq.typeDefs, AdminContactTypes |
 
 ---
 

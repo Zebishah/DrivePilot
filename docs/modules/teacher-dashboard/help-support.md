@@ -11,7 +11,7 @@ This page gives instructors access to FAQs and a contact form for reaching suppo
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/teacher-dashboard/HelpSuportPage.tsx` | Main page | Renders FAQ and Contact tabs; uses `useFAQs`. |
-| `Frontend/src/hooks/UseFaqs's.ts` | FAQ hook | Fetches FAQs and manages pagination/accordion state. |
+| `Frontend/src/hooks/useFaqs.ts` | FAQ hook | Fetches FAQs and manages pagination/accordion state. |
 | `Frontend/src/components/InstructorComponent/Help&Support/FaqList.tsx` | FAQ renderer | Displays FAQ items. |
 | `Frontend/src/components/InstructorComponent/Help&Support/ContactSection.tsx` | Contact tab shell | Hosts the contact form. |
 | `Frontend/src/components/InstructorComponent/Help&Support/ContactForm.tsx` | Contact submit form | Uses `SEND_CONTACT_EMAIL`. |
@@ -36,7 +36,7 @@ This page gives instructors access to FAQs and a contact form for reaching suppo
 
 ### FAQ backend
 
-- TypeDefs: `server/src/graphql/typeDefs/Faq'sTypes.js`
+- TypeDefs: `server/src/graphql/typeDefs/faq.typeDefs.js`
   - relevant query: `getAllFaqs`
 - Resolvers: `server/src/graphql/resolvers/Faqs.resolver.js`
   - relevant resolver: `Query.getAllFaqs`

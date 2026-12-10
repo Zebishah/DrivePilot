@@ -52,7 +52,7 @@ This module lets a super admin manage FAQs and the support contact email used by
 
 ### FAQ typeDefs and resolvers
 
-- TypeDefs file: `server/src/graphql/typeDefs/Faq'sTypes.js`
+- TypeDefs file: `server/src/graphql/typeDefs/faq.typeDefs.js`
   - Type: `Faq`
   - Query fields:
     - `getAllFaqs`

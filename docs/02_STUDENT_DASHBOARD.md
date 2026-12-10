@@ -178,14 +178,14 @@ Each section below lists the **route**, **main frontend files**, **what the scre
   - `Frontend/src/components/InstructorComponent/Help&Support/FaqList.tsx`
   - `Frontend/src/components/InstructorComponent/Help&Support/ContactSection.tsx`
   - `Frontend/src/components/InstructorComponent/Help&Support/ContactForm.tsx`
-  - `Frontend/src/hooks/UseFaqs's.ts`
+  - `Frontend/src/hooks/useFaqs.ts`
 - **Frontend GraphQL:**
   - `GET_ALL_FAQS` from `Frontend/src/graphql/Queries/Faqs.ts`
   - `SEND_CONTACT_EMAIL` from `Frontend/src/graphql/mutations/AdminContact.ts`
 - **Backend:**
-  - TypeDefs: `server/src/graphql/typeDefs/Faq'sTypes.js`, `server/src/graphql/typeDefs/AdminContactTypes.js`
+  - TypeDefs: `server/src/graphql/typeDefs/faq.typeDefs.js`, `server/src/graphql/typeDefs/AdminContactTypes.js`
   - Resolvers: `server/src/graphql/resolvers/Faqs.resolver.js`, `server/src/graphql/resolvers/ContactDetail.resolver.js`
-  - Models/services: `FAQ's`, `AdminContact`, FAQ/contact service files
+  - Models/services: `faq.model`, `AdminContact`, FAQ/contact service files
 - **Deep doc:** `docs/modules/student-dashboard/help-support.md`
 
 ---
