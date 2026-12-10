@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { MessageCircleQuestion, Mail, Plus } from "lucide-react";
-import FaqTab from "../../../components/AdminComponents/FaqTab";
-import ContactDetails from "../../../components/AdminComponents/ContactDetails";
+import FaqTab from "../../../components/admin/FaqTab";
+import ContactDetails from "../../../components/admin/ContactDetails";
 import { useAuth } from "../../../context/AuthContext";
 import { AdminPage, AdminPageHeader } from "../../../components/admin/AdminPrimitives";
 

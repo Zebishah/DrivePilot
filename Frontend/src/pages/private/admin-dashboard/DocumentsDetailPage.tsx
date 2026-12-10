@@ -12,8 +12,8 @@ import {
 } from "lucide-react";
 import { GET_ALL_INSTRUCTORS } from "../../../graphql/Queries/InstructorProfiles";
 import { Instructor, InstructorDocument } from "../../../types/Instructor";
-import { StatusDropdown } from "../../../components/AdminComponents/StatusDropdown";
-import { DocumentSlider } from "../../../components/AdminComponents/DocumentSlider";
+import { StatusDropdown } from "../../../components/admin/StatusDropdown";
+import { DocumentSlider } from "../../../components/admin/DocumentSlider";
 import { BackButton } from "../../../components/InstructorComponent/common/BackButton";
 
 export const DocumentDetailsPage: React.FC = () => {

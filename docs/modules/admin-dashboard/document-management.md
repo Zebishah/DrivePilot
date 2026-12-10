@@ -17,11 +17,11 @@ This module shows uploaded instructor documents, groups Swiss driving-license fi
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/components/AdminComponents/InstructorDocumentsTable.tsx` | Main documents list screen used by the route | Calls `GET_ALL_INSTRUCTORS`, flattens `instructor.documents`, groups Swiss License front/back, filters in the client, navigates to detail page. |
+| `Frontend/src/components/admin/InstructorDocumentsTable.tsx` | Main documents list screen used by the route | Calls `GET_ALL_INSTRUCTORS`, flattens `instructor.documents`, groups Swiss License front/back, filters in the client, navigates to detail page. |
 | `Frontend/src/pages/private/admin-dashboard/DocumentsDetailPage.tsx` | Detail page for one instructor and one document type | Reuses `GET_ALL_INSTRUCTORS`, finds the target instructor and document set in memory, renders profile + document viewer + status control. |
-| `Frontend/src/components/AdminComponents/StatusDropdown.tsx` | Status change control | Calls `UPDATE_DOCUMENT_STATUS`, refetches `GET_ALL_INSTRUCTORS`, supports collective update for grouped Swiss-license documents. |
+| `Frontend/src/components/admin/StatusDropdown.tsx` | Status change control | Calls `UPDATE_DOCUMENT_STATUS`, refetches `GET_ALL_INSTRUCTORS`, supports collective update for grouped Swiss-license documents. |
 | `Frontend/src/components/InstructorComponent/DocumentUpdate/DocumentUpdateModal.tsx` | Defines shared document GraphQL for admin/instructor tooling | Exports `UPDATE_DOCUMENT_STATUS`; also defines `GET_INSTRUCTOR_DOCUMENTS` and upload/update mutations used by broader document flows. |
-| `Frontend/src/components/AdminComponents/DocumentSlider.tsx` | Media/document preview helper | Used inside the detail page to browse document assets. |
+| `Frontend/src/components/admin/DocumentSlider.tsx` | Media/document preview helper | Used inside the detail page to browse document assets. |
 | `Frontend/src/graphql/Queries/InstructorProfiles.ts` | Shared instructor queries | Defines `GET_ALL_INSTRUCTORS`. |
 | `Frontend/src/types/Instructor.ts` | TS models for instructor and document rows | Used by table/detail page. |
 

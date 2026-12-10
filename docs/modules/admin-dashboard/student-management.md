@@ -18,10 +18,10 @@ This module lets admins browse students, filter them by admin-facing attributes,
 | File | Role | Integration |
 |---|---|---|
 | `Frontend/src/pages/private/admin-dashboard/StudentManagement.tsx` | Main route page | Calls `GET_ALL_STUDENTS_ADMIN` and `DELETE_STUDENTS`; manages filters, selection, delete mode, and detail modal state. |
-| `Frontend/src/components/AdminComponents/StudentFilterPopover.tsx` | Filter UI | Returns admin filter choices back to the page. |
-| `Frontend/src/components/AdminComponents/StudentCard.tsx` | Student card/list item | Displays summary data and selection control. |
-| `Frontend/src/components/AdminComponents/StudentDetailModal.tsx` | Detail modal | Shows expanded student information. |
-| `Frontend/src/components/AdminComponents/StudentDeleteConfirmationModal.tsx` | Delete confirmation dialog | Used for bulk delete confirmation. |
+| `Frontend/src/components/admin/StudentFilterPopover.tsx` | Filter UI | Returns admin filter choices back to the page. |
+| `Frontend/src/components/admin/StudentCard.tsx` | Student card/list item | Displays summary data and selection control. |
+| `Frontend/src/components/admin/StudentDetailModal.tsx` | Detail modal | Shows expanded student information. |
+| `Frontend/src/components/admin/StudentDeleteConfirmationModal.tsx` | Delete confirmation dialog | Used for bulk delete confirmation. |
 | `Frontend/src/graphql/Queries/StudentQueries.ts` | GraphQL operations | Defines `GET_ALL_STUDENTS_ADMIN` and `DELETE_STUDENTS`. |
 | `Frontend/src/types/Student.ts` | TS interfaces | Defines `StudentDetail` and `StudentFilterOptions`. |
 

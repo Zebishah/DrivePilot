@@ -12,10 +12,10 @@ import {
   DELETE_INSTRUCTORS,
   GET_ALL_INSTRUCTORS_DETAILS,
 } from "../../../graphql/Queries/InstructorProfiles";
-import { FilterPopover } from "../../../components/AdminComponents/FilterPopOver";
-import { InstructorCard } from "../../../components/AdminComponents/InstructorCard";
-import { InstructorDetailModal } from "../../../components/AdminComponents/InstructorDetailModal";
-import { DeleteConfirmationModal } from "../../../components/AdminComponents/DeleteConfirmation";
+import { FilterPopover } from "../../../components/admin/FilterPopOver";
+import { InstructorCard } from "../../../components/admin/InstructorCard";
+import { InstructorDetailModal } from "../../../components/admin/InstructorDetailModal";
+import { DeleteConfirmationModal } from "../../../components/admin/DeleteConfirmation";
 import { FilterOptions, Instructor } from "../../../types/Instructor";
 
 export const InstructorManagement: React.FC = () => {

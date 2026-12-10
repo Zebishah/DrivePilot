@@ -52,7 +52,7 @@ Result:
 
 ### Status: DONE
 
-Implemented in `Frontend/src/components/AdminComponents/StudentBookingTable.tsx`:
+Implemented in `Frontend/src/components/admin/StudentBookingTable.tsx`:
 - `getAdminLessonDisplayStatus()` maps raw `refund` to `Refunded`.
 - Table row chip renders `Refunded`.
 - Added dedicated `Refunded` filter option.

@@ -477,7 +477,7 @@ const router = createBrowserRouter([
           {
             path: "bookingManagement",
             element: lazyPage(
-              () => import("../components/AdminComponents/StudentBookingTable"),
+              () => import("../components/admin/StudentBookingTable"),
             ),
           },
           {
@@ -490,7 +490,7 @@ const router = createBrowserRouter([
             path: "documentsManagement",
             element: lazyPage(
               () =>
-                import("../components/AdminComponents/InstructorDocumentsTable"),
+                import("../components/admin/InstructorDocumentsTable"),
             ),
           },
           {

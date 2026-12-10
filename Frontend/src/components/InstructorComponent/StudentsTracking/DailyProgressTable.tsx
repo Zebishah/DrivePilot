@@ -5,7 +5,7 @@ import { useMutation } from "@apollo/client";
 import { CANCEL_BOOKING } from "../../../graphql/mutations/studentBooking";
 import { UPDATE_SLOT_STATUS } from "../../../graphql/mutations/studentBooking";
 import { toast } from "react-hot-toast";
-import ConfirmationModal from "../../AdminComponents/ConfirmationModal";
+import ConfirmationModal from "../../admin/ConfirmationModal";
 
 type TabType = "upcoming" | "cancelled" | "history";
 

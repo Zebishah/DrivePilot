@@ -133,7 +133,7 @@ Recipients:
 
 ### 3) Admin panel
 
-- Updated `Frontend/src/components/AdminComponents/StudentBookingTable.tsx`:
+- Updated `Frontend/src/components/admin/StudentBookingTable.tsx`:
   - `refund` status now displays **Refunded** (not Cancelled).
   - Added `Cancelled By` column in booking table.
   - Improved cancellation datetime formatting.
