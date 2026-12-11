@@ -1,4 +1,5 @@
 import React from "react";
+import { recoverRouteAsset } from "../../utils/routeAssetRecovery";
 
 interface State {
   hasError: boolean;
@@ -17,6 +18,12 @@ export default class RouteErrorBoundary extends React.Component<
   componentDidCatch(error: Error, info: React.ErrorInfo) {
     // Record the exception type and component stack, without form values or URLs.
     console.error("DrivePilot route render failed", error.name, info.componentStack);
+
+    recoverRouteAsset(error, {
+      online: navigator.onLine,
+      getStorage: () => window.sessionStorage,
+      reload: () => window.location.reload(),
+    });
   }
 
   render() {
