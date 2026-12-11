@@ -105,7 +105,7 @@ export function ReviewerSection() {
     >
       <div className="ai-reviewer-intro">
         <span className="ai-eyebrow">
-          <span /> FOR RECRUITERS & PRODUCT REVIEWERS
+          <span /> REVIEWER PREVIEW
         </span>
         <h2 id="reviewer-title">
           See the product.
@@ -121,7 +121,7 @@ export function ReviewerSection() {
           className="ai-button ai-button--outline"
           to="/auth/signin#recruiter-preview"
         >
-          Open the role demos <ArrowUpRight size={17} />
+          Open reviewer preview <ArrowUpRight size={17} />
         </Link>
       </div>
       <div className="ai-reviewer-roles">

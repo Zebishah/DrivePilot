@@ -29,7 +29,7 @@ test("authorization rejects anonymous users and non-admin admin operations", () 
 test("demo workspaces cannot perform guarded mutations", () => {
   assert.throws(
     () => requireLiveWorkspace({ id: "demo-admin", role: "Admin", isDemo: true }),
-    /Demo mode: this action is disabled in the recruiter preview/,
+    /Demo mode: this action is disabled in the reviewer preview/,
   );
   assert.doesNotThrow(() =>
     requireLiveWorkspace({ id: "admin-1", role: "Admin", isDemo: false }),
