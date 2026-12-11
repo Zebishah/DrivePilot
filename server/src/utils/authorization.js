@@ -33,7 +33,7 @@ function requireLiveWorkspace(user) {
   const authenticatedUser = requireAuthenticatedUser(user);
   if (authenticatedUser.isDemo) {
     throw new ForbiddenError(
-      "Demo mode: this action is disabled in the recruiter preview.",
+      "Demo mode: this action is disabled in the reviewer preview.",
     );
   }
   return authenticatedUser;

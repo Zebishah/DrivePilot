@@ -36,7 +36,7 @@ export default function Footer() {
               <a href="/#engineering">
                 Your AI assistant
               </a>
-              <a href="/#recruiters">Recruiter demos</a>
+              <a href="/#recruiters">Reviewer preview</a>
               <a href="/#faq">FAQ</a>
             </div>
             <div>

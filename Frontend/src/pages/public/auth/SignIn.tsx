@@ -363,7 +363,7 @@ const SignIn: React.FC = () => {
             <Box className="dsp-demo-preview__header">
               <Box>
                 <Typography className="dsp-demo-preview__eyebrow">
-                  For recruiters & product reviewers
+                  Reviewer preview
                 </Typography>
                 <Typography
                   id="dsp-demo-title"

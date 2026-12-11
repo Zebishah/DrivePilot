@@ -165,7 +165,7 @@ export default function Sidebar({
             {roleLabel}
           </span>
           {userIsDemo ? (
-            <span className="dsp-sidebar__demo-badge">Recruiter Demo</span>
+            <span className="dsp-sidebar__demo-badge">Reviewer preview</span>
           ) : null}
         </Box>
       </Box>
