@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Button } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -11,7 +11,6 @@ import {
   FaCar,
   FaCogs,
   FaMoneyBillWave,
-  FaRegCheckCircle,
 } from "react-icons/fa";
 import { IoStarSharp } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";

@@ -1,8 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { useQuery, useMutation, NetworkStatus } from "@apollo/client";
 import {
-  Plus,
-  Download,
+  
   Trash2,
   Filter,
   AlertTriangle,
@@ -40,7 +39,7 @@ export const StudentManagement: React.FC = () => {
   );
   const [deleteStudents, { loading: deleting }] = useMutation(DELETE_STUDENTS);
 
-  const students: StudentDetail[] = data?.allStudentsWithLessonStats || [];
+  const students: StudentDetail[] = useMemo(() => data?.allStudentsWithLessonStats || [], [data?.allStudentsWithLessonStats]);
 
   const isRefetching = networkStatus === NetworkStatus.refetch;
   // Get unique locations for filter

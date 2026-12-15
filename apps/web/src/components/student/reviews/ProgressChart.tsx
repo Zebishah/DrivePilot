@@ -15,8 +15,6 @@ interface ProgressChartProps {
 
 const ProgressChart: React.FC<ProgressChartProps> = ({
   completedHours,
-  remainingHours,
-  totalRequiredHours,
   studentInfo,
 }) => {
   // Generate sample weekly data based on completed hours
@@ -24,7 +22,7 @@ const ProgressChart: React.FC<ProgressChartProps> = ({
     const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
     const baseHours = completedHours / 7;
 
-    return days.map((day, index) => ({
+    return days.map((day) => ({
       day,
       hours: Math.max(0, baseHours + (Math.random() - 0.5) * baseHours * 0.5),
     }));

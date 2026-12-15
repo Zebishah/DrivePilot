@@ -1,9 +1,7 @@
 
 import Banner3 from "./public/Banner3";
 
-type Props = {};
-
-const Banner = (props: Props) => {
+const Banner = () => {
   return (
     <div className="">
       <Banner3
@@ -17,17 +15,4 @@ const Banner = (props: Props) => {
   );
 };
 export default Banner;
-
-
-
-
-
-
-
-
-
-
-
-
-
 

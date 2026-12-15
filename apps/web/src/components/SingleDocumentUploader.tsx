@@ -16,7 +16,7 @@ import {
   Image as ImageIcon,
   InsertDriveFile,
 } from "@mui/icons-material";
-import type { UseFormSetValue } from "react-hook-form";
+import type { SetValueConfig } from "react-hook-form";
 
 // Define document type
 type DocumentType = "Driving License" | "ID Card";
@@ -31,7 +31,7 @@ type SingleDocumentUploaderProps = {
   documentType: DocumentType;
   onFileUpload: (file: File | null, documentType: DocumentType) => void;
   documentFile?: DocumentFile;
-  setValue: UseFormSetValue<any>;
+  setValue: (name: "documents", values: { documentType: DocumentType; documentUrl: string }[], options?: SetValueConfig) => void;
   accept?: string;
 };
 

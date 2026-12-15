@@ -11,13 +11,10 @@ import {
 } from "@mui/material";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { IoMdTime } from "react-icons/io";
-import { TiLocationOutline } from "react-icons/ti";
-import { SlCalender } from "react-icons/sl";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
-import styled from "styled-components";
 import { CalendarCheck2 } from "lucide-react";
 import { Clear } from "@mui/icons-material";
 import {
@@ -29,9 +26,6 @@ import {
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 import HourSlotModal from "../student/HourSlotModal";
-import { getDurationInHours } from "../../utils/HourSlotsUtills";
-import { IoTimeOutline } from "react-icons/io5";
-import { Slot } from "../../types/Student";
 import { GET_INSTRUCTOR_PROFILE } from "../../graphql/mutations/instructorPublic";
 import { useQuery } from "@apollo/client";
 
@@ -57,32 +51,11 @@ interface AvailabilityProps {
   instructorData: string;
 }
 
-const CalendarIconWrapper = styled.div`
-  position: relative;
-`;
-
-const CalendarIconButton = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background-color: #5fc2d3;
-  cursor: pointer;
-  position: relative;
-`;
-
-const CustomDatePicker = styled(DatePicker)`
-  .react-datepicker-popper {
-    z-index: 2;
-    transform: translate3d(-30%, -50%, 0) !important;
-  }
-`;
+type DayCard = React.ComponentProps<typeof HourSlotModal>["originalSlot"];
+type AvailabilityDay = Pick<DayCard, "id" | "date" | "availableSlots">;
 
 const Availability: React.FC<AvailabilityProps> = ({
-  availabilityData,
   loading,
-  onSelectAvailability,
   selectedPackage,
 }) => {
   const { id: instructorData } = useParams<{ id: string }>();
@@ -97,9 +70,9 @@ const Availability: React.FC<AvailabilityProps> = ({
   });
 
   const [selectedDate, setSelectedDate] = useState<dayjs.Dayjs | null>(null);
-  const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
+  
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedDayData, setSelectedDayData] = useState<any>(null);
+  const [selectedDayData, setSelectedDayData] = useState<DayCard | null>(null);
   const [hourSlotLoading, setHourSlotLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -115,16 +88,16 @@ const Availability: React.FC<AvailabilityProps> = ({
 
   // Create an array of available dates from availabilityData
   const availableDates = useMemo(() => {
-    const availabilityList =
+    const availabilityList: AvailabilityDay[] =
       data?.getInstructorPublicProfile?.availability || [];
 
     return availabilityList
       .filter(
-        (day: any) =>
+        (day) =>
           dayjs(day.date).isAfter(dayjs(), "day") ||
           dayjs(day.date).isSame(dayjs(), "day")
       )
-      .map((day: any) => dayjs(day.date));
+      .map((day) => dayjs(day.date));
   }, [data]);
 
   const calculateDuration = (startTime: string, endTime: string) => {
@@ -140,11 +113,11 @@ const Availability: React.FC<AvailabilityProps> = ({
 
   // Group availability by date - show one card per date
   const groupedAvailability = useMemo(() => {
-    const availabilityList =
+    const availabilityList: AvailabilityDay[] =
       data?.getInstructorPublicProfile?.availability || [];
 
     return availabilityList
-      .filter((day: any) => {
+      .filter((day) => {
         const dayDate = dayjs(day.date);
 
         // Skip past days
@@ -166,12 +139,12 @@ const Availability: React.FC<AvailabilityProps> = ({
 
         return true;
       })
-      .map((day: any) => {
+      .map((day) => {
         const slots = day.availableSlots || [];
-        const availableCount = slots.filter((s: any) => !s.booked).length;
+        const availableCount = slots.filter((s) => !s.booked).length;
 
         // Calculate total time range
-        const times = slots.map((s: any) => ({
+        const times = slots.map((s) => ({
           start: dayjs(`2000-01-01 ${s.startTime}`),
           end: dayjs(`2000-01-01 ${s.endTime}`),
         }));
@@ -213,13 +186,7 @@ const Availability: React.FC<AvailabilityProps> = ({
     return isPastDate || !isAvailable;
   };
 
-  const CustomInput = React.forwardRef(({ value, onClick }: any, ref: any) => (
-    <CalendarIconButton onClick={onClick} ref={ref}>
-      <SlCalender style={{ color: "var(--ws-ink, #000000)" }} />
-    </CalendarIconButton>
-  ));
-
-  const handleDayCardClick = (dayData: any) => {
+  const handleDayCardClick = (dayData: DayCard) => {
     setSelectedDayData(dayData);
     setModalOpen(true);
   };
@@ -288,7 +255,7 @@ const Availability: React.FC<AvailabilityProps> = ({
           replace: true,
         });
       }
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong. Please try again.");
     } finally {
       setHourSlotLoading(false);
@@ -441,13 +408,13 @@ const Availability: React.FC<AvailabilityProps> = ({
                       className: "dsp-booking-availability__date-picker",
                     },
                     day: {
-                      sx: (ownerState: any) => {
-                        const day = ownerState.day as dayjs.Dayjs;
+                      sx: (ownerState: unknown) => {
+                        const day = (ownerState as {day: dayjs.Dayjs}).day;
                         const isAvailable = availableDates.some((d) =>
                           d.isSame(day, "day")
                         );
 
-                        const base: any = {
+                        const base = {
                           "&.MuiPickersDay-root": {
                             borderRadius: "50%",
                             '&[aria-current="date"]': {

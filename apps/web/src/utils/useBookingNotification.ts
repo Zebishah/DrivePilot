@@ -83,7 +83,7 @@ export const useBookingNotifications = (userId: string, role: string) => {
       }
     };
 
-    const handleRegistered = (data: any) => {
+    const handleRegistered = (data: unknown) => {
       console.log(`✅ ${role} registration confirmed:`, data);
       setIsRegistered(true);
     };

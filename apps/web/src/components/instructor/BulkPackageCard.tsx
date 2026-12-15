@@ -7,7 +7,6 @@ import {
   Button,
   Grid,
   Box,
-  IconButton,
 } from "@mui/material";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -22,9 +21,7 @@ const BulkPackageCard = ({
   cost,
   startDate,
   endDate,
-  lessonFee,
   save,
-  discount,
   finalPrice,
   packageDiscount,
   title,
@@ -170,10 +167,8 @@ const BulkLessonPackages = ({ tariff, onPackageSelect }) => {
 
   const {
     lessonFee,
-    packageDiscount,
     bulkPackages,
     PackageDiscountStartDate,
-    PackageDiscountEndDate,
   } = tariff;
 
   // Carousel settings

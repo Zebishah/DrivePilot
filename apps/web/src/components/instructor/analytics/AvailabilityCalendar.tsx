@@ -2,40 +2,28 @@ import React, { useState, useMemo } from "react";
 import {
   Box,
   Typography,
-  Button,
   Card,
   CardContent,
-  IconButton,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
   Grid,
   Badge,
   Divider,
-  InputLabel,
-  CircularProgress,
 } from "@mui/material";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
-import { TimePicker } from "@mui/x-date-pickers/TimePicker";
 import { PickersDay, PickersDayProps } from "@mui/x-date-pickers/PickersDay";
 import {
   format,
-  isAfter,
   startOfDay,
   isSameDay,
   isBefore,
-  isToday,
 } from "date-fns";
-import { useQuery, useMutation } from "@apollo/client";
+import { useQuery } from "@apollo/client";
 
 import { toast } from "react-hot-toast";
 
 import {
-  ADD_AVAILABILITY_SLOT,
-  DELETE_AVAILABILITY_SLOT,
+
   GET_TEACHER_AVAILABILITY,
 } from "../../../graphql/mutations/availability";
 
@@ -108,15 +96,9 @@ function CustomDay(
 
 export const AvailabilityTabOverview: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [startTime, setStartTime] = useState<Date | null>(null);
-  const [endTime, setEndTime] = useState<Date | null>(null);
-  const [isAddSlotOpen, setIsAddSlotOpen] = useState(false);
-  const [isAddingSlot, setIsAddingSlot] = useState(false);
-  const [isDeletingSlot, setIsDeletingSlot] = useState<string | null>(null);
-
   const today = startOfDay(new Date());
 
-  const { data, loading, refetch } = useQuery(GET_TEACHER_AVAILABILITY, {
+  const { data } = useQuery(GET_TEACHER_AVAILABILITY, {
     variables: { month: format(selectedDate || new Date(), "yyyy-MM-dd") },
     fetchPolicy: "network-only", // Don't use cache
     notifyOnNetworkStatusChange: true, // To show loading state during refetch
@@ -143,29 +125,6 @@ export const AvailabilityTabOverview: React.FC = () => {
     }));
   }, [data?.teacherAvailability]);
 
-  const [addSlot] = useMutation(ADD_AVAILABILITY_SLOT, {
-    onCompleted: () => {
-      toast.success("Availability slot added successfully");
-      setIsAddingSlot(false);
-      refetch();
-    },
-    onError: (error) => {
-      toast.error(`Failed to add availability slot: ${error.message}`);
-      setIsAddingSlot(false);
-    },
-  });
-  const [deleteSlot] = useMutation(DELETE_AVAILABILITY_SLOT, {
-    onCompleted: () => {
-      toast.success("Slot deleted successfully");
-      setIsDeletingSlot(null);
-      refetch();
-    },
-    onError: (error) => {
-      toast.error(`Failed to delete slot: ${error.message}`);
-      setIsDeletingSlot(null);
-    },
-  });
-
   const handleDateChange = (date: Date | null) => {
     if (date && isBefore(startOfDay(date), today)) {
       toast.error("Cannot select past dates");
@@ -176,121 +135,7 @@ export const AvailabilityTabOverview: React.FC = () => {
 
   const handleCalendarDateClick = (date: Date | null) => {
     handleDateChange(date);
-    setIsAddSlotOpen(true);
   };
-
-  const handleAddButtonClick = () => {
-    setSelectedDate(null);
-    setStartTime(null);
-    setEndTime(null);
-    setIsAddSlotOpen(true);
-  };
-
-  const handleAddSlot = async () => {
-    if (!selectedDate || !startTime || !endTime) {
-      toast.error("Please fill in all fields");
-      return;
-    }
-
-    if (isAfter(startTime, endTime)) {
-      toast.error("Start time must be before end time");
-      return;
-    }
-
-    // Additional check for today's time slots
-    if (isToday(selectedDate)) {
-      const now = new Date();
-      if (isBefore(startTime, now)) {
-        toast.error("Start time must be in the future for today");
-        return;
-      }
-    }
-
-    setIsAddingSlot(true);
-
-    try {
-      await addSlot({
-        variables: {
-          input: {
-            date: format(selectedDate, "yyyy-MM-dd"),
-            startTime: format(startTime, "HH:mm"),
-            endTime: format(endTime, "HH:mm"),
-            status: "available",
-          },
-        },
-      });
-
-      handleReset();
-      setIsAddSlotOpen(false);
-    } catch (error) {
-      // Error handled by mutation onError callback
-      console.error("Error adding slot:", error);
-      toast.error("Failed to add slot");
-    }
-  };
-
-  const handleReset = () => {
-    // setSelectedDate(null);
-    setStartTime(null);
-    setEndTime(null);
-  };
-
-  const handleDeleteSlot = async (id: string) => {
-    setIsDeletingSlot(id);
-    try {
-      await deleteSlot({
-        variables: { id },
-      });
-      await refetch();
-      toast.success("Slot deleted successfully");
-    } catch (error) {
-      toast.error("Failed to delete slot");
-    }
-  };
-  const filteredSlots = useMemo(() => {
-    if (!data?.teacherAvailability || !Array.isArray(data.teacherAvailability))
-      return [];
-
-    // If no date is selected, show all slots
-    if (!selectedDate) return data.teacherAvailability;
-
-    // If a date is selected, filter for that date
-    const formattedSelectedDate = format(selectedDate, "yyyy-MM-dd");
-
-    return data.teacherAvailability.filter((slot: AvailabilitySlot) => {
-      try {
-        // Handle possible invalid date formats more safely
-        const slotDate = slot.date ? slot.date.substring(0, 10) : ""; // Get YYYY-MM-DD format
-        return slotDate === formattedSelectedDate;
-      } catch (err) {
-        console.error("Error filtering date:", err, slot);
-        return false; // Skip invalid slots
-      }
-    });
-  }, [data?.teacherAvailability, selectedDate]);
-
-  // Sort slots chronologically if showing all slots
-  const displaySlots = useMemo(() => {
-    if (!filteredSlots.length) return [];
-
-    return [...filteredSlots].sort((a, b) => {
-      try {
-        // First compare by date - safely handle missing properties
-        const dateA = a.date || "";
-        const dateB = b.date || "";
-        const dateComparison = dateA.localeCompare(dateB);
-        if (dateComparison !== 0) return dateComparison;
-
-        // Then compare by start time if dates are the same
-        const startTimeA = a.startTime || "";
-        const startTimeB = b.startTime || "";
-        return startTimeA.localeCompare(startTimeB);
-      } catch (err) {
-        console.error("Error sorting slots:", err);
-        return 0; // Keep original order on error
-      }
-    });
-  }, [filteredSlots]);
 
   return (
     <div className="h-full">

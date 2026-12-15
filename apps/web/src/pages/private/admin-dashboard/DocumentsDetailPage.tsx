@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@apollo/client";
 import {
-  ArrowLeft,
+  
   MapPin,
   Phone,
   Mail,

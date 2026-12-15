@@ -1,3 +1,4 @@
+import type { FiltersState, SearchInstructor } from "./searchTypes";
 import type React from "react";
 import { useState, useEffect } from "react";
 import { useMutation, useQuery } from "@apollo/client";
@@ -34,18 +35,6 @@ const UNSAVE_INSTRUCTOR = gql`
   }
 `;
 
-type FiltersState = {
-  coordinates: null | number[];
-  areaRadius: number;
-  rating: number;
-  transmission: string | null;
-  gender: string | null;
-  price: number[];
-  activeFilters: Record<string, any>;
-  availability: string[];
-  city: string;
-  addressFilterApplied: boolean;
-};
 const formatSearchDate = (date: string) => {
   const parsed = new Date(date);
   return Number.isNaN(parsed.getTime())
@@ -57,10 +46,10 @@ const formatSearchDate = (date: string) => {
       });
 };
 
-const getNextAvailableSlot = (instructor: any) =>
+const getNextAvailableSlot = (instructor: SearchInstructor) =>
   (instructor.availability || [])
-    .flatMap((day: any) => day.availableSlots || [])
-    .find((slot: any) => !slot.booked && slot.status !== "booked");
+    .flatMap((day) => day.availableSlots || [])
+    .find((slot) => !slot.booked && slot.status !== "booked");
 
 const InstructorsInfo: React.FC<{
   studentMode?: boolean;
@@ -207,16 +196,16 @@ const InstructorsInfo: React.FC<{
   //   });
   // };
 
-  const instructors = data?.getNearbyInstructors?.instructors || [];
+  const instructors: SearchInstructor[] = data?.getNearbyInstructors?.instructors || [];
   const matchingInstructors = instructors.filter(
-    (instructor: any) =>
+    (instructor) =>
       instructor.verificationStatus !== "rejected" &&
       instructor.verificationStatus !== "pending",
   );
   const visibleInstructors = embedded
     ? matchingInstructors.slice(0, 3)
     : matchingInstructors;
-  const comparedInstructors = visibleInstructors.filter((instructor: any) =>
+  const comparedInstructors = visibleInstructors.filter((instructor) =>
     compareIds.includes(instructor._id),
   );
   const onlyPendingInstructors =
@@ -287,7 +276,7 @@ const InstructorsInfo: React.FC<{
 
   // Function to remove a specific filter
   const handleDeleteFilter = (key: string) => {
-    const resetFilterMap: Record<string, any> = {
+    const resetFilterMap: Record<string, unknown> = {
       price: [1000, 10000],
       rating: 0,
       transmission: null,
@@ -461,7 +450,7 @@ const InstructorsInfo: React.FC<{
         <div className="dsp-instructor-results__workspace">
           {/* Instructor List */}
           <div className="dsp-instructor-results__list">
-            {visibleInstructors.map((instructor: any) => {
+            {visibleInstructors.map((instructor) => {
               const paymentReady = instructor.isPaymentReady;
               const nextSlot = getNextAvailableSlot(instructor);
               const reviewsCount = Number(instructor.reviewsCount || 0);
@@ -671,7 +660,7 @@ const InstructorsInfo: React.FC<{
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
-                {markers.map((marker: any) => (
+                {markers.map((marker: { id: string; position: [number, number] }) => (
                   <Marker key={marker.id} position={marker.position} />
                 ))}
               </MapContainer>
@@ -689,7 +678,7 @@ const InstructorsInfo: React.FC<{
             <strong>{compareIds.length}</strong> instructors selected
           </span>
           <Box className="dsp-instructor-compare-bar__items">
-            {comparedInstructors.map((instructor: any) => (
+            {comparedInstructors.map((instructor) => (
               <span key={instructor._id}>
                 {instructor.firstName} {instructor.lastName}
               </span>

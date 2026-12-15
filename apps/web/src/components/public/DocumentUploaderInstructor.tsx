@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect } from "react";
 import { Paper, Typography, Button, Box, IconButton } from "@mui/material";
 import { Upload, Delete } from "@mui/icons-material";
 import DescriptionIcon from "@mui/icons-material/Description";
-import type { UseFormSetValue } from "react-hook-form";
 
 // Define the type for a single document
 type Document = {
@@ -16,7 +15,7 @@ type DocumentUploaderInstructorProps = {
   onFileUpload: (file: File | null, documentType: string) => void;
   selectedFile: File | null;
   setSelectedFile: (file: File | null) => void;
-  setValue: UseFormSetValue<any>;
+  setValue: (name: "documents", files: File[]) => void;
   documentType: string;
   allowMultiple?: boolean;
 };

@@ -3,21 +3,18 @@ import {
   Box,
   Card,
   CardContent,
-  ListItemIcon,
   Typography,
 } from "@mui/material";
 import { List, ListItem } from "@mui/material";
 import CircleIcon from "@mui/icons-material/Circle";
 import { FaRegCheckCircle } from "react-icons/fa";
 interface SummaryProps {
-  instructorData: any;
-  tariffData: any;
+  instructorData: { description?: string; languagePreference?: string[] } | null | undefined;
+  tariffData: unknown;
   loading: boolean;
 }
 const Summary: React.FC<SummaryProps> = ({
   instructorData,
-  tariffData,
-  loading,
 }) => {
   return (
     <div>

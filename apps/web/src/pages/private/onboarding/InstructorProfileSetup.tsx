@@ -862,7 +862,7 @@ const InstructorProfileSetup: React.FC = () => {
                     setSelectedFile={(file) =>
                       handleFileUpload(file, "Swiss Driving License (Front)")
                     }
-                    setValue={setValue}
+                    setValue={(field, files) => setValue(field, files.map(() => ({ documentType: docType })))}
                     documentType="Swiss Driving License (Front)"
                   />
                 </Box>
@@ -884,7 +884,7 @@ const InstructorProfileSetup: React.FC = () => {
                     setSelectedFile={(file) =>
                       handleFileUpload(file, "Swiss Driving License (Back)")
                     }
-                    setValue={setValue}
+                    setValue={(field, files) => setValue(field, files.map(() => ({ documentType: docType })))}
                     documentType="Swiss Driving License (Back)"
                   />
                 </Box>
@@ -898,7 +898,7 @@ const InstructorProfileSetup: React.FC = () => {
                     ?.file || null
                 }
                 setSelectedFile={(file) => handleFileUpload(file, docType)}
-                setValue={setValue}
+                setValue={(field, files) => setValue(field, files.map(() => ({ documentType: docType })))}
                 documentType={docType}
               />
             )}
@@ -1112,7 +1112,7 @@ const InstructorProfileSetup: React.FC = () => {
                       allowMultiple={
                         docType === "Refresher Training Certificates"
                       }
-                      setValue={setValue}
+                      setValue={(field, files) => setValue(field, files.map(() => ({ documentType: docType })))}
                       documentType={docType}
                     />
                   )}

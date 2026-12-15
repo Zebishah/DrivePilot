@@ -57,10 +57,7 @@ export const DailyProgressTable: React.FC<DailyProgressTableProps> = ({
       toast.error(message);
     }
   };
-  const openCancelModal = (bookingId: string, slotId: string) => {
-    setCancelTarget({ bookingId, slotId });
-    setIsCancelModalOpen(true);
-  };
+  
   const closeCancelModal = () => {
     setIsCancelModalOpen(false);
     setCancelTarget(null);

@@ -1,8 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { useQuery, useMutation, NetworkStatus } from "@apollo/client";
 import {
-  Plus,
-  Download,
+  
   Trash2,
   Filter,
   AlertTriangle,
@@ -37,7 +36,7 @@ export const InstructorManagement: React.FC = () => {
   const [deleteInstructors, { loading: deleting }] =
     useMutation(DELETE_INSTRUCTORS);
 
-  const instructors: Instructor[] = data?.allInstructorsWithDetails || [];
+  const instructors: Instructor[] = useMemo(() => data?.allInstructorsWithDetails || [], [data?.allInstructorsWithDetails]);
 
   const isRefetching = networkStatus === NetworkStatus.refetch;
   // Apply filters to instructors

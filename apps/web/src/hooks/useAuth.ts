@@ -10,7 +10,7 @@ export const useAuth = () => {
     (state: RootState) => state.auth
   );
 
-  const login = async (credentials: { email: string; password: string }) => {
+  const login: (credentials: { email: string; password: string }) => Promise<void> = async () => {
     try {
       // Implement your login logic here
       // const response = await authApi.login(credentials);
@@ -20,11 +20,11 @@ export const useAuth = () => {
     }
   };
 
-  const register = async (userData: {
+  const register: (userData: {
     email: string;
     password: string;
     name: string;
-  }) => {
+  }) => Promise<void> = async () => {
     try {
       // Implement your registration logic here
       // const response = await authApi.register(userData);

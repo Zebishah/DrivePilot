@@ -1,11 +1,6 @@
 import React from "react";
 import {
   Container,
-  Grid,
-  Card,
-  CardContent,
-  Avatar,
-  Typography,
 } from "@mui/material";
 
 const testimonials = [

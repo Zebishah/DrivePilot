@@ -14,7 +14,6 @@ import { useAuth } from "../../../context/AuthContext";
 import { useBookingSlots } from "../../../hooks/ReviewSystem";
 import { useStudentHoursProgress } from "../../../hooks/UseStudentHourProgress";
 import {
-  useDeleteReview,
   useInstructorReviews,
 } from "../../../hooks/UseReview";
 
@@ -38,19 +37,14 @@ const AllBookingSlotsPage: React.FC<AllBookingSlotsPageProps> = () => {
   const {
     bookingSlots,
     loading: slotsLoading,
-    refetch: refetchSlots,
   } = useBookingSlots();
 
-  const { hoursProgress, loading: progressLoading } =
+  const { loading: progressLoading } =
     useStudentHoursProgress(studentId);
 
   const {
-    reviews,
     loading: reviewsLoading,
-    refetch: refetchReviews,
   } = useInstructorReviews(studentId);
-
-  const { deleteReview, loading: deleteLoading } = useDeleteReview();
 
   const handleAddReview = (slot: StudentBookingSlot) => {
     // Navigate to review form page with slot data
@@ -64,15 +58,6 @@ const AllBookingSlotsPage: React.FC<AllBookingSlotsPageProps> = () => {
   const onGoBack = () => {
     navigate("/student-dashboard/Feedback");
   };
-  const handleEditReview = (slot: StudentBookingSlot) => {
-    // Navigate to review form page with slot data for editing
-    navigate("/student-dashboard/review-form", {
-      state: {
-        slot,
-        isEdit: true,
-      },
-    });
-  };
 
   const handleShowReview = (slot: StudentBookingSlot) => {
     // Navigate to review display page with slot data
@@ -81,29 +66,6 @@ const AllBookingSlotsPage: React.FC<AllBookingSlotsPageProps> = () => {
         slot,
       },
     });
-  };
-
-  const handleDeleteReview = async (slot: StudentBookingSlot) => {
-    if (window.confirm("Are you sure you want to delete this review?")) {
-      try {
-        // You'll need to get the review ID somehow - perhaps from the slot data
-        // or make an API call to get the review first
-        const reviewId = slot.reviewId; // Assuming reviewId is available in slot
-
-        if (reviewId) {
-          await deleteReview({
-            variables: { reviewId },
-          });
-
-          // Refresh data
-          refetchSlots();
-          refetchReviews();
-        }
-      } catch (error) {
-        console.error("Error deleting review:", error);
-        alert("Failed to delete review. Please try again.");
-      }
-    }
   };
 
   if (slotsLoading || progressLoading || reviewsLoading) {

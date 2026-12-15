@@ -6,9 +6,6 @@ import {
   FormControl,
   Select,
   MenuItem,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
   IconButton,
   Dialog,
   DialogTitle,
@@ -28,7 +25,7 @@ import {
   ListItemText,
 } from "@mui/material";
 import {
-  ExpandMore as ExpandMoreIcon,
+  
   Delete as DeleteIcon,
   Description as DescriptionIcon,
   Edit as EditIcon,
@@ -38,10 +35,9 @@ import {
   HourglassEmpty as HourglassEmptyIcon,
   Upload as UploadIcon,
   Folder as FolderIcon,
-  KeyboardArrowDown as KeyboardArrowDownIcon,
 } from "@mui/icons-material";
 import { gql, useMutation, useQuery } from "@apollo/client";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useAuth } from "../../../context/AuthContext";
 import { useFileUpload } from "../../../hooks/useUploadURL";
 import toast from "react-hot-toast";
@@ -179,11 +175,9 @@ const InstructorDocumentUpdate: React.FC<InstructorDocumentUpdateProps> = ({
       : instructorData?.getInstructorDocuments?.documents || [];
 
   const {
-    control,
-    handleSubmit,
     setValue,
-    formState: { errors },
-  } = useForm({
+
+  } = useForm<{documents: File[]}>({
     defaultValues: {
       documents: [],
     },
@@ -244,7 +238,7 @@ const InstructorDocumentUpdate: React.FC<InstructorDocumentUpdateProps> = ({
   };
 
   // Handle category selection change
-  const handleCategoryChange = (event: any) => {
+  const handleCategoryChange = (event: import("@mui/material").SelectChangeEvent<string[]>) => {
     const {
       target: { value },
     } = event;

@@ -4,7 +4,7 @@ import Container from "../common/Container";
 import getProportionalHeight from "../../utils/getProportionalHeight";
 
 const Banner4: React.FC<Banner4Props> = ({ header, paragraph }) => {
-  const [height, setHeight] = useState(
+  const [, setHeight] = useState(
     getProportionalHeight(window.innerWidth)
   );
 

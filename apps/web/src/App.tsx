@@ -5,7 +5,8 @@ import { store } from "./store";
 import { ThemeProvider } from "@mui/material";
 import theme from "./themes/theme";
 import router from "./routes";
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthProvider";
+import { useAuth } from "./context/AuthContext";
 import { ApolloProvider } from "@apollo/client";
 import { Toaster } from "react-hot-toast";
 
