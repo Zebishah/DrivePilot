@@ -15,7 +15,7 @@ Drive Pilot is presented as a driving-school marketplace: learners find instruct
 
 The new representative image shows a learner and instructor inside a parked car. It is editorial AI-generated imagery, not a testimonial, instructor profile, or photograph of a customer.
 
-Asset: `Frontend/public/images/landing/driving-lesson.webp` (1536 × 1024), generated with the built-in imagegen tool and encoded as WebP. The existing futuristic car artwork remains available separately.
+Asset: `apps/web/public/images/landing/driving-lesson.webp` (1536 × 1024), generated with the built-in imagegen tool and encoded as WebP. The existing futuristic car artwork remains available separately.
 
 Subtle route animations, the interactive lesson preview, workspace entry motion, and existing tab interactions reinforce the connected lesson journey. Reduced-motion preferences disable or simplify this motion.
 

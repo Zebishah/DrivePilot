@@ -93,7 +93,7 @@ So: **one PaymentIntent for 3 slots** → cancel one slot → **partial refund**
 
 ## 1. Server – Data model
 
-### `server/src/models/studentBooking.model.js`
+### `apps/api/src/models/studentBooking.model.js`
 
 **Role:** Defines the booking and slot schema used by all resolvers and jobs.
 
@@ -112,7 +112,7 @@ So: **one PaymentIntent for 3 slots** → cancel one slot → **partial refund**
 
 ## 2. Server – Stripe API
 
-### `server/src/services/stripeService.js`
+### `apps/api/src/services/stripeService.js`
 
 **Role:** All direct Stripe API calls for bookings and payouts.
 
@@ -138,7 +138,7 @@ So: **one PaymentIntent for 3 slots** → cancel one slot → **partial refund**
 
 ## 3. Server – GraphQL API (resolvers & types)
 
-### `server/src/graphql/resolvers/studentBooking.resolver.js`
+### `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
 
 **Role:** Implements booking mutations and queries. This is where the 48h rule and instant vs deferred behaviour live.
 
@@ -165,7 +165,7 @@ So: **one PaymentIntent for 3 slots** → cancel one slot → **partial refund**
 
 **Why it matters:** All “should we charge now or later?” and “finalise booking after Stripe” logic is here. The Stripe service only creates sessions and PaymentIntents; this file decides which session type to create and how to complete the booking after redirect.
 
-### `server/src/graphql/typeDefs/studentBooking.typeDefs.js`
+### `apps/api/src/graphql/typeDefs/studentBooking.typeDefs.js`
 
 **Role:** GraphQL schema for bookings (types and mutations).
 
@@ -182,7 +182,7 @@ So: **one PaymentIntent for 3 slots** → cancel one slot → **partial refund**
 
 ## 4. Server – T-48 charge job
 
-### `server/src/jobs/t48ChargeJob.js`
+### `apps/api/src/jobs/t48ChargeJob.js`
 
 **Role:** Scheduled job that charges **per-slot** for deferred bookings when “lesson start − 48 hours” has passed. Uses the card saved at booking (SetupIntent) to create and confirm a PaymentIntent per slot.
 
@@ -219,7 +219,7 @@ Tick at start, “no bookings” or “found N bookings”, per-slot “not yet 
 
 ## 5. Server – Job scheduling
 
-### `server/src/index.js`
+### `apps/api/src/index.js`
 
 **Role:** App entry point; starts the server and schedules background jobs.
 
@@ -237,7 +237,7 @@ Tick at start, “no bookings” or “found N bookings”, per-slot “not yet 
 
 ## 6. Server – Payout job (logging only)
 
-### `server/src/jobs/payoutJob.js`
+### `apps/api/src/jobs/payoutJob.js`
 
 **Role:** Existing job that pays out instructors (e.g. 3 days after lesson completion). **No change to payment/T-48 logic.**
 
@@ -253,7 +253,7 @@ Tick at start, “no bookings” or “found N bookings”, per-slot “not yet 
 
 ## 7. Server – Emails (3DS and failure)
 
-### `server/src/utils/SendOtpEmail.js`
+### `apps/api/src/utils/SendOtpEmail.js`
 
 **Role:** Sends transactional emails (booking created, cancelled, etc.). Used for notifications when T-48 charge needs 3DS or fails.
 
@@ -272,7 +272,7 @@ Tick at start, “no bookings” or “found N bookings”, per-slot “not yet 
 
 ## 8. Server – Stripe webhook
 
-### `server/src/routes/stripeWebhook.routes.js`
+### `apps/api/src/routes/stripeWebhook.routes.js`
 
 **Role:** Receives Stripe webhooks (e.g. `payment_intent.succeeded`). Used for idempotency or updating state when payment completes asynchronously (e.g. after 3DS).
 
@@ -288,7 +288,7 @@ Tick at start, “no bookings” or “found N bookings”, per-slot “not yet 
 
 ## 9. Frontend – GraphQL mutations
 
-### `Frontend/src/graphql/mutations/studentBooking.ts`
+### `apps/web/src/graphql/mutations/studentBooking.ts`
 
 **Role:** GraphQL document definitions for booking mutations and queries used by the UI.
 
@@ -306,7 +306,7 @@ Tick at start, “no bookings” or “found N bookings”, per-slot “not yet 
 
 ## 10. Frontend – Booking details page (redirect handling)
 
-### `Frontend/src/pages/private/student-dashboard/bookingDetails.tsx`
+### `apps/web/src/pages/private/student-dashboard/bookingDetails.tsx`
 
 **Role:** Page where the student sees booking summary and clicks “Pay” (redirect to Stripe). Also the **redirect target** after Stripe Checkout (success or cancel).
 
@@ -325,7 +325,7 @@ Tick at start, “no bookings” or “found N bookings”, per-slot “not yet 
 
 ## 11. Docs and testing
 
-### `server/TESTING_T48.md`
+### `apps/api/TESTING_T48.md`
 
 **Role:** Short testing guide: what to look for in server logs, how to test deferred (T-48) vs instant (which dates to book), and how to test the T-48 job without waiting 48 hours (e.g. temporarily use 2 minutes).
 

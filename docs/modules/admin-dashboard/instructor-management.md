@@ -17,19 +17,19 @@ This module lets admins view instructor cards, filter them, inspect full details
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/admin-dashboard/InstructorManagement.tsx` | Main route page | Calls `GET_ALL_INSTRUCTORS_DETAILS` and `DELETE_INSTRUCTORS`; owns filter state, selection state, detail modal state, and delete confirmation flow. |
-| `Frontend/src/components/admin/FilterPopOver.tsx` | Filter UI | Collects filter input and passes it back to the page. |
-| `Frontend/src/components/admin/InstructorCard.tsx` | Instructor list card | Displays instructor summary and selection controls. |
-| `Frontend/src/components/admin/InstructorDetailModal.tsx` | Detail modal | Shows expanded instructor information to the admin. |
-| `Frontend/src/components/admin/DeleteConfirmation.tsx` | Delete confirmation dialog | Used before bulk-delete. |
-| `Frontend/src/graphql/queries/InstructorProfiles.ts` | GraphQL operations | Defines `GET_ALL_INSTRUCTORS_DETAILS` and `DELETE_INSTRUCTORS`. |
-| `Frontend/src/types/Instructor.ts` | TS interfaces | Defines instructor payload and filter types used by the page. |
+| `apps/web/src/pages/private/admin-dashboard/InstructorManagement.tsx` | Main route page | Calls `GET_ALL_INSTRUCTORS_DETAILS` and `DELETE_INSTRUCTORS`; owns filter state, selection state, detail modal state, and delete confirmation flow. |
+| `apps/web/src/components/admin/FilterPopOver.tsx` | Filter UI | Collects filter input and passes it back to the page. |
+| `apps/web/src/components/admin/InstructorCard.tsx` | Instructor list card | Displays instructor summary and selection controls. |
+| `apps/web/src/components/admin/InstructorDetailModal.tsx` | Detail modal | Shows expanded instructor information to the admin. |
+| `apps/web/src/components/admin/DeleteConfirmation.tsx` | Delete confirmation dialog | Used before bulk-delete. |
+| `apps/web/src/graphql/queries/InstructorProfiles.ts` | GraphQL operations | Defines `GET_ALL_INSTRUCTORS_DETAILS` and `DELETE_INSTRUCTORS`. |
+| `apps/web/src/types/Instructor.ts` | TS interfaces | Defines instructor payload and filter types used by the page. |
 
 ## Frontend GraphQL
 
 ### `GET_ALL_INSTRUCTORS_DETAILS`
 
-- File: `Frontend/src/graphql/queries/InstructorProfiles.ts`
+- File: `apps/web/src/graphql/queries/InstructorProfiles.ts`
 - Query field: `allInstructorsWithDetails`
 - Returns:
   - profile fields
@@ -40,7 +40,7 @@ This module lets admins view instructor cards, filter them, inspect full details
 
 ### `DELETE_INSTRUCTORS`
 
-- File: `Frontend/src/graphql/queries/InstructorProfiles.ts`
+- File: `apps/web/src/graphql/queries/InstructorProfiles.ts`
 - Mutation field: `deleteInstructors(instructorIds: [ID!]!)`
 - Used by: `InstructorManagement.tsx`
 
@@ -48,7 +48,7 @@ This module lets admins view instructor cards, filter them, inspect full details
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs.js`
 - Relevant query field:
   - `allInstructorsWithDetails: [InstructorWithDetails!]`
 - Relevant mutation field:
@@ -59,7 +59,7 @@ This module lets admins view instructor cards, filter them, inspect full details
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers.js`
+- File: `apps/api/src/graphql/resolvers.js`
 - Relevant query resolver:
   - `allInstructorsWithDetails`
     - Admin-only
@@ -78,10 +78,10 @@ This module lets admins view instructor cards, filter them, inspect full details
 
 | File | Role |
 |---|---|
-| `server/src/models/User` | Source of `Instructor` documents |
-| `server/src/models/teacherTariff.model.js` | Used to derive `lessonPrice` |
-| `server/src/models/studentBooking.model.js` | Used to derive `studentCount` |
-| `server/src/models/Reviews.js` | Used to derive `reviewRating` and `reviewsCount` |
+| `apps/api/src/models/User` | Source of `Instructor` documents |
+| `apps/api/src/models/teacherTariff.model.js` | Used to derive `lessonPrice` |
+| `apps/api/src/models/studentBooking.model.js` | Used to derive `studentCount` |
+| `apps/api/src/models/Reviews.js` | Used to derive `reviewRating` and `reviewsCount` |
 
 ## Data flow
 

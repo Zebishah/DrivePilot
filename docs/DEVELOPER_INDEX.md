@@ -33,7 +33,7 @@ pnpm docs:preview
 
 ```
 dsp/
-├── Frontend/                 # React (Vite) + TypeScript + MUI
+├── apps/web/                 # React (Vite) + TypeScript + MUI
 │   ├── src/
 │   │   ├── components/       # Reusable and role-specific components
 │   │   ├── context/          # Auth etc.
@@ -43,7 +43,7 @@ dsp/
 │   │   ├── routes/           # Route definitions and wrappers
 │   │   └── ...
 │   └── public/
-├── server/                   # Node.js + Express + Apollo GraphQL
+├── apps/api/                   # Node.js + Express + Apollo GraphQL
 │   ├── src/
 │   │   ├── graphql/
 │   │   │   ├── typeDefs/      # Schema (types, queries, mutations)

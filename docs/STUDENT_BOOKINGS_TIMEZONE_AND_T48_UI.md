@@ -22,17 +22,17 @@ Slot fields are stored as:
 
 The server treats these as **wall-clock times in the business timezone**, not as “the student’s local time”.
 
-Implementation: `server/src/utils/slotTimezone.js`
+Implementation: `apps/api/src/utils/slotTimezone.js`
 
 - Uses `moment-timezone`.
 - Default timezone: `process.env.SLOT_TIMEZONE` or **`Europe/Zurich`**.
-- T-48 charging in `server/src/jobs/t48ChargeJob.js` uses `getSlotStartTimestampUtc(...)` so charge eligibility is based on **that** interpretation.
+- T-48 charging in `apps/api/src/jobs/t48ChargeJob.js` uses `getSlotStartTimestampUtc(...)` so charge eligibility is based on **that** interpretation.
 
 ---
 
 ## Problem We Fixed
 
-The student **Booked lessons** table (`Frontend/src/components/BookingList.tsx`) previously computed T-48 using:
+The student **Booked lessons** table (`apps/web/src/components/BookingList.tsx`) previously computed T-48 using:
 
 ```ts
 new Date(`${slot.date}T${slot.startTime}`)
@@ -79,7 +79,7 @@ So:
 
 ### 4) T-48 job interval (dev / ops note)
 
-In `server/src/index.js`, **`T48_JOB_INTERVAL_MS`** was reduced from **5 minutes** to **1 minute** so T-48 attempts are polled more frequently in development/testing.
+In `apps/api/src/index.js`, **`T48_JOB_INTERVAL_MS`** was reduced from **5 minutes** to **1 minute** so T-48 attempts are polled more frequently in development/testing.
 
 **Production note:** Restore a longer interval (e.g. 5 minutes) if you want less API load from polling.
 
@@ -89,16 +89,16 @@ In `server/src/index.js`, **`T48_JOB_INTERVAL_MS`** was reduced from **5 minutes
 
 | Area | File |
 |------|------|
-| Student list UI | `Frontend/src/components/BookingList.tsx` |
-| Server T-48 schedule | `server/src/index.js` |
-| Backend source of truth (unchanged semantics, referenced) | `server/src/utils/slotTimezone.js`, `server/src/jobs/t48ChargeJob.js` |
+| Student list UI | `apps/web/src/components/BookingList.tsx` |
+| Server T-48 schedule | `apps/api/src/index.js` |
+| Backend source of truth (unchanged semantics, referenced) | `apps/api/src/utils/slotTimezone.js`, `apps/api/src/jobs/t48ChargeJob.js` |
 
 ---
 
 ## Configuration Checklist
 
 1. **Server:** `SLOT_TIMEZONE` in server `.env` (optional; default `Europe/Zurich`).
-2. **Frontend:** `VITE_SLOT_TIMEZONE` in `Frontend/.env` (optional; should match server if set).
+2. **Frontend:** `VITE_SLOT_TIMEZONE` in `apps/web/.env` (optional; should match server if set).
 
 If either side drifts from the other, UI labels could disagree with charging behavior even though charge logic follows the server.
 

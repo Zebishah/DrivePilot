@@ -21,8 +21,8 @@ This module is the admin financial console. It has two parts:
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/admin-dashboard/AdminTransactionsPage.tsx` | Main route page | Uses `GET_ADMIN_TRANSACTIONS_WITH_PARTIES`, `GET_ADMIN_TRANSACTIONS_COUNT`, `GET_ADMIN_TRANSACTION_STATS`; contains the internal `CommissionManagementTab` that uses `GET_PLATFORM_COMMISSION_SETTINGS` and `UPDATE_PLATFORM_COMMISSION_SETTINGS`. |
-| `Frontend/src/graphql/queries/transactionQueries.ts` | Shared transaction GraphQL | Defines all admin, student, and instructor transaction queries; admin page uses only the admin/commission subset. |
+| `apps/web/src/pages/private/admin-dashboard/AdminTransactionsPage.tsx` | Main route page | Uses `GET_ADMIN_TRANSACTIONS_WITH_PARTIES`, `GET_ADMIN_TRANSACTIONS_COUNT`, `GET_ADMIN_TRANSACTION_STATS`; contains the internal `CommissionManagementTab` that uses `GET_PLATFORM_COMMISSION_SETTINGS` and `UPDATE_PLATFORM_COMMISSION_SETTINGS`. |
+| `apps/web/src/graphql/queries/transactionQueries.ts` | Shared transaction GraphQL | Defines all admin, student, and instructor transaction queries; admin page uses only the admin/commission subset. |
 
 ## Frontend GraphQL used by admin page
 
@@ -52,7 +52,7 @@ This module is the admin financial console. It has two parts:
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/transaction.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/transaction.typeDefs.js`
 - Main enums:
   - `TransactionType`
   - `TransactionRole`
@@ -77,7 +77,7 @@ This module is the admin financial console. It has two parts:
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/transaction.resolver.js`
+- File: `apps/api/src/graphql/resolvers/transaction.resolver.js`
 - Helper functions:
   - `buildAdminTransactionQuery(filter)` builds the Mongo query for role/type/status/date filters
   - `formatLessonSummary(slot)` creates human-readable lesson labels
@@ -115,9 +115,9 @@ This module is the admin financial console. It has two parts:
 
 | File | Role |
 |---|---|
-| `server/src/models/transaction.model.js` | Primary transaction store |
-| `server/src/models/studentBooking.model.js` | Used to resolve `lessonSummary`, fallback studentId/instructorId, and booking-linked context |
-| `server/src/models/User` | Used to resolve `student` and `instructor` display parties |
+| `apps/api/src/models/transaction.model.js` | Primary transaction store |
+| `apps/api/src/models/studentBooking.model.js` | Used to resolve `lessonSummary`, fallback studentId/instructorId, and booking-linked context |
+| `apps/api/src/models/User` | Used to resolve `student` and `instructor` display parties |
 
 ## Data flow
 

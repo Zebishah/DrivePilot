@@ -32,7 +32,7 @@ Provide a complete and reliable post-T48 payment recovery flow, including:
 
 ### 1) Slot-level reminder/deadline tracking
 
-Updated slot schema in `server/src/models/studentBooking.model.js` with:
+Updated slot schema in `apps/api/src/models/studentBooking.model.js` with:
 - `paymentReminderStartedAt`
 - `paymentReminderDeadlineAt`
 - `paymentReminder1SentAt`
@@ -43,7 +43,7 @@ Purpose: persist exact reminder timeline and avoid duplicate reminder behavior.
 
 ### 2) Follow-up reminder job for T-48 failures
 
-Added `server/src/jobs/t48PaymentReminderJob.js`.
+Added `apps/api/src/jobs/t48PaymentReminderJob.js`.
 
 It handles:
 - reminder #2 at ~12 hours,
@@ -54,14 +54,14 @@ It handles:
 
 ### 3) First reminder unified with T-48 charge path
 
-Updated `server/src/jobs/t48ChargeJob.js` to use shared reminder sender:
+Updated `apps/api/src/jobs/t48ChargeJob.js` to use shared reminder sender:
 - first reminder sent for `requires_action`,
 - first reminder sent for `payment_failed`,
 - first reminder initializes 24-hour deadline fields.
 
 ### 4) Scheduler integration
 
-Updated `server/src/index.js`:
+Updated `apps/api/src/index.js`:
 - periodic `runT48PaymentReminderJob()` (every 10 minutes),
 - initial run on startup.
 
@@ -72,8 +72,8 @@ Updated `server/src/index.js`:
 ### Student side
 
 Files:
-- `Frontend/src/components/BookingList.tsx`
-- `Frontend/src/pages/private/student-dashboard/bookingDetails.tsx`
+- `apps/web/src/components/BookingList.tsx`
+- `apps/web/src/pages/private/student-dashboard/bookingDetails.tsx`
 
 Behavior:
 - slot shown as `Awaiting Payment` when payment status is `requires_action` or `payment_failed`,
@@ -85,7 +85,7 @@ Behavior:
 ### Instructor side
 
 File:
-- `Frontend/src/components/instructor/InstructorStudentBookings.tsx`
+- `apps/web/src/components/instructor/InstructorStudentBookings.tsx`
 
 Behavior:
 - instructor sees `Awaiting Payment` badge,
@@ -98,10 +98,10 @@ Behavior:
 ## 3DS Completion Flow (Technical Sequence)
 
 Core files:
-- `Frontend/src/pages/private/student-dashboard/CompletePaymentPage.tsx`
-- `server/src/graphql/resolvers/studentBooking.resolver.js`
-- `server/src/routes/stripeWebhook.routes.js`
-- `server/src/graphql/typeDefs/studentBooking.typeDefs.js`
+- `apps/web/src/pages/private/student-dashboard/CompletePaymentPage.tsx`
+- `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
+- `apps/api/src/routes/stripeWebhook.routes.js`
+- `apps/api/src/graphql/typeDefs/studentBooking.typeDefs.js`
 
 Sequence:
 1. Student opens `/student-dashboard/complete-payment?bookingId=...&slotId=...`.
@@ -136,7 +136,7 @@ This created poor UX even when payment had actually succeeded.
 ### Backend change
 
 File:
-- `server/src/graphql/resolvers/studentBooking.resolver.js`
+- `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
 
 In `getT48ClientSecret`:
 - if slot is already `paid` -> return `null` (not error),
@@ -146,7 +146,7 @@ In `getT48ClientSecret`:
 ### GraphQL contract adjustment
 
 File:
-- `server/src/graphql/typeDefs/studentBooking.typeDefs.js`
+- `apps/api/src/graphql/typeDefs/studentBooking.typeDefs.js`
 
 Changed:
 - `getT48ClientSecret(...): String!` -> `String`
@@ -157,7 +157,7 @@ Reason:
 ### Frontend handling
 
 File:
-- `Frontend/src/pages/private/student-dashboard/CompletePaymentPage.tsx`
+- `apps/web/src/pages/private/student-dashboard/CompletePaymentPage.tsx`
 
 Changed:
 - when `getT48ClientSecret` returns `null`, frontend treats it as success path,
@@ -183,22 +183,22 @@ Result:
 ## Files Changed for This End-to-End Flow
 
 Backend:
-- `server/src/models/studentBooking.model.js`
-- `server/src/jobs/t48ChargeJob.js`
-- `server/src/jobs/t48PaymentReminderJob.js`
-- `server/src/index.js`
-- `server/src/graphql/resolvers/studentBooking.resolver.js`
-- `server/src/graphql/typeDefs/studentBooking.typeDefs.js`
-- `server/src/routes/stripeWebhook.routes.js` (supporting slot payment finalization consistency)
+- `apps/api/src/models/studentBooking.model.js`
+- `apps/api/src/jobs/t48ChargeJob.js`
+- `apps/api/src/jobs/t48PaymentReminderJob.js`
+- `apps/api/src/index.js`
+- `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
+- `apps/api/src/graphql/typeDefs/studentBooking.typeDefs.js`
+- `apps/api/src/routes/stripeWebhook.routes.js` (supporting slot payment finalization consistency)
 
 Frontend:
-- `Frontend/src/components/BookingList.tsx`
-- `Frontend/src/pages/private/student-dashboard/bookingDetails.tsx`
-- `Frontend/src/components/instructor/InstructorStudentBookings.tsx`
-- `Frontend/src/pages/private/student-dashboard/CompletePaymentPage.tsx`
+- `apps/web/src/components/BookingList.tsx`
+- `apps/web/src/pages/private/student-dashboard/bookingDetails.tsx`
+- `apps/web/src/components/instructor/InstructorStudentBookings.tsx`
+- `apps/web/src/pages/private/student-dashboard/CompletePaymentPage.tsx`
 
 Docs/tests:
-- `server/src/jobs/t48PaymentReminderJob.test.js`
+- `apps/api/src/jobs/t48PaymentReminderJob.test.js`
 - `docs/STRIPE_T48_FOLLOWUP_EMAILS_IMPLEMENTATION.md`
 
 ---

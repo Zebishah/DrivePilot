@@ -16,15 +16,15 @@ This module lets a super admin manage FAQs and the support contact email used by
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/admin-dashboard/HelpSupport.tsx` | Main route page | Provides the two-tab shell: `FAQ` and `Contact Details`; reads `user.id` from `useAuth()` and passes it into `FaqTab`. |
-| `Frontend/src/components/admin/FaqTab.tsx` | FAQ section shell | Opens `FaqForm` and renders `FaqList`. |
-| `Frontend/src/components/admin/FaqForm.tsx` | Create FAQ dialog | Calls `CREATE_FAQ`; refetches `GET_FAQS_BY_ADMIN`. |
-| `Frontend/src/components/admin/FaqList.tsx` | FAQ list and edit/delete UI | Calls `GET_FAQS_BY_ADMIN`, `UPDATE_FAQ`, `DELETE_FAQ`. |
-| `Frontend/src/components/admin/ContactDetails.tsx` | Support-email management UI | Calls `GET_MY_CONTACT_DETAIL`, `CREATE_CONTACT_DETAIL`, `UPDATE_CONTACT_DETAIL`. |
-| `Frontend/src/graphql/queries/Faqs.ts` | FAQ queries | Defines `GET_ALL_FAQS`, `GET_FAQS_BY_ADMIN`, `GET_FAQ_BY_ID`. |
-| `Frontend/src/graphql/mutations/Faqs.ts` | FAQ mutations | Defines `CREATE_FAQ`, `UPDATE_FAQ`, `DELETE_FAQ`. |
-| `Frontend/src/graphql/queries/AdminContact.ts` | Contact queries | Defines `GET_MY_CONTACT_DETAIL` and `GET_ALL_CONTACT_DETAILS`. |
-| `Frontend/src/graphql/mutations/AdminContact.ts` | Contact mutations | Defines `CREATE_CONTACT_DETAIL`, `UPDATE_CONTACT_DETAIL`, `DELETE_CONTACT_DETAIL`, `SEND_CONTACT_EMAIL`. |
+| `apps/web/src/pages/private/admin-dashboard/HelpSupport.tsx` | Main route page | Provides the two-tab shell: `FAQ` and `Contact Details`; reads `user.id` from `useAuth()` and passes it into `FaqTab`. |
+| `apps/web/src/components/admin/FaqTab.tsx` | FAQ section shell | Opens `FaqForm` and renders `FaqList`. |
+| `apps/web/src/components/admin/FaqForm.tsx` | Create FAQ dialog | Calls `CREATE_FAQ`; refetches `GET_FAQS_BY_ADMIN`. |
+| `apps/web/src/components/admin/FaqList.tsx` | FAQ list and edit/delete UI | Calls `GET_FAQS_BY_ADMIN`, `UPDATE_FAQ`, `DELETE_FAQ`. |
+| `apps/web/src/components/admin/ContactDetails.tsx` | Support-email management UI | Calls `GET_MY_CONTACT_DETAIL`, `CREATE_CONTACT_DETAIL`, `UPDATE_CONTACT_DETAIL`. |
+| `apps/web/src/graphql/queries/Faqs.ts` | FAQ queries | Defines `GET_ALL_FAQS`, `GET_FAQS_BY_ADMIN`, `GET_FAQ_BY_ID`. |
+| `apps/web/src/graphql/mutations/Faqs.ts` | FAQ mutations | Defines `CREATE_FAQ`, `UPDATE_FAQ`, `DELETE_FAQ`. |
+| `apps/web/src/graphql/queries/AdminContact.ts` | Contact queries | Defines `GET_MY_CONTACT_DETAIL` and `GET_ALL_CONTACT_DETAILS`. |
+| `apps/web/src/graphql/mutations/AdminContact.ts` | Contact mutations | Defines `CREATE_CONTACT_DETAIL`, `UPDATE_CONTACT_DETAIL`, `DELETE_CONTACT_DETAIL`, `SEND_CONTACT_EMAIL`. |
 
 ## Frontend GraphQL used by this module
 
@@ -52,7 +52,7 @@ This module lets a super admin manage FAQs and the support contact email used by
 
 ### FAQ typeDefs and resolvers
 
-- TypeDefs file: `server/src/graphql/typeDefs/faq.typeDefs.js`
+- TypeDefs file: `apps/api/src/graphql/typeDefs/faq.typeDefs.js`
   - Type: `Faq`
   - Query fields:
     - `getAllFaqs`
@@ -62,7 +62,7 @@ This module lets a super admin manage FAQs and the support contact email used by
     - `createFaq(question: String!, answer: String!, adminId: ID!): Faq`
     - `updateFaq(id: ID!, question: String, answer: String): Faq`
     - `deleteFaq(id: ID!): Faq`
-- Resolver file: `server/src/graphql/resolvers/Faqs.resolver.js`
+- Resolver file: `apps/api/src/graphql/resolvers/Faqs.resolver.js`
   - `getFaqsByAdmin`
     - Admin-only
     - Uses authenticated `user.id`
@@ -77,7 +77,7 @@ This module lets a super admin manage FAQs and the support contact email used by
 
 ### Contact typeDefs and resolvers
 
-- TypeDefs file: `server/src/graphql/typeDefs/AdminContactTypes.js`
+- TypeDefs file: `apps/api/src/graphql/typeDefs/AdminContactTypes.js`
   - Types:
     - `ContactDetail`
     - `ContactInput`
@@ -90,7 +90,7 @@ This module lets a super admin manage FAQs and the support contact email used by
     - `updateContactDetail`
     - `deleteContactDetail`
     - `sendContactEmail`
-- Resolver file: `server/src/graphql/resolvers/ContactDetail.resolver.js`
+- Resolver file: `apps/api/src/graphql/resolvers/ContactDetail.resolver.js`
   - `getMyContactDetail`
     - Admin-only
     - Reads contact detail by current admin id
@@ -107,9 +107,9 @@ This module lets a super admin manage FAQs and the support contact email used by
 
 | File | Role |
 |---|---|
-| `server/src/services/FaqServices.js` | FAQ data access used by FAQ resolvers |
-| `server/src/services/ContactAdminServices.js` | Contact-detail CRUD used by contact resolvers |
-| `server/src/services/ContaactFormServices.js` | Sends actual contact email to configured support inbox |
+| `apps/api/src/services/FaqServices.js` | FAQ data access used by FAQ resolvers |
+| `apps/api/src/services/ContactAdminServices.js` | Contact-detail CRUD used by contact resolvers |
+| `apps/api/src/services/ContaactFormServices.js` | Sends actual contact email to configured support inbox |
 
 ## Data flow
 

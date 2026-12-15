@@ -24,13 +24,13 @@
 
 ## Shared student shell
 
-- Layout: `Frontend/src/layouts/StudentLayout.tsx`
-- Route wrapper: `Frontend/src/routes/StudentRoutes.tsx`
-- Route declarations: `Frontend/src/routes/index.tsx`
+- Layout: `apps/web/src/layouts/StudentLayout.tsx`
+- Route wrapper: `apps/web/src/routes/StudentRoutes.tsx`
+- Route declarations: `apps/web/src/routes/index.tsx`
 - Auth guard: `StudentPrivateRoute`
-- Shared context: `Frontend/src/context/AuthContext.tsx`
-- Shared sidebar/top-nav: `Frontend/src/components/common/SideBar.tsx`, `Frontend/src/components/common/DashNavBar.tsx`
-- Shared notifications/socket wiring: `Frontend/src/utils/useBookingNotification.ts`, `Frontend/src/hooks/useSockets.ts`, `Frontend/src/utils/socket.ts`
+- Shared context: `apps/web/src/context/AuthContext.tsx`
+- Shared sidebar/top-nav: `apps/web/src/components/common/SideBar.tsx`, `apps/web/src/components/common/DashNavBar.tsx`
+- Shared notifications/socket wiring: `apps/web/src/utils/useBookingNotification.ts`, `apps/web/src/hooks/useSockets.ts`, `apps/web/src/utils/socket.ts`
 
 ## Notes
 

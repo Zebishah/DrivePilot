@@ -8,9 +8,9 @@ The application is intentionally deployed as two Node processes:
 
 | Component | Provider | Root | Start command | HTTP |
 | --- | --- | --- | --- | --- |
-| Frontend | Vercel | `Frontend` | `pnpm run build` | Static SPA |
-| API | Render Web Service | `server` | `pnpm run start:api` | Yes |
-| Worker | Render Background Worker | `server` | `pnpm run start:worker` | No |
+| Frontend | Vercel | `apps/web` | `pnpm run build` | Static SPA |
+| API | Render Web Service | `apps/api` | `pnpm run start:api` | Yes |
+| Worker | Render Background Worker | `apps/api` | `pnpm run start:worker` | No |
 
 The worker is required for durable Stripe inbox processing, reconciliation,
 T-48 charging, payouts, reminders, cleanup, and the Resend outbox. Render's
@@ -25,7 +25,7 @@ and [Render free deployment limitations](https://render.com/docs/free).
 - Branch: `portfolio-hardening`
 - Package manager: pnpm `10.33.0`
 - Node.js: 22
-- Canonical lockfiles: `Frontend/pnpm-lock.yaml` and `server/pnpm-lock.yaml`
+- Canonical lockfiles: `apps/web/pnpm-lock.yaml` and `apps/api/pnpm-lock.yaml`
 - Install command: `pnpm install --frozen-lockfile`
 
 The npm lockfiles remain as historical compatibility files. Vercel, Render,
@@ -36,14 +36,14 @@ and CI must use pnpm and the pnpm lockfiles so installs are deterministic.
 Create a Vercel project from the repository and select branch
 `portfolio-hardening`.
 
-- Root Directory: `Frontend`
+- Root Directory: `apps/web`
 - Framework preset: Vite (or Other)
 - Install command: `pnpm install --frozen-lockfile`
 - Build command: `pnpm run build`
 - Output directory: `dist`
 - Node.js: 22
 
-`Frontend/vercel.json` provides the minimal SPA fallback so direct refreshes
+`apps/web/vercel.json` provides the minimal SPA fallback so direct refreshes
 of student, instructor, admin, payment, and auth routes resolve to
 `index.html`. Static assets retain their normal Vercel handling.
 
@@ -71,7 +71,7 @@ Never add `STRIPE_SECRET_KEY`, `JWT_SECRET`, `MONGODB_URI`, `REDIS_URL`,
 
 Create a Render **Web Service** from the same repository and branch.
 
-- Root Directory: `server`
+- Root Directory: `apps/api`
 - Runtime: Node
 - Build command: `corepack enable && pnpm install --frozen-lockfile`
 - Start command: `pnpm run start:api`
@@ -167,7 +167,7 @@ CACHE_DEFAULT_TTL_SECONDS=300
 If Redis is unavailable, the current client falls back to MongoDB-backed
 behavior; Redis is not the booking, financial, outbox, or job authority.
 
-The worker tuning variables in `server/.env.example` are optional for the API.
+The worker tuning variables in `apps/api/.env.example` are optional for the API.
 Do not set `RUN_WORKER=true` on the API. If no dedicated worker is available, set
 `RUN_EMAIL_WORKER=true` only on the API to process Resend outbox email events
 without enabling financial/background jobs. This does not run on a sleeping instance.
@@ -177,7 +177,7 @@ without enabling financial/background jobs. This does not run on a sleeping inst
 Create a Render **Background Worker**, not a Web Service, from the same
 repository and branch.
 
-- Root Directory: `server`
+- Root Directory: `apps/api`
 - Runtime: Node
 - Build command: `corepack enable && pnpm install --frozen-lockfile`
 - Start command: `pnpm run start:worker`
@@ -216,7 +216,7 @@ The worker needs the same `JWT_SECRET` as the API to decrypt the pending email r
 Set `AI_ENABLED=false` on the worker to make that intent explicit. Add Redis
 settings if the optional shared cache is desired. Add the job, webhook
 processor, reconciliation, and outbox tuning values from
-`server/.env.example` when non-default timing is required.
+`apps/api/.env.example` when non-default timing is required.
 
 The scheduler uses `JobExecution` and MongoDB leases. It is safe to run one
 worker service with multiple process instances, but one instance is the

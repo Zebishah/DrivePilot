@@ -17,20 +17,20 @@ This feature is the student learning-progress dashboard. It combines completed-h
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/components/student/reviews/Dashboard.tsx` | Main progress page | Loads hours progress + booking-slot data and renders cards/charts/table. |
-| `Frontend/src/components/student/reviews/StudentHourPercentage.tsx` | Progress stat card | Visualises completed/remaining hour states. |
-| `Frontend/src/components/student/reviews/BookingSlotTable.tsx` | Slot table | Lists lesson slots, status, feedback state, and action buttons. |
-| `Frontend/src/components/student/reviews/AllBookingSlotPage.tsx` | Expanded slot listing | Provides full list view of booking slots. |
-| `Frontend/src/components/student/reviews/ProgressChart.tsx` | Chart helper | Present in codebase but partially dormant/commented in live page composition. |
-| `Frontend/src/hooks/ReviewSystem.ts` | Review-system state hook | Coordinates booking-slot and review routing behavior. |
-| `Frontend/src/hooks/UseReview.ts` | Review data helper | Shared review-fetch/update helpers. |
-| `Frontend/src/hooks/UseStudentHourProgress.ts` | Hours-progress hook | Wraps hours progress query and formatting. |
+| `apps/web/src/components/student/reviews/Dashboard.tsx` | Main progress page | Loads hours progress + booking-slot data and renders cards/charts/table. |
+| `apps/web/src/components/student/reviews/StudentHourPercentage.tsx` | Progress stat card | Visualises completed/remaining hour states. |
+| `apps/web/src/components/student/reviews/BookingSlotTable.tsx` | Slot table | Lists lesson slots, status, feedback state, and action buttons. |
+| `apps/web/src/components/student/reviews/AllBookingSlotPage.tsx` | Expanded slot listing | Provides full list view of booking slots. |
+| `apps/web/src/components/student/reviews/ProgressChart.tsx` | Chart helper | Present in codebase but partially dormant/commented in live page composition. |
+| `apps/web/src/hooks/ReviewSystem.ts` | Review-system state hook | Coordinates booking-slot and review routing behavior. |
+| `apps/web/src/hooks/UseReview.ts` | Review data helper | Shared review-fetch/update helpers. |
+| `apps/web/src/hooks/UseStudentHourProgress.ts` | Hours-progress hook | Wraps hours progress query and formatting. |
 
 ## Frontend GraphQL
 
 ### `GET_STUDENT_HOURS_PROGRESS`
 
-- File: `Frontend/src/graphql/queries/ReviewQueries.ts`
+- File: `apps/web/src/graphql/queries/ReviewQueries.ts`
 - Query field: `getStudentHoursProgress(studentId: ID!)`
 - Returns:
   - `totalRequiredHours`
@@ -42,42 +42,42 @@ This feature is the student learning-progress dashboard. It combines completed-h
 
 ### `GET_ALL_STUDENT_BOOKING_SLOTS`
 
-- File: `Frontend/src/graphql/queries/ReviewQueries.ts`
+- File: `apps/web/src/graphql/queries/ReviewQueries.ts`
 - Query field: `getAllStudentBookingSlots`
 - Used by: booking-slot table and “View all” page.
 
 ### Related read helpers
 
-- File: `Frontend/src/graphql/queries/StudentDashboard.ts`
+- File: `apps/web/src/graphql/queries/StudentDashboard.ts`
 - `GET_STUDENT_DASHBOARD_STATS` overlaps conceptually with this module but is primarily owned by the overview page.
 
 ## Backend schema
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/student.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/student.typeDefs.js`
   - relevant progress/hour fields
-- File: `server/src/graphql/typeDefs/ReviewTypes.js`
+- File: `apps/api/src/graphql/typeDefs/ReviewTypes.js`
   - booking-slot and review-related shapes used by this feature
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/student.resolver.js`
+- File: `apps/api/src/graphql/resolvers/student.resolver.js`
   - `Query.getStudentProgress`
   - `Query.getStudentLessonHours`
   - `Query.getStudentHoursProgress`
-- File: `server/src/graphql/resolvers/Review.resolver.js`
+- File: `apps/api/src/graphql/resolvers/Review.resolver.js`
   - `Query.getAllStudentBookingSlots`
-- File: `server/src/graphql/resolvers/studentDashboard.resolver.js`
+- File: `apps/api/src/graphql/resolvers/studentDashboard.resolver.js`
   - dashboard stats overlap used in some progress summaries
 
 ## Main backend dependencies
 
 | File | Role |
 |---|---|
-| `server/src/models/User.js` | Stores student hour-related fields such as `lessonHoursLeft` |
-| `server/src/models/studentBooking.model.js` | Source for completed vs pending slots/bookings |
-| `server/src/models/Reviews.js` | Helps determine reviewed vs unreviewed lesson state |
+| `apps/api/src/models/User.js` | Stores student hour-related fields such as `lessonHoursLeft` |
+| `apps/api/src/models/studentBooking.model.js` | Source for completed vs pending slots/bookings |
+| `apps/api/src/models/Reviews.js` | Helps determine reviewed vs unreviewed lesson state |
 
 ## Data flow
 

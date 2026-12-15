@@ -19,11 +19,11 @@ This feature handles instructor Stripe onboarding and payment readiness. It also
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/tabs/PaymentTab.tsx` | Main Stripe/payment setup tab | Uses profile Stripe status and Stripe onboarding mutations. Also loads instructor transactions/stats, though the visible active branch is setup-only. |
-| `Frontend/src/pages/private/teacher-dashboard/StripePaymentRefresh.tsx` | Refresh route | Re-triggers Stripe account link flow. |
-| `Frontend/src/pages/private/teacher-dashboard/StripePaymentComplete.tsx` | Completion route | Verifies onboarding status after Stripe returns to the app. |
-| `Frontend/src/graphql/mutations/profile.ts` | Profile and Stripe GraphQL | Defines `GET_TEACHER_PROFILE`, `CREATE_STRIPE_ACCOUNT`, `REGENERATE_STRIPE_LINK`, `VERIFY_STRIPE_ONBOARDING`, and related profile operations. |
-| `Frontend/src/graphql/queries/transactionQueries.ts` | Transaction queries | Used by `PaymentTab.tsx` for the dormant/history branch and stats. |
+| `apps/web/src/pages/private/teacher-dashboard/tabs/PaymentTab.tsx` | Main Stripe/payment setup tab | Uses profile Stripe status and Stripe onboarding mutations. Also loads instructor transactions/stats, though the visible active branch is setup-only. |
+| `apps/web/src/pages/private/teacher-dashboard/StripePaymentRefresh.tsx` | Refresh route | Re-triggers Stripe account link flow. |
+| `apps/web/src/pages/private/teacher-dashboard/StripePaymentComplete.tsx` | Completion route | Verifies onboarding status after Stripe returns to the app. |
+| `apps/web/src/graphql/mutations/profile.ts` | Profile and Stripe GraphQL | Defines `GET_TEACHER_PROFILE`, `CREATE_STRIPE_ACCOUNT`, `REGENERATE_STRIPE_LINK`, `VERIFY_STRIPE_ONBOARDING`, and related profile operations. |
+| `apps/web/src/graphql/queries/transactionQueries.ts` | Transaction queries | Used by `PaymentTab.tsx` for the dormant/history branch and stats. |
 
 ## Frontend GraphQL
 
@@ -53,7 +53,7 @@ These are loaded in `PaymentTab.tsx`, but the current tab state is fixed to `"se
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs.js`
 - Relevant mutations:
   - `createStripeAccount`
   - `verifyStripeOnboarding`
@@ -69,7 +69,7 @@ These are loaded in `PaymentTab.tsx`, but the current tab state is fixed to `"se
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers.js`
+- File: `apps/api/src/graphql/resolvers.js`
 - Relevant resolvers:
   - `Query.teacherProfile`
   - `Mutation.createStripeAccount`
@@ -81,12 +81,12 @@ These are loaded in `PaymentTab.tsx`, but the current tab state is fixed to `"se
 
 | File | Role |
 |---|---|
-| `server/src/services/stripeService.js` | Core Stripe account, onboarding, payout, and payment integration |
-| `server/src/graphql/utils/instructorPaymentReady.js` | Shared readiness logic that also gates availability |
-| `server/src/routes/stripeWebhook.routes.js` | Stripe webhook processing |
-| `server/src/jobs/payoutJob.js` | Instructor payout scheduling |
-| `server/src/jobs/t48ChargeJob.js` | Deferred charge scheduling |
-| `server/src/services/transactionService.js` | Transaction ledger entries tied to Stripe events |
+| `apps/api/src/services/stripeService.js` | Core Stripe account, onboarding, payout, and payment integration |
+| `apps/api/src/graphql/utils/instructorPaymentReady.js` | Shared readiness logic that also gates availability |
+| `apps/api/src/routes/stripeWebhook.routes.js` | Stripe webhook processing |
+| `apps/api/src/jobs/payoutJob.js` | Instructor payout scheduling |
+| `apps/api/src/jobs/t48ChargeJob.js` | Deferred charge scheduling |
+| `apps/api/src/services/transactionService.js` | Transaction ledger entries tied to Stripe events |
 
 ## Data flow
 

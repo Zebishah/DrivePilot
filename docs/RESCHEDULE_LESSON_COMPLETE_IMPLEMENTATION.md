@@ -29,8 +29,8 @@ Implemented:
 ## API Contract
 
 Files:
-- `server/src/graphql/typeDefs/studentBooking.typeDefs.js`
-- `Frontend/src/graphql/mutations/studentBooking.ts`
+- `apps/api/src/graphql/typeDefs/studentBooking.typeDefs.js`
+- `apps/web/src/graphql/mutations/studentBooking.ts`
 
 Added:
 - `RescheduleBookingSlotInput`
@@ -49,7 +49,7 @@ Frontend mutation was added to call this endpoint from booking details.
 ## Backend Logic (Core Behavior)
 
 File:
-- `server/src/graphql/resolvers/studentBooking.resolver.js`
+- `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
 
 ### Authorization
 
@@ -111,7 +111,7 @@ After successful commit:
 ## Frontend Flow (Student)
 
 File:
-- `Frontend/src/pages/private/student-dashboard/bookingDetails.tsx`
+- `apps/web/src/pages/private/student-dashboard/bookingDetails.tsx`
 
 ### UI behavior
 
@@ -143,7 +143,7 @@ From instructor public availability:
 ## Reschedule Modal UX Improvements
 
 File:
-- `Frontend/src/pages/private/student-dashboard/bookingDetails.tsx`
+- `apps/web/src/pages/private/student-dashboard/bookingDetails.tsx`
 
 Improvements applied:
 - cleaner modal shell and spacing,
@@ -177,17 +177,17 @@ This prevents cases where:
 ## Files Changed for Reschedule Feature
 
 Backend:
-- `server/src/graphql/typeDefs/studentBooking.typeDefs.js`
-- `server/src/graphql/resolvers/studentBooking.resolver.js`
+- `apps/api/src/graphql/typeDefs/studentBooking.typeDefs.js`
+- `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
 
 Frontend:
-- `Frontend/src/graphql/mutations/studentBooking.ts`
-- `Frontend/src/pages/private/student-dashboard/bookingDetails.tsx`
+- `apps/web/src/graphql/mutations/studentBooking.ts`
+- `apps/web/src/pages/private/student-dashboard/bookingDetails.tsx`
 
 Supporting type/query surface updates done in same delivery wave:
-- `Frontend/src/types/Bookings.ts`
-- `Frontend/src/types/Student.ts`
-- `Frontend/src/graphql/queries/AdminBookingShowcase.ts`
+- `apps/web/src/types/Bookings.ts`
+- `apps/web/src/types/Student.ts`
+- `apps/web/src/graphql/queries/AdminBookingShowcase.ts`
 
 ---
 

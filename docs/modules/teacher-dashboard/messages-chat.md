@@ -10,12 +10,12 @@ This module provides instructor-to-student chat with a conversation list, messag
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/chat/index.tsx` | Chat route page | Connects Redux chat state to `ChatList` and `ChatWindow`; selects default conversation and clears unread state. |
-| `Frontend/src/layouts/TeacherLayout.tsx` | Conversation seeding and socket setup | Builds teacher conversations from `GET_ALL_STUDENTS`; joins socket rooms and dispatches received messages. |
-| `Frontend/src/components/Chat/ChatList.tsx` | Conversation list UI | Shows available chat threads. |
-| `Frontend/src/components/Chat/ChatWindow.tsx` | Message thread UI | Uses GraphQL and socket integration for messages. |
-| `Frontend/src/store/slices/chatSlice.ts` | Chat Redux slice | Stores conversations, selected conversation, unread state, and messages. |
-| `Frontend/src/graphql/queries/Chat.ts` | Chat GraphQL | Defines `GET_MESSAGES`, `SEND_MESSAGE`, `NEW_MESSAGE_SUBSCRIPTION`. |
+| `apps/web/src/pages/private/teacher-dashboard/chat/index.tsx` | Chat route page | Connects Redux chat state to `ChatList` and `ChatWindow`; selects default conversation and clears unread state. |
+| `apps/web/src/layouts/TeacherLayout.tsx` | Conversation seeding and socket setup | Builds teacher conversations from `GET_ALL_STUDENTS`; joins socket rooms and dispatches received messages. |
+| `apps/web/src/components/Chat/ChatList.tsx` | Conversation list UI | Shows available chat threads. |
+| `apps/web/src/components/Chat/ChatWindow.tsx` | Message thread UI | Uses GraphQL and socket integration for messages. |
+| `apps/web/src/store/slices/chatSlice.ts` | Chat Redux slice | Stores conversations, selected conversation, unread state, and messages. |
+| `apps/web/src/graphql/queries/Chat.ts` | Chat GraphQL | Defines `GET_MESSAGES`, `SEND_MESSAGE`, `NEW_MESSAGE_SUBSCRIPTION`. |
 
 ## Frontend GraphQL
 
@@ -37,7 +37,7 @@ These are consumed primarily by `ChatWindow.tsx`.
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/chat.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/chat.typeDefs.js`
 - Relevant fields:
   - `getMessages`
   - `sendMessage`
@@ -48,7 +48,7 @@ These are consumed primarily by `ChatWindow.tsx`.
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/chat.resolvers.js`
+- File: `apps/api/src/graphql/resolvers/chat.resolvers.js`
 - Relevant resolvers:
   - `Query.getMessages`
   - `Mutation.sendMessage`
@@ -58,9 +58,9 @@ These are consumed primarily by `ChatWindow.tsx`.
 
 | File | Role |
 |---|---|
-| `server/src/models/Message.js` | Message persistence |
-| `server/src/models/Conversation.js` | Conversation storage |
-| `server/src/socket/index.js` | Room joins, typing events, and real-time socket delivery |
+| `apps/api/src/models/Message.js` | Message persistence |
+| `apps/api/src/models/Conversation.js` | Conversation storage |
+| `apps/api/src/socket/index.js` | Room joins, typing events, and real-time socket delivery |
 
 ## Data flow
 

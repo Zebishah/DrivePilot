@@ -16,18 +16,18 @@ This feature provides the student-facing FAQ browser and support contact form. I
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/HelpSupportPage.tsx` | Reused route-level page | Mounted by the student route; owns tab switching between FAQs and contact form. |
-| `Frontend/src/components/instructor/help-support/TabPanel.tsx` | Shared tab wrapper | Used for FAQ/contact tab composition. |
-| `Frontend/src/components/instructor/help-support/FaqList.tsx` | FAQ list renderer | Consumes FAQ data with show-more/show-less behavior. |
-| `Frontend/src/components/instructor/help-support/ContactSection.tsx` | Contact shell | Hosts the contact form inside the help/support route. |
-| `Frontend/src/components/instructor/help-support/ContactForm.tsx` | Student support form | Collects student message, validates inputs, and triggers send-contact mutation. |
-| `Frontend/src/hooks/useFaqs.ts` | FAQ hook | Wraps FAQ query logic. |
+| `apps/web/src/pages/private/teacher-dashboard/HelpSupportPage.tsx` | Reused route-level page | Mounted by the student route; owns tab switching between FAQs and contact form. |
+| `apps/web/src/components/instructor/help-support/TabPanel.tsx` | Shared tab wrapper | Used for FAQ/contact tab composition. |
+| `apps/web/src/components/instructor/help-support/FaqList.tsx` | FAQ list renderer | Consumes FAQ data with show-more/show-less behavior. |
+| `apps/web/src/components/instructor/help-support/ContactSection.tsx` | Contact shell | Hosts the contact form inside the help/support route. |
+| `apps/web/src/components/instructor/help-support/ContactForm.tsx` | Student support form | Collects student message, validates inputs, and triggers send-contact mutation. |
+| `apps/web/src/hooks/useFaqs.ts` | FAQ hook | Wraps FAQ query logic. |
 
 ## Frontend GraphQL
 
 ### FAQs
 
-- File: `Frontend/src/graphql/queries/Faqs.ts`
+- File: `apps/web/src/graphql/queries/Faqs.ts`
 - Relevant operation:
   - `GET_ALL_FAQS` → `getAllFaqs`
 - Used by:
@@ -35,7 +35,7 @@ This feature provides the student-facing FAQ browser and support contact form. I
 
 ### Contact
 
-- File: `Frontend/src/graphql/mutations/AdminContact.ts`
+- File: `apps/web/src/graphql/mutations/AdminContact.ts`
 - Relevant operation:
   - `SEND_CONTACT_EMAIL`
 - Used by:
@@ -45,16 +45,16 @@ This feature provides the student-facing FAQ browser and support contact form. I
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/faq.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/faq.typeDefs.js`
   - Exposes FAQ query types.
-- File: `server/src/graphql/typeDefs/AdminContactTypes.js`
+- File: `apps/api/src/graphql/typeDefs/AdminContactTypes.js`
   - Exposes contact-detail and contact-email mutation shapes.
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/Faqs.resolver.js`
+- File: `apps/api/src/graphql/resolvers/Faqs.resolver.js`
   - `Query.getAllFaqs`
-- File: `server/src/graphql/resolvers/ContactDetail.resolver.js`
+- File: `apps/api/src/graphql/resolvers/ContactDetail.resolver.js`
   - `Mutation.sendContactEmail`
   - contact-detail lookups used by the contact form destination logic
 
@@ -62,11 +62,11 @@ This feature provides the student-facing FAQ browser and support contact form. I
 
 | File | Role |
 |---|---|
-| `server/src/models/faq.model.js` | FAQ records managed by admin |
-| `server/src/models/AdminContact.js` | Contact-detail configuration source |
-| `server/src/services/FaqServices.js` | FAQ service layer |
-| `server/src/services/ContactAdminServices.js` | Admin contact-detail service layer |
-| `server/src/services/ContaactFormServices.js` | Email relay for support form submissions |
+| `apps/api/src/models/faq.model.js` | FAQ records managed by admin |
+| `apps/api/src/models/AdminContact.js` | Contact-detail configuration source |
+| `apps/api/src/services/FaqServices.js` | FAQ service layer |
+| `apps/api/src/services/ContactAdminServices.js` | Admin contact-detail service layer |
+| `apps/api/src/services/ContaactFormServices.js` | Email relay for support form submissions |
 
 ## Data flow
 

@@ -18,18 +18,18 @@ This implementation covers:
 
 Updated refund request model and GraphQL schema to support mandatory message + optional attachments.
 
-- Model updates in `server/src/models/refundRequest.model.js`:
+- Model updates in `apps/api/src/models/refundRequest.model.js`:
   - Added `message` (required).
   - Added `attachments[]` with `url`, `fileName`, `mimeType`.
   - Added unique index on `{ bookingId, slotId }` to prevent duplicates.
 
-- GraphQL updates in `server/src/graphql/typeDefs/refundRequest.typeDefs.js`:
+- GraphQL updates in `apps/api/src/graphql/typeDefs/refundRequest.typeDefs.js`:
   - Added `RefundAttachment` type and `RefundAttachmentInput`.
   - Updated mutation signature:
     - `requestRefund(bookingId, slotId, message, attachments)`
   - Added `message` and `attachments` fields to `RefundRequest`.
 
-- Resolver updates in `server/src/graphql/resolvers/refundRequest.resolver.js`:
+- Resolver updates in `apps/api/src/graphql/resolvers/refundRequest.resolver.js`:
   - Enforced non-empty message.
   - Validated attachments to allow only:
     - `application/pdf`
@@ -42,8 +42,8 @@ Updated refund request model and GraphQL schema to support mandatory message + o
 Adjusted status update flows so changing a slot to `refund` does not overwrite original cancellation metadata.
 
 - Updated:
-  - `server/src/graphql/resolvers/studentBooking.resolver.js`
-  - `server/src/graphql/resolvers/AdminBookingType.resolver.js`
+  - `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
+  - `apps/api/src/graphql/resolvers/AdminBookingType.resolver.js`
 
 Behavior now:
 
@@ -54,7 +54,7 @@ Behavior now:
 
 Added webhook handling to synchronize manual Stripe refunds to Drive Pilot.
 
-- Updated `server/src/routes/stripeWebhook.routes.js`:
+- Updated `apps/api/src/routes/stripeWebhook.routes.js`:
   - Added handlers for:
     - `charge.refunded`
     - `refund.created`
@@ -68,14 +68,14 @@ Added webhook handling to synchronize manual Stripe refunds to Drive Pilot.
 
 ### 4) Refund completion notifications
 
-- Updated `server/src/utils/SendOtpEmail.js`:
+- Updated `apps/api/src/utils/SendOtpEmail.js`:
   - Added new email type: `booking_refunded`.
 
 - Triggered notification on admin-approved refund in:
-  - `server/src/graphql/resolvers/refundRequest.resolver.js`
+  - `apps/api/src/graphql/resolvers/refundRequest.resolver.js`
 
 - Triggered notification on Stripe-manual refund sync in:
-  - `server/src/routes/stripeWebhook.routes.js`
+  - `apps/api/src/routes/stripeWebhook.routes.js`
 
 Recipients:
 
@@ -89,7 +89,7 @@ Recipients:
 
 #### Direct Request Refund action in cancelled list
 
-- Updated `Frontend/src/components/BookingList.tsx`:
+- Updated `apps/web/src/components/BookingList.tsx`:
   - Added direct `Request Refund` button in Cancelled tab rows.
   - Button is enabled only when:
     - slot is still `cancelled` (not already refunded),
@@ -105,20 +105,20 @@ Recipients:
 
 #### Dedicated refund request form page
 
-- Added page `Frontend/src/pages/private/student-dashboard/RefundRequestPage.tsx`.
+- Added page `apps/web/src/pages/private/student-dashboard/RefundRequestPage.tsx`.
   - Mandatory message field.
   - Upload support for PDF/images using existing S3 upload flow (`useFileUpload`).
   - Terms text included:
     - “Refund requests must be submitted directly through this platform...”
 
-- Route added in `Frontend/src/routes/index.tsx`:
+- Route added in `apps/web/src/routes/index.tsx`:
   - `/student-dashboard/refund-request`
 
-- `Frontend/src/pages/private/student-dashboard/bookLesson.tsx`:
+- `apps/web/src/pages/private/student-dashboard/bookLesson.tsx`:
   - Wired direct list action to navigate to new refund form.
   - Loaded `getMyRefundRequests` and passed request status map to list for button gating.
 
-- `Frontend/src/pages/private/student-dashboard/bookingDetails.tsx`:
+- `apps/web/src/pages/private/student-dashboard/bookingDetails.tsx`:
   - Request refund action now redirects to dedicated refund form page.
   - Added cancellation info display in details:
     - cancelled by
@@ -126,36 +126,36 @@ Recipients:
 
 ### 2) Instructor panel
 
-- Updated `Frontend/src/components/instructor/InstructorStudentBookings.tsx`:
+- Updated `apps/web/src/components/instructor/InstructorStudentBookings.tsx`:
   - Status label changed from `Refund` to **Refunded**.
   - Added `Cancelled At` column in cancelled tab.
   - Added cancellation info in details modal.
 
 ### 3) Admin panel
 
-- Updated `Frontend/src/components/admin/StudentBookingTable.tsx`:
+- Updated `apps/web/src/components/admin/StudentBookingTable.tsx`:
   - `refund` status now displays **Refunded** (not Cancelled).
   - Added `Cancelled By` column in booking table.
   - Improved cancellation datetime formatting.
   - Added cancellation metadata in details modal.
   - Updated cancelled filter to include both `Cancelled` and `Refunded`.
 
-- Updated `Frontend/src/graphql/queries/AdminBookingShowcase.ts`:
+- Updated `apps/web/src/graphql/queries/AdminBookingShowcase.ts`:
   - Added `slots.cancelledBy` in admin booking query payload.
 
 ### 4) Admin refund request review visibility
 
-- Updated `Frontend/src/pages/private/admin-dashboard/AdminRefundRequestsPage.tsx`:
+- Updated `apps/web/src/pages/private/admin-dashboard/AdminRefundRequestsPage.tsx`:
   - Displays student message (justification reason).
   - Displays uploaded attachment links.
 
 ### 5) Frontend GraphQL mutation updates
 
-- Updated `Frontend/src/graphql/mutations/refundRequest.ts`:
+- Updated `apps/web/src/graphql/mutations/refundRequest.ts`:
   - `REQUEST_REFUND` now sends message + attachments.
   - Added message/attachments fields to request query responses.
 
-- Updated `Frontend/src/graphql/mutations/studentBooking.ts` duplicate refund mutation shape to match new API signature.
+- Updated `apps/web/src/graphql/mutations/studentBooking.ts` duplicate refund mutation shape to match new API signature.
 
 ## Validation Notes
 

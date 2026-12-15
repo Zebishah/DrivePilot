@@ -7,15 +7,15 @@ Use this document to test **every flow and edge case** on localhost before handi
 ## Prerequisites (do once)
 
 - [ ] **Environment**
-  - [ ] `server/.env` has `STRIPE_SECRET_KEY=sk_test_...` and `STRIPE_WEBHOOK_SECRET=whsec_...`
-  - [ ] `Frontend/.env` has `VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...`
+  - [ ] `apps/api/.env` has `STRIPE_SECRET_KEY=sk_test_...` and `STRIPE_WEBHOOK_SECRET=whsec_...`
+  - [ ] `apps/web/.env` has `VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...`
   - [ ] MongoDB running; server and frontend start without errors
 
 - [ ] **Stripe CLI for webhooks**
   - [ ] Stripe CLI installed (`stripe --version`)
   - [ ] Logged in: `stripe login`
   - [ ] In a **separate terminal**: `stripe listen --forward-to http://localhost:4000/webhooks/stripe`
-  - [ ] Copy the `whsec_...` into `server/.env` as `STRIPE_WEBHOOK_SECRET`, restart server
+  - [ ] Copy the `whsec_...` into `apps/api/.env` as `STRIPE_WEBHOOK_SECRET`, restart server
   - [ ] Keep `stripe listen` running for the whole test session
 
 - [ ] **Test users**
@@ -81,7 +81,7 @@ Use these **only** in Stripe Checkout / payment forms (test mode). Do not use re
 | --- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
 | 3.1 | Deferred checkout (setup only)              | Create availability for a time **more than 48 hours** from now. As **Student**, book and go to checkout.                                                                                                                                                                             | Server log: `DEFERRED (setup mode, charge at T-48)`. Stripe Checkout in **setup** mode – **no charge**, only save card.                                                   |     |
 | 3.2 | Save card and return                        | Complete Stripe setup (e.g. 4242 4242 4242 4242).                                                                                                                                                                                                                                    | Redirect with `?checkout=setup_success&session_id=...`. Booking confirmed; slots **pending_payment**.                                                                     |     |
-| 3.3 | T-48 job charges (quick test)               | **Optional:** In `server/src/jobs/t48ChargeJob.js` temporarily set `FORTY_EIGHT_HOURS_MS = 2 * 60 * 1000` (2 min). Create a deferred booking for a lesson that starts in **>2 min**. Wait 2+ min; wait for next T-48 job run (every 5 min by default, or trigger if you have a way). | Server log: `[T48ChargeJob] Charging slot ... for booking ...` then `payment succeeded` and `Done. charged=1`. Slot becomes **paid**. **Revert** the constant after test. |     |
+| 3.3 | T-48 job charges (quick test)               | **Optional:** In `apps/api/src/jobs/t48ChargeJob.js` temporarily set `FORTY_EIGHT_HOURS_MS = 2 * 60 * 1000` (2 min). Create a deferred booking for a lesson that starts in **>2 min**. Wait 2+ min; wait for next T-48 job run (every 5 min by default, or trigger if you have a way). | Server log: `[T48ChargeJob] Charging slot ... for booking ...` then `payment succeeded` and `Done. charged=1`. Slot becomes **paid**. **Revert** the constant after test. |     |
 | 3.4 | T-48 with 3DS                               | With same short window, use a **3DS card** (4000 0000 0000 3220) when saving card in setup. When T-48 runs, it will get `requires_action`.                                                                                                                                           | Slot set to **requires_action**; email “Action required: complete payment”. In **Booked lessons**, “Complete payment” appears for that slot.                              |     |
 | 3.5 | Complete T-48 3DS payment                   | Click “Complete payment” for a slot in **requires_action**. Complete 3DS in the flow.                                                                                                                                                                                                | Slot moves to **paid**; booking confirmed when all slots paid.                                                                                                            |     |
 | 3.6 | T-48 declined card                          | Use **4000 0000 0000 0002** when saving card (setup). When T-48 runs.                                                                                                                                                                                                                | Slot set to **payment_failed** (after retries). No charge.                                                                                                                |     |

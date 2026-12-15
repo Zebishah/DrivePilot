@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "concurrently \"npm run dev:server\" \"pnpm run dev:frontend\"",
     "dev:frontend": "vite --open",
-    "dev:server": "cd ../server && pnpm run dev",
+    "dev:server": "cd ../api && pnpm run dev",
     "build": "tsc && vite build",
     "start": "pnpm run build && pnpm run preview",
     "preview": "vite preview",

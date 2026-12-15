@@ -21,7 +21,7 @@ There was no persisted reminder timeline per slot, and no background job to send
 
 ### 1) Slot-level reminder tracking fields
 
-Updated `server/src/models/studentBooking.model.js` slot schema with:
+Updated `apps/api/src/models/studentBooking.model.js` slot schema with:
 - `paymentReminderStartedAt`
 - `paymentReminderDeadlineAt`
 - `paymentReminder1SentAt`
@@ -32,7 +32,7 @@ This stores reminder state directly on each slot, so reminders are deterministic
 
 ### 2) New T-48 follow-up reminder job
 
-Added `server/src/jobs/t48PaymentReminderJob.js`.
+Added `apps/api/src/jobs/t48PaymentReminderJob.js`.
 
 This job:
 - scans slots with `paymentStatus` in `requires_action` or `payment_failed`
@@ -45,7 +45,7 @@ This job:
 
 ### 3) First reminder flow unified
 
-Updated `server/src/jobs/t48ChargeJob.js`:
+Updated `apps/api/src/jobs/t48ChargeJob.js`:
 - replaced old one-off "send immediate action email" helper
 - now calls shared reminder sender from `t48PaymentReminderJob.js` with reminder number `1`
 - first reminder now also initializes 24h deadline fields on slot
@@ -55,19 +55,19 @@ Updated `server/src/jobs/t48ChargeJob.js`:
 
 ### 4) Scheduler wiring
 
-Updated `server/src/index.js`:
+Updated `apps/api/src/index.js`:
 - added `runT48PaymentReminderJob()` schedule every 10 minutes
 - initial run on server startup
 
 ### 5) Minimal test coverage
 
-Added `server/src/jobs/t48PaymentReminderJob.test.js`:
+Added `apps/api/src/jobs/t48PaymentReminderJob.test.js`:
 - verifies milestone calculation:
   - +12h
   - +18h
   - +24h
 
-Also updated `server/package.json` with:
+Also updated `apps/api/package.json` with:
 - `"test": "node --test"`
 
 ## Email Types Used
@@ -94,10 +94,10 @@ At 24h deadline (from first reminder):
 ## Verification Done
 
 Executed:
-- `node --test /home/miyabinagumo/Documents/GitHub/dsp/server/src/jobs/t48PaymentReminderJob.test.js`
-- `node --check server/src/jobs/t48PaymentReminderJob.js`
-- `node --check server/src/jobs/t48ChargeJob.js`
-- `node --check server/src/index.js`
+- `node --test /home/miyabinagumo/Documents/GitHub/dsp/apps/api/src/jobs/t48PaymentReminderJob.test.js`
+- `node --check apps/api/src/jobs/t48PaymentReminderJob.js`
+- `node --check apps/api/src/jobs/t48ChargeJob.js`
+- `node --check apps/api/src/index.js`
 
 Result:
 - test passed
@@ -106,12 +106,12 @@ Result:
 
 ## Changed Files
 
-- `server/src/models/studentBooking.model.js`
-- `server/src/jobs/t48PaymentReminderJob.js` (new)
-- `server/src/jobs/t48ChargeJob.js`
-- `server/src/index.js`
-- `server/src/jobs/t48PaymentReminderJob.test.js` (new)
-- `server/package.json`
+- `apps/api/src/models/studentBooking.model.js`
+- `apps/api/src/jobs/t48PaymentReminderJob.js` (new)
+- `apps/api/src/jobs/t48ChargeJob.js`
+- `apps/api/src/index.js`
+- `apps/api/src/jobs/t48PaymentReminderJob.test.js` (new)
+- `apps/api/package.json`
 
 ## Operational Notes
 

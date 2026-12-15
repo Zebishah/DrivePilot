@@ -38,8 +38,8 @@ The AI assistant provides read-only guidance. Booking, payment, cancellation, an
 
 | Path | Purpose |
 |---|---|
-| `Frontend/` | Public marketplace and student, instructor, and admin interfaces |
-| `server/` | API, GraphQL resolvers, domain services, jobs, and tests |
+| `apps/web/` | Public marketplace and student, instructor, and admin interfaces |
+| `apps/api/` | API, GraphQL resolvers, domain services, jobs, and tests |
 | `docs/` | Architecture, modules, and operational documentation |
 
 ## Local setup
@@ -48,15 +48,15 @@ Use Node.js 22 and the pinned `pnpm@10.33.0`. Provide MongoDB and configure the 
 
 ```bash
 git clone https://github.com/Zebishah/DrivePilot.git
-cd DrivePilot/server
+cd DrivePilot/apps/api
 cp .env.example .env
 pnpm install --frozen-lockfile
 ```
 
-The backend example targets hosted deployment. For local development set `NODE_ENV=development`, `PORT=4000`, `FRONTEND_URL=http://localhost:5173`, your `MONGODB_URI`, and a strong `JWT_SECRET`. Use Stripe test keys. Set `EMAIL_ENABLED=false` until a verified sender is configured. Set `EMAIL_FROM_NAME=Drive Pilot` when enabling email. Keep secrets in `server/.env`.
+The backend example targets hosted deployment. For local development set `NODE_ENV=development`, `PORT=4000`, `FRONTEND_URL=http://localhost:5173`, your `MONGODB_URI`, and a strong `JWT_SECRET`. Use Stripe test keys. Set `EMAIL_ENABLED=false` until a verified sender is configured. Set `EMAIL_FROM_NAME=Drive Pilot` when enabling email. Keep secrets in `apps/api/.env`.
 
 ```bash
-# From DrivePilot/server/
+# From DrivePilot/apps/api/
 pnpm dev
 ```
 
@@ -64,7 +64,7 @@ In a second terminal:
 
 ```bash
 # From the repository root
-cd Frontend
+cd apps/web
 cp .env.example .env
 pnpm install --frozen-lockfile
 ```
@@ -72,7 +72,7 @@ pnpm install --frozen-lockfile
 Set `VITE_API_URL=http://localhost:4000`, `VITE_APP_BACKEND_URL=http://localhost:4000/graphql`, and `VITE_APP_AUTH_URL=http://localhost:4000/`. Configure the public cookie-obfuscation value and Stripe test publishable key from the example. Every `VITE_*` setting is public browser configuration.
 
 ```bash
-# From DrivePilot/Frontend/
+# From DrivePilot/apps/web/
 pnpm dev:frontend
 ```
 
@@ -81,11 +81,11 @@ The UI is available at `http://localhost:5173`, with GraphQL at `http://localhos
 ## Verification
 
 ```bash
-# From DrivePilot/server/
+# From DrivePilot/apps/api/
 pnpm test
 pnpm run test:financial
 
-# From DrivePilot/Frontend/
+# From DrivePilot/apps/web/
 pnpm run type-check
 pnpm run build
 ```
@@ -94,6 +94,6 @@ The backend suite includes payment reliability, webhook durability, booking guar
 
 ## Deployment and configuration
 
-Use [the backend environment template](server/.env.example), [frontend environment template](Frontend/.env.example), and [documentation](docs/README.md). Keep cloud credentials, private documents, provider keys, and demo passwords server-side. Use approved synthetic records for demonstrations.
+Use [the backend environment template](apps/api/.env.example), [frontend environment template](apps/web/.env.example), and [documentation](docs/README.md). Keep cloud credentials, private documents, provider keys, and demo passwords server-side. Use approved synthetic records for demonstrations.
 
 The product name is **Drive Pilot**. Existing `dsp-*` CSS selectors, asset paths, and integration identifiers remain compatible with the existing implementation.

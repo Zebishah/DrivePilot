@@ -17,11 +17,11 @@ This module lets instructors give lesson-based feedback to students after comple
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/CompleteBookings.tsx` | Feedback queue page | Calls `GET_COMPLETED_STUDENT_BOOKINGS`; lists completed lesson slots and links into feedback form route. |
-| `Frontend/src/pages/private/teacher-dashboard/FeedBackForm.tsx` | Feedback form page | Uses `useFeedback` hook and lesson/student route params. |
-| `Frontend/src/hooks/UseFeedBack.ts` | Main feedback hook | Wraps lesson-feedback queries and mutations. |
-| `Frontend/src/graphql/queries/LessonFeedback.ts` | Lesson feedback GraphQL | Defines `GET_FEEDBACK_BY_LESSON_ID`, `CREATE_FEEDBACK`, `UPDATE_FEEDBACK`, `DELETE_FEEDBACK`, `GET_STUDENT_LESSON_HOURS`. |
-| `Frontend/src/graphql/mutations/studentBooking.ts` | Booking query source | Defines `GET_COMPLETED_STUDENT_BOOKINGS`. |
+| `apps/web/src/pages/private/teacher-dashboard/CompleteBookings.tsx` | Feedback queue page | Calls `GET_COMPLETED_STUDENT_BOOKINGS`; lists completed lesson slots and links into feedback form route. |
+| `apps/web/src/pages/private/teacher-dashboard/FeedBackForm.tsx` | Feedback form page | Uses `useFeedback` hook and lesson/student route params. |
+| `apps/web/src/hooks/UseFeedBack.ts` | Main feedback hook | Wraps lesson-feedback queries and mutations. |
+| `apps/web/src/graphql/queries/LessonFeedback.ts` | Lesson feedback GraphQL | Defines `GET_FEEDBACK_BY_LESSON_ID`, `CREATE_FEEDBACK`, `UPDATE_FEEDBACK`, `DELETE_FEEDBACK`, `GET_STUDENT_LESSON_HOURS`. |
+| `apps/web/src/graphql/mutations/studentBooking.ts` | Booking query source | Defines `GET_COMPLETED_STUDENT_BOOKINGS`. |
 
 ## Frontend GraphQL
 
@@ -45,7 +45,7 @@ These are wrapped by `useFeedback` and consumed by `FeedBackForm.tsx`.
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/LessonFeedbackTypes.js`
+- File: `apps/api/src/graphql/typeDefs/LessonFeedbackTypes.js`
 - Relevant query fields:
   - `getFeedbackByLessonId`
   - `getAllFeedbacks`
@@ -56,7 +56,7 @@ These are wrapped by `useFeedback` and consumed by `FeedBackForm.tsx`.
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/LessonFeedBack.resolver.js`
+- File: `apps/api/src/graphql/resolvers/LessonFeedBack.resolver.js`
 - Relevant resolvers:
   - `Query.getFeedbackByLessonId`
   - `Mutation.createFeedback`
@@ -67,9 +67,9 @@ These are wrapped by `useFeedback` and consumed by `FeedBackForm.tsx`.
 
 | File | Role |
 |---|---|
-| `server/src/models/LessonFeedBack.js` | Stores lesson feedback entries |
-| `server/src/models/studentBooking.model.js` | Tracks slot-level `feedBackStatus` |
-| `server/src/models/User.js` | Stores student lesson-hours values adjusted by feedback logic |
+| `apps/api/src/models/LessonFeedBack.js` | Stores lesson feedback entries |
+| `apps/api/src/models/studentBooking.model.js` | Tracks slot-level `feedBackStatus` |
+| `apps/api/src/models/User.js` | Stores student lesson-hours values adjusted by feedback logic |
 
 ## Data flow
 

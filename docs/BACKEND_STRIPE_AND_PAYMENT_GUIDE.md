@@ -8,23 +8,23 @@ This document lists **every backend file** that contains Stripe or payment-relat
 
 | Location                                                    | Purpose                                                                                       |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| **server/src/services/stripeService.js**                    | All direct Stripe API calls (accounts, Checkout, PaymentIntents, refunds, transfers, payouts) |
-| **server/src/routes/stripeWebhook.routes.js**               | Stripe webhooks (checkout.session.completed, payment_intent.succeeded, account.updated, etc.) |
-| **server/src/jobs/t48ChargeJob.js**                         | T-48 job: charges students 48h before lesson using saved card (off-session)                   |
-| **server/src/jobs/payoutJob.js**                            | Payout job: sends instructor share from Stripe balance to their bank                          |
-| **server/src/graphql/resolvers/studentBooking.resolver.js** | Booking + Checkout: creates sessions, completes booking after payment, T-48 complete payment  |
-| **server/src/graphql/resolvers/refundRequest.resolver.js**  | Refunds: calls Stripe refund + transfer reversal when admin approves                          |
-| **server/src/graphql/resolvers.js**                         | Instructor Stripe Connect: create account, account link, verify onboarding, manual payout     |
-| **server/src/graphql/utils/instructorPaymentReady.js**      | Helper: is instructor allowed to receive payments (Stripe verified)?                          |
-| **server/src/services/transactionService.js**               | Creates transaction records (stores stripePaymentIntentId, stripeRefundId, etc.)              |
-| **server/src/graphql/resolvers/transaction.resolver.js**    | Platform commission settings (payoutMethods includes "Stripe")                                |
-| **server/src/index.js**                                     | Mounts Stripe webhook route at `/webhooks/stripe` with raw body                               |
-| **server/src/models/transaction.model.js**                  | Transaction schema with Stripe IDs (stripePaymentIntentId, stripeRefundId, etc.)              |
-| **server/src/models/studentBooking.model.js**               | Booking/slot fields: stripePaymentIntentId, stripeCustomerId, paymentStatus, etc.             |
+| **apps/api/src/services/stripeService.js**                    | All direct Stripe API calls (accounts, Checkout, PaymentIntents, refunds, transfers, payouts) |
+| **apps/api/src/routes/stripeWebhook.routes.js**               | Stripe webhooks (checkout.session.completed, payment_intent.succeeded, account.updated, etc.) |
+| **apps/api/src/jobs/t48ChargeJob.js**                         | T-48 job: charges students 48h before lesson using saved card (off-session)                   |
+| **apps/api/src/jobs/payoutJob.js**                            | Payout job: sends instructor share from Stripe balance to their bank                          |
+| **apps/api/src/graphql/resolvers/studentBooking.resolver.js** | Booking + Checkout: creates sessions, completes booking after payment, T-48 complete payment  |
+| **apps/api/src/graphql/resolvers/refundRequest.resolver.js**  | Refunds: calls Stripe refund + transfer reversal when admin approves                          |
+| **apps/api/src/graphql/resolvers.js**                         | Instructor Stripe Connect: create account, account link, verify onboarding, manual payout     |
+| **apps/api/src/graphql/utils/instructorPaymentReady.js**      | Helper: is instructor allowed to receive payments (Stripe verified)?                          |
+| **apps/api/src/services/transactionService.js**               | Creates transaction records (stores stripePaymentIntentId, stripeRefundId, etc.)              |
+| **apps/api/src/graphql/resolvers/transaction.resolver.js**    | Platform commission settings (payoutMethods includes "Stripe")                                |
+| **apps/api/src/index.js**                                     | Mounts Stripe webhook route at `/webhooks/stripe` with raw body                               |
+| **apps/api/src/models/transaction.model.js**                  | Transaction schema with Stripe IDs (stripePaymentIntentId, stripeRefundId, etc.)              |
+| **apps/api/src/models/studentBooking.model.js**               | Booking/slot fields: stripePaymentIntentId, stripeCustomerId, paymentStatus, etc.             |
 
 ---
 
-## 1. `server/src/services/stripeService.js`
+## 1. `apps/api/src/services/stripeService.js`
 
 **What it is:** The single place that talks to Stripe’s API. No other file calls `stripe.*` directly; they all use functions from here.
 
@@ -96,7 +96,7 @@ The app charges only in CHF. In code we set **`adaptive_pricing: { enabled: fals
 
 ---
 
-## 2. `server/src/routes/stripeWebhook.routes.js`
+## 2. `apps/api/src/routes/stripeWebhook.routes.js`
 
 **What it is:** HTTP endpoint that receives **Stripe webhooks**. Must be mounted with **raw body** (see `index.js`) so signature verification works.
 
@@ -122,7 +122,7 @@ All handlers are defensive (try/catch, null checks) and respond `200 OK` so Stri
 
 ---
 
-## 3. `server/src/jobs/t48ChargeJob.js`
+## 3. `apps/api/src/jobs/t48ChargeJob.js`
 
 **What it is:** A **scheduled job** that runs periodically (e.g. every few minutes). It finds slots that are **within 48 hours** of the lesson and still **pending_payment**, then charges the student’s saved card (off-session).
 
@@ -147,7 +147,7 @@ So: **T-48 charge** = charge one slot at a time when it enters the 48h window, w
 
 ---
 
-## 4. `server/src/jobs/payoutJob.js`
+## 4. `apps/api/src/jobs/payoutJob.js`
 
 **What it is:** A **scheduled job** that pays out instructors: moves money from their **Stripe Connect balance** to their **bank** (manual payout).
 
@@ -163,7 +163,7 @@ So: **payout** = per-slot manual payout from instructor Stripe balance to bank, 
 
 ---
 
-## 5. `server/src/graphql/resolvers/studentBooking.resolver.js`
+## 5. `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
 
 **What it is:** GraphQL resolvers for **student bookings**. This is where “create booking”, “redirect to Stripe”, and “complete after payment” are decided.
 
@@ -208,7 +208,7 @@ So: this file **orchestrates** when to use Checkout vs on-site card, instant vs 
 
 ---
 
-## 6. `server/src/graphql/resolvers/refundRequest.resolver.js`
+## 6. `apps/api/src/graphql/resolvers/refundRequest.resolver.js`
 
 **What it is:** Handles **refund requests**: student requests refund for a cancelled slot; admin approves or rejects. On approve, Stripe is called.
 
@@ -230,7 +230,7 @@ So: **refunds** = Stripe refund to card + transfer reversal for instructor share
 
 ---
 
-## 7. `server/src/graphql/resolvers.js` (Instructor Stripe Connect)
+## 7. `apps/api/src/graphql/resolvers.js` (Instructor Stripe Connect)
 
 **What it is:** Root GraphQL resolvers. Stripe-related mutations live here for **instructor** Connect onboarding and verification.
 
@@ -252,7 +252,7 @@ So: **Connect onboarding** = create Express account, manual payout, account link
 
 ---
 
-## 8. `server/src/graphql/utils/instructorPaymentReady.js`
+## 8. `apps/api/src/graphql/utils/instructorPaymentReady.js`
 
 **What it is:** Small helper used by booking resolvers and frontend (via GraphQL) to decide if an instructor can receive paid bookings.
 
@@ -261,7 +261,7 @@ Returns true only if instructor has **isProfileComplete**, **isActive**, and **o
 
 ---
 
-## 9. `server/src/services/transactionService.js`
+## 9. `apps/api/src/services/transactionService.js`
 
 **What it is:** Service to create **transaction** documents in the DB.
 
@@ -278,7 +278,7 @@ So: **all** payment/refund/payout events that touch Stripe also create a transac
 
 ---
 
-## 10. `server/src/graphql/resolvers/transaction.resolver.js`
+## 10. `apps/api/src/graphql/resolvers/transaction.resolver.js`
 
 **What it is:** GraphQL resolvers for **transactions** and **platform commission** (admin).
 
@@ -287,7 +287,7 @@ So: **all** payment/refund/payout events that touch Stripe also create a transac
 
 ---
 
-## 11. `server/src/index.js`
+## 11. `apps/api/src/index.js`
 
 **What it is:** App entry point.
 
@@ -306,7 +306,7 @@ So **POST /webhooks/stripe** gets the raw body, which is required for **Stripe-S
 
 ---
 
-## 12. `server/src/models/transaction.model.js`
+## 12. `apps/api/src/models/transaction.model.js`
 
 **What it is:** Mongoose schema for **transactions**.
 
@@ -323,7 +323,7 @@ Used by **transactionService** and all code that logs payments, refunds, and pay
 
 ---
 
-## 13. `server/src/models/studentBooking.model.js`
+## 13. `apps/api/src/models/studentBooking.model.js`
 
 **What it is:** Mongoose schema for **StudentBooking** and embedded **slots**.
 

@@ -17,19 +17,19 @@ This module lets admins browse students, filter them by admin-facing attributes,
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/admin-dashboard/StudentManagement.tsx` | Main route page | Calls `GET_ALL_STUDENTS_ADMIN` and `DELETE_STUDENTS`; manages filters, selection, delete mode, and detail modal state. |
-| `Frontend/src/components/admin/StudentFilterPopover.tsx` | Filter UI | Returns admin filter choices back to the page. |
-| `Frontend/src/components/admin/StudentCard.tsx` | Student card/list item | Displays summary data and selection control. |
-| `Frontend/src/components/admin/StudentDetailModal.tsx` | Detail modal | Shows expanded student information. |
-| `Frontend/src/components/admin/StudentDeleteConfirmationModal.tsx` | Delete confirmation dialog | Used for bulk delete confirmation. |
-| `Frontend/src/graphql/queries/StudentQueries.ts` | GraphQL operations | Defines `GET_ALL_STUDENTS_ADMIN` and `DELETE_STUDENTS`. |
-| `Frontend/src/types/Student.ts` | TS interfaces | Defines `StudentDetail` and `StudentFilterOptions`. |
+| `apps/web/src/pages/private/admin-dashboard/StudentManagement.tsx` | Main route page | Calls `GET_ALL_STUDENTS_ADMIN` and `DELETE_STUDENTS`; manages filters, selection, delete mode, and detail modal state. |
+| `apps/web/src/components/admin/StudentFilterPopover.tsx` | Filter UI | Returns admin filter choices back to the page. |
+| `apps/web/src/components/admin/StudentCard.tsx` | Student card/list item | Displays summary data and selection control. |
+| `apps/web/src/components/admin/StudentDetailModal.tsx` | Detail modal | Shows expanded student information. |
+| `apps/web/src/components/admin/StudentDeleteConfirmationModal.tsx` | Delete confirmation dialog | Used for bulk delete confirmation. |
+| `apps/web/src/graphql/queries/StudentQueries.ts` | GraphQL operations | Defines `GET_ALL_STUDENTS_ADMIN` and `DELETE_STUDENTS`. |
+| `apps/web/src/types/Student.ts` | TS interfaces | Defines `StudentDetail` and `StudentFilterOptions`. |
 
 ## Frontend GraphQL
 
 ### `GET_ALL_STUDENTS_ADMIN`
 
-- File: `Frontend/src/graphql/queries/StudentQueries.ts`
+- File: `apps/web/src/graphql/queries/StudentQueries.ts`
 - Query field: `allStudentsWithLessonStats`
 - Returns:
   - student profile basics
@@ -40,7 +40,7 @@ This module lets admins browse students, filter them by admin-facing attributes,
 
 ### `DELETE_STUDENTS`
 
-- File: `Frontend/src/graphql/queries/StudentQueries.ts`
+- File: `apps/web/src/graphql/queries/StudentQueries.ts`
 - Mutation field: `deleteStudents(studentIds: [ID!]!)`
 - Used by: `StudentManagement.tsx`
 
@@ -48,7 +48,7 @@ This module lets admins browse students, filter them by admin-facing attributes,
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs.js`
 - Relevant query field:
   - `allStudentsWithLessonStats: [StudentWithLessonStats!]`
 - Relevant mutation field:
@@ -59,7 +59,7 @@ This module lets admins browse students, filter them by admin-facing attributes,
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers.js`
+- File: `apps/api/src/graphql/resolvers.js`
 - Relevant query resolver:
   - `allStudentsWithLessonStats`
     - Admin-only
@@ -81,8 +81,8 @@ This module lets admins browse students, filter them by admin-facing attributes,
 
 | File | Role |
 |---|---|
-| `server/src/models/User` | Source of `Student` documents |
-| `server/src/models/studentBooking.model.js` | Used to derive lesson counts and last lesson |
+| `apps/api/src/models/User` | Source of `Student` documents |
+| `apps/api/src/models/studentBooking.model.js` | Used to derive lesson counts and last lesson |
 
 ## Data flow
 

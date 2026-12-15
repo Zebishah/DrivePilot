@@ -17,27 +17,27 @@ This module is the admin review queue for lesson refund requests created by stud
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/admin-dashboard/AdminRefundRequestsPage.tsx` | Main route page | Calls `GET_REFUND_REQUESTS`, `APPROVE_REFUND_REQUEST`, `REJECT_REFUND_REQUEST`; renders table, tabs, reject dialog, and toasts. |
-| `Frontend/src/graphql/mutations/refundRequest.ts` | Shared refund GraphQL | Defines admin operations and student refund operations in the same file. |
+| `apps/web/src/pages/private/admin-dashboard/AdminRefundRequestsPage.tsx` | Main route page | Calls `GET_REFUND_REQUESTS`, `APPROVE_REFUND_REQUEST`, `REJECT_REFUND_REQUEST`; renders table, tabs, reject dialog, and toasts. |
+| `apps/web/src/graphql/mutations/refundRequest.ts` | Shared refund GraphQL | Defines admin operations and student refund operations in the same file. |
 
 ## Frontend GraphQL used by admin page
 
 ### `GET_REFUND_REQUESTS`
 
-- File: `Frontend/src/graphql/mutations/refundRequest.ts`
+- File: `apps/web/src/graphql/mutations/refundRequest.ts`
 - Query field: `getRefundRequests(status: RefundRequestStatus)`
 - Used by: `AdminRefundRequestsPage.tsx`
 - Note: the page passes `undefined` for the `all` tab so backend returns every request
 
 ### `APPROVE_REFUND_REQUEST`
 
-- File: `Frontend/src/graphql/mutations/refundRequest.ts`
+- File: `apps/web/src/graphql/mutations/refundRequest.ts`
 - Mutation field: `approveRefundRequest(id: ID!)`
 - Used by: approve button in `AdminRefundRequestsPage.tsx`
 
 ### `REJECT_REFUND_REQUEST`
 
-- File: `Frontend/src/graphql/mutations/refundRequest.ts`
+- File: `apps/web/src/graphql/mutations/refundRequest.ts`
 - Mutation field: `rejectRefundRequest(id: ID!, rejectionReason: String)`
 - Used by: reject dialog in `AdminRefundRequestsPage.tsx`
 
@@ -45,7 +45,7 @@ This module is the admin review queue for lesson refund requests created by stud
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/refundRequest.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/refundRequest.typeDefs.js`
 - Main enum:
   - `RefundRequestStatus`
 - Main type:
@@ -60,7 +60,7 @@ This module is the admin review queue for lesson refund requests created by stud
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/refundRequest.resolver.js`
+- File: `apps/api/src/graphql/resolvers/refundRequest.resolver.js`
 - Query resolvers:
   - `getRefundRequests`
     - Admin-only
@@ -101,11 +101,11 @@ This module is the admin review queue for lesson refund requests created by stud
 
 | File | Role |
 |---|---|
-| `server/src/models/refundRequest.model.js` | Stores refund requests |
-| `server/src/models/studentBooking.model.js` | Source of slot/booking state during approval |
-| `server/src/models/teacherAvailability.model.js` | Mirrors refund status into availability |
-| `server/src/services/stripeService.js` | Executes Stripe refund and transfer reversal actions |
-| `server/src/services/transactionService.js` | Creates transaction ledger rows after approval |
+| `apps/api/src/models/refundRequest.model.js` | Stores refund requests |
+| `apps/api/src/models/studentBooking.model.js` | Source of slot/booking state during approval |
+| `apps/api/src/models/teacherAvailability.model.js` | Mirrors refund status into availability |
+| `apps/api/src/services/stripeService.js` | Executes Stripe refund and transfer reversal actions |
+| `apps/api/src/services/transactionService.js` | Creates transaction ledger rows after approval |
 
 ## Data flow
 

@@ -16,17 +16,17 @@ This feature covers the student’s personal profile view/edit flow and the less
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/student-dashboard/profileSetting.tsx` | Main profile settings page | Loads student profile, renders profile summary, and hosts nested edit route via `Outlet`. |
-| `Frontend/src/pages/private/student-dashboard/EditStudentProfile.tsx` | Edit profile form | Sends profile updates, image upload flow, address lookup, and validation UX. |
-| `Frontend/src/pages/private/student-dashboard/StudentBookings.tsx` | Related lesson-history surface | Used from settings/profile flows to show booking history context. |
-| `Frontend/src/hooks/useFileUpload.ts` | Upload helper | Handles upload URL + file upload flow for profile image/documents. |
-| `Frontend/src/components/instructor/common/BackButton.tsx` | Shared back-navigation UI | Used in nested edit flow. |
+| `apps/web/src/pages/private/student-dashboard/profileSetting.tsx` | Main profile settings page | Loads student profile, renders profile summary, and hosts nested edit route via `Outlet`. |
+| `apps/web/src/pages/private/student-dashboard/EditStudentProfile.tsx` | Edit profile form | Sends profile updates, image upload flow, address lookup, and validation UX. |
+| `apps/web/src/pages/private/student-dashboard/StudentBookings.tsx` | Related lesson-history surface | Used from settings/profile flows to show booking history context. |
+| `apps/web/src/hooks/useFileUpload.ts` | Upload helper | Handles upload URL + file upload flow for profile image/documents. |
+| `apps/web/src/components/instructor/common/BackButton.tsx` | Shared back-navigation UI | Used in nested edit flow. |
 
 ## Frontend GraphQL
 
 ### Student profile queries/mutations
 
-- File: `Frontend/src/graphql/mutations/studentProfile.ts`
+- File: `apps/web/src/graphql/mutations/studentProfile.ts`
 - Relevant operations:
   - `GET_STUDENT_PROFILE`
   - `UPDATE_STUDENT_PROFILE`
@@ -36,34 +36,34 @@ This feature covers the student’s personal profile view/edit flow and the less
 
 ### Shared upload/profile helpers
 
-- File: `Frontend/src/graphql/mutations/profile.ts`
+- File: `apps/web/src/graphql/mutations/profile.ts`
 - Used for upload URL generation and shared profile-related helpers where applicable.
 
 ## Backend schema
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs.js`
   - Contains `studentProfile`, `setupStudentProfile`, `updateStudentProfile`, and shared user/profile shapes.
-- File: `server/src/graphql/typeDefs/student.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/student.typeDefs.js`
   - Adds student-specific shapes used in profile and progress surfaces.
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers.js`
+- File: `apps/api/src/graphql/resolvers.js`
   - `Query.studentProfile`
   - `Mutation.setupStudentProfile`
   - `Mutation.updateStudentProfile`
-- File: `server/src/graphql/resolvers/student.resolver.js`
+- File: `apps/api/src/graphql/resolvers/student.resolver.js`
   - Student-centric read helpers that settings/history surfaces may reuse.
 
 ## Main backend dependencies
 
 | File | Role |
 |---|---|
-| `server/src/models/User.js` | Student profile persistence |
-| `server/src/schemas/validation.js` | Validation for profile setup/update inputs |
-| `server/src/config/awsConfig.js` | Upload/storage configuration used by image/document flows |
+| `apps/api/src/models/User.js` | Student profile persistence |
+| `apps/api/src/schemas/validation.js` | Validation for profile setup/update inputs |
+| `apps/api/src/config/awsConfig.js` | Upload/storage configuration used by image/document flows |
 
 ## Data flow
 

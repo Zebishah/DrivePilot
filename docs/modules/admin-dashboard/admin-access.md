@@ -17,21 +17,21 @@ This screen lets an admin create, view, copy, and delete admin signup links.
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/admin-dashboard/AdminAccess.tsx` | Route page and UI | Calls `GET_ALL_SIGNUP_LINKS`, `CREATE_SIGNUP_LINK`, `DELETE_SIGNUP_LINK`; manages local form state; uses `toast` and clipboard copy. |
-| `Frontend/src/graphql/mutations/auth.ts` | GraphQL operations used by this screen | Defines `GET_ALL_SIGNUP_LINKS`, `CREATE_SIGNUP_LINK`, `DELETE_SIGNUP_LINK`. Also contains `UPDATE_SIGNUP_LINK_STATUS`, which belongs to the same module but is used by the signup/auth flow rather than this page. |
+| `apps/web/src/pages/private/admin-dashboard/AdminAccess.tsx` | Route page and UI | Calls `GET_ALL_SIGNUP_LINKS`, `CREATE_SIGNUP_LINK`, `DELETE_SIGNUP_LINK`; manages local form state; uses `toast` and clipboard copy. |
+| `apps/web/src/graphql/mutations/auth.ts` | GraphQL operations used by this screen | Defines `GET_ALL_SIGNUP_LINKS`, `CREATE_SIGNUP_LINK`, `DELETE_SIGNUP_LINK`. Also contains `UPDATE_SIGNUP_LINK_STATUS`, which belongs to the same module but is used by the signup/auth flow rather than this page. |
 
 ## Frontend GraphQL
 
 ### `GET_ALL_SIGNUP_LINKS`
 
-- File: `Frontend/src/graphql/mutations/auth.ts`
+- File: `apps/web/src/graphql/mutations/auth.ts`
 - Query name: `GetAllSignupLinks`
 - Returns: `id`, `firstName`, `lastName`, `email`, `token`, `signupDate`, `pending`, `signupLink`
 - Used by: `AdminAccess.tsx` on page load
 
 ### `CREATE_SIGNUP_LINK`
 
-- File: `Frontend/src/graphql/mutations/auth.ts`
+- File: `apps/web/src/graphql/mutations/auth.ts`
 - Variables: `firstName`, `lastName`, `email`
 - Backend mutation: `createSignUpLink`
 - Used by: `AdminAccess.tsx` submit handler
@@ -39,7 +39,7 @@ This screen lets an admin create, view, copy, and delete admin signup links.
 
 ### `DELETE_SIGNUP_LINK`
 
-- File: `Frontend/src/graphql/mutations/auth.ts`
+- File: `apps/web/src/graphql/mutations/auth.ts`
 - Variables: `id`
 - Backend mutation: `deleteSignUpLink`
 - Used by: `AdminAccess.tsx` delete action
@@ -48,7 +48,7 @@ This screen lets an admin create, view, copy, and delete admin signup links.
 
 ### TypeDefs
 
-- File: `server/src/graphql/signup-link/signup-link.typeDefs.js`
+- File: `apps/api/src/graphql/signup-link/signup-link.typeDefs.js`
 - Main types:
   - `SignupLink`
   - `SignupToken`
@@ -63,7 +63,7 @@ This screen lets an admin create, view, copy, and delete admin signup links.
 
 ### Resolvers
 
-- File: `server/src/graphql/signup-link/signup-link.resolver.js`
+- File: `apps/api/src/graphql/signup-link/signup-link.resolver.js`
 - Query resolvers:
   - `getAllSignupLinks`
     - Reads all signup link documents from `SignupToken`
@@ -87,9 +87,9 @@ This screen lets an admin create, view, copy, and delete admin signup links.
 
 | File | Role |
 |---|---|
-| `server/src/models/SignupLink` | Stores the invitation token record |
-| `server/src/models/User` | Used when activating an invited admin |
-| `server/src/utils/SendOtpEmail.js` | Sends the signup-link email |
+| `apps/api/src/models/SignupLink` | Stores the invitation token record |
+| `apps/api/src/models/User` | Used when activating an invited admin |
+| `apps/api/src/utils/SendOtpEmail.js` | Sends the signup-link email |
 
 ## Data flow
 

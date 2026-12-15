@@ -17,12 +17,12 @@ This module lets instructors browse their students and drill into each studentâ€
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/MyStudentsTrack.tsx` | Students list page | Calls `GET_ALL_STUDENTS` with filter input; renders student cards and filter controls. |
-| `Frontend/src/pages/private/teacher-dashboard/StudentProgress.tsx` | Student detail page | Uses `useStudentDashboard` to load the student progress/dashboard payload. |
-| `Frontend/src/hooks/UseStudentDashboard.ts` | Student detail hook | Wraps the student dashboard query. |
-| `Frontend/src/components/instructor/student-tracking/FiltersComponent.tsx` | Filter UI | Collects backend filter parameters. |
-| `Frontend/src/components/instructor/student-tracking/StudentCard.tsx` | Student summary card | Links to student progress page. |
-| `Frontend/src/graphql/queries/StudentQueries.ts` | Student GraphQL | Defines `GET_ALL_STUDENTS` and `GET_STUDENT_DASHBOARD`. |
+| `apps/web/src/pages/private/teacher-dashboard/MyStudentsTrack.tsx` | Students list page | Calls `GET_ALL_STUDENTS` with filter input; renders student cards and filter controls. |
+| `apps/web/src/pages/private/teacher-dashboard/StudentProgress.tsx` | Student detail page | Uses `useStudentDashboard` to load the student progress/dashboard payload. |
+| `apps/web/src/hooks/UseStudentDashboard.ts` | Student detail hook | Wraps the student dashboard query. |
+| `apps/web/src/components/instructor/student-tracking/FiltersComponent.tsx` | Filter UI | Collects backend filter parameters. |
+| `apps/web/src/components/instructor/student-tracking/StudentCard.tsx` | Student summary card | Links to student progress page. |
+| `apps/web/src/graphql/queries/StudentQueries.ts` | Student GraphQL | Defines `GET_ALL_STUDENTS` and `GET_STUDENT_DASHBOARD`. |
 
 ## Frontend GraphQL
 
@@ -45,8 +45,8 @@ This module lets instructors browse their students and drill into each studentâ€
 ### TypeDefs
 
 - Files:
-  - `server/src/graphql/typeDefs/student.typeDefs.js`
-  - `server/src/graphql/typeDefs/studentBooking.typeDefs.js`
+  - `apps/api/src/graphql/typeDefs/student.typeDefs.js`
+  - `apps/api/src/graphql/typeDefs/studentBooking.typeDefs.js`
 - Relevant query fields:
   - `getAllStudents(filter: StudentFilter): [Student!]!`
   - `getStudentDashboardDetails(studentId: ID!): StudentDashboardDetails`
@@ -55,8 +55,8 @@ This module lets instructors browse their students and drill into each studentâ€
 ### Resolvers
 
 - Files:
-  - `server/src/graphql/resolvers/student.resolver.js`
-  - `server/src/graphql/resolvers/studentBooking.resolver.js`
+  - `apps/api/src/graphql/resolvers/student.resolver.js`
+  - `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
 - Relevant resolvers:
   - `Query.getAllStudents`
   - `Query.getStudentDashboardDetails`
@@ -66,8 +66,8 @@ This module lets instructors browse their students and drill into each studentâ€
 
 | File | Role |
 |---|---|
-| `server/src/models/User.js` | Student profile data |
-| `server/src/models/studentBooking.model.js` | Booking/lesson progress data |
+| `apps/api/src/models/User.js` | Student profile data |
+| `apps/api/src/models/studentBooking.model.js` | Booking/lesson progress data |
 
 ## Data flow
 

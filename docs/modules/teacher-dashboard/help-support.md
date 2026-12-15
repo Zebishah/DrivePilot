@@ -10,13 +10,13 @@ This page gives instructors access to FAQs and a contact form for reaching suppo
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/HelpSupportPage.tsx` | Main page | Renders FAQ and Contact tabs; uses `useFAQs`. |
-| `Frontend/src/hooks/useFaqs.ts` | FAQ hook | Fetches FAQs and manages pagination/accordion state. |
-| `Frontend/src/components/instructor/help-support/FaqList.tsx` | FAQ renderer | Displays FAQ items. |
-| `Frontend/src/components/instructor/help-support/ContactSection.tsx` | Contact tab shell | Hosts the contact form. |
-| `Frontend/src/components/instructor/help-support/ContactForm.tsx` | Contact submit form | Uses `SEND_CONTACT_EMAIL`. |
-| `Frontend/src/graphql/queries/Faqs.ts` | FAQ queries | Defines `GET_ALL_FAQS`. |
-| `Frontend/src/graphql/mutations/AdminContact.ts` | Contact mutation | Defines `SEND_CONTACT_EMAIL`. |
+| `apps/web/src/pages/private/teacher-dashboard/HelpSupportPage.tsx` | Main page | Renders FAQ and Contact tabs; uses `useFAQs`. |
+| `apps/web/src/hooks/useFaqs.ts` | FAQ hook | Fetches FAQs and manages pagination/accordion state. |
+| `apps/web/src/components/instructor/help-support/FaqList.tsx` | FAQ renderer | Displays FAQ items. |
+| `apps/web/src/components/instructor/help-support/ContactSection.tsx` | Contact tab shell | Hosts the contact form. |
+| `apps/web/src/components/instructor/help-support/ContactForm.tsx` | Contact submit form | Uses `SEND_CONTACT_EMAIL`. |
+| `apps/web/src/graphql/queries/Faqs.ts` | FAQ queries | Defines `GET_ALL_FAQS`. |
+| `apps/web/src/graphql/mutations/AdminContact.ts` | Contact mutation | Defines `SEND_CONTACT_EMAIL`. |
 
 ## Frontend GraphQL
 
@@ -36,26 +36,26 @@ This page gives instructors access to FAQs and a contact form for reaching suppo
 
 ### FAQ backend
 
-- TypeDefs: `server/src/graphql/typeDefs/faq.typeDefs.js`
+- TypeDefs: `apps/api/src/graphql/typeDefs/faq.typeDefs.js`
   - relevant query: `getAllFaqs`
-- Resolvers: `server/src/graphql/resolvers/Faqs.resolver.js`
+- Resolvers: `apps/api/src/graphql/resolvers/Faqs.resolver.js`
   - relevant resolver: `Query.getAllFaqs`
 
 ### Contact backend
 
-- TypeDefs: `server/src/graphql/typeDefs/AdminContactTypes.js`
+- TypeDefs: `apps/api/src/graphql/typeDefs/AdminContactTypes.js`
   - relevant mutation: `sendContactEmail(input: ContactInput!): ContactResponse`
-- Resolvers: `server/src/graphql/resolvers/ContactDetail.resolver.js`
+- Resolvers: `apps/api/src/graphql/resolvers/ContactDetail.resolver.js`
   - relevant resolver: `Mutation.sendContactEmail`
 
 ## Main backend dependencies
 
 | File | Role |
 |---|---|
-| `server/src/services/FaqServices.js` | FAQ retrieval |
-| `server/src/models/AdminContact.js` | Holds configured support contact details |
-| `server/src/services/ContactAdminServices.js` | Admin-side contact config services |
-| `server/src/services/ContaactFormServices.js` | Sends support contact emails |
+| `apps/api/src/services/FaqServices.js` | FAQ retrieval |
+| `apps/api/src/models/AdminContact.js` | Holds configured support contact details |
+| `apps/api/src/services/ContactAdminServices.js` | Admin-side contact config services |
+| `apps/api/src/services/ContaactFormServices.js` | Sends support contact emails |
 
 ## Data flow
 

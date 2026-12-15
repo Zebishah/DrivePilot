@@ -17,14 +17,14 @@ This tab lets the instructor manage lesson pricing, lesson discount, and bulk le
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/tabs/TariffTab.tsx` | Main tariff/price UI | Calls `GET_TEACHER_TARIFF` and `UPDATE_TEACHER_TARIFF`; calculates price values client-side before saving. |
-| `Frontend/src/graphql/mutations/tariff.ts` | Tariff GraphQL | Defines teacher tariff query and mutation. |
+| `apps/web/src/pages/private/teacher-dashboard/tabs/TariffTab.tsx` | Main tariff/price UI | Calls `GET_TEACHER_TARIFF` and `UPDATE_TEACHER_TARIFF`; calculates price values client-side before saving. |
+| `apps/web/src/graphql/mutations/tariff.ts` | Tariff GraphQL | Defines teacher tariff query and mutation. |
 
 ## Frontend GraphQL
 
 ### `GET_TEACHER_TARIFF`
 
-- File: `Frontend/src/graphql/mutations/tariff.ts`
+- File: `apps/web/src/graphql/mutations/tariff.ts`
 - Query field: `teacherTariff`
 - Used by: `TariffTab.tsx`
 - Provides:
@@ -36,7 +36,7 @@ This tab lets the instructor manage lesson pricing, lesson discount, and bulk le
 
 ### `UPDATE_TEACHER_TARIFF`
 
-- File: `Frontend/src/graphql/mutations/tariff.ts`
+- File: `apps/web/src/graphql/mutations/tariff.ts`
 - Mutation field: `updateTeacherTariff(input: TeacherTariffInput!)`
 - Used by: `TariffTab.tsx`
 - Refetches `GET_TEACHER_TARIFF` after save
@@ -45,7 +45,7 @@ This tab lets the instructor manage lesson pricing, lesson discount, and bulk le
 
 ### TypeDefs
 
-- File: `server/src/schemas/tariff.schema.js`
+- File: `apps/api/src/schemas/tariff.schema.js`
 - Relevant query:
   - `teacherTariff: TeacherTariff`
 - Relevant mutation:
@@ -58,7 +58,7 @@ This tab lets the instructor manage lesson pricing, lesson discount, and bulk le
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/tariff.resolver.js`
+- File: `apps/api/src/graphql/resolvers/tariff.resolver.js`
 - Relevant resolvers:
   - `Query.teacherTariff`
   - `Mutation.updateTeacherTariff`
@@ -67,7 +67,7 @@ This tab lets the instructor manage lesson pricing, lesson discount, and bulk le
 
 | File | Role |
 |---|---|
-| `server/src/models/teacherTariff.model.js` | Stores lesson fee, lesson discount, final price, and bulk packages |
+| `apps/api/src/models/teacherTariff.model.js` | Stores lesson fee, lesson discount, final price, and bulk packages |
 
 ## Data flow
 

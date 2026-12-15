@@ -80,7 +80,7 @@ This ensures:
 
 The split is applied in every payment path because the backend uses a single split function:
 
-- `server/src/services/stripeService.js` → `getCommissionSplit(...)`
+- `apps/api/src/services/stripeService.js` → `getCommissionSplit(...)`
 
 This is used in:
 

@@ -10,11 +10,11 @@ This tab is where instructors view uploaded documents, refresh the list, preview
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/tabs/DocumentsTab.tsx` | Tab UI | Receives documents from `profileSetting.tsx`; opens preview modal and `InstructorDocumentUpdate`; supports resubmission for rejected docs. |
-| `Frontend/src/components/instructor/document-update/DocumentUpdateModal.tsx` | Main document upload/update engine | Defines `GET_INSTRUCTOR_DOCUMENTS`, `UPDATE_INSTRUCTOR_DOCUMENTS`, and `UPDATE_DOCUMENT_STATUS`; uses `useFileUpload`; handles special document categories. |
-| `Frontend/src/hooks/useUploadURL.ts` | File-upload helper | Calls backend signed-upload URL flow before uploading files. |
-| `Frontend/src/components/public/DocumentUploaderInstructor.tsx` | Upload UI helper | Used from document update modal. |
-| `Frontend/src/pages/private/teacher-dashboard/profileSetting.tsx` | Parent shell | Supplies current documents and `refetch()` callback to the tab. |
+| `apps/web/src/pages/private/teacher-dashboard/tabs/DocumentsTab.tsx` | Tab UI | Receives documents from `profileSetting.tsx`; opens preview modal and `InstructorDocumentUpdate`; supports resubmission for rejected docs. |
+| `apps/web/src/components/instructor/document-update/DocumentUpdateModal.tsx` | Main document upload/update engine | Defines `GET_INSTRUCTOR_DOCUMENTS`, `UPDATE_INSTRUCTOR_DOCUMENTS`, and `UPDATE_DOCUMENT_STATUS`; uses `useFileUpload`; handles special document categories. |
+| `apps/web/src/hooks/useUploadURL.ts` | File-upload helper | Calls backend signed-upload URL flow before uploading files. |
+| `apps/web/src/components/public/DocumentUploaderInstructor.tsx` | Upload UI helper | Used from document update modal. |
+| `apps/web/src/pages/private/teacher-dashboard/profileSetting.tsx` | Parent shell | Supplies current documents and `refetch()` callback to the tab. |
 
 ## Frontend GraphQL
 
@@ -26,7 +26,7 @@ This tab is where instructors view uploaded documents, refresh the list, preview
 
 ### Document update operations
 
-- File: `Frontend/src/components/instructor/document-update/DocumentUpdateModal.tsx`
+- File: `apps/web/src/components/instructor/document-update/DocumentUpdateModal.tsx`
 - `GET_INSTRUCTOR_DOCUMENTS(instructorId: ID!)`
   - Loads document state directly when needed
 - `UPDATE_INSTRUCTOR_DOCUMENTS(input: UpdateInstructorDocumentsInput!)`
@@ -45,7 +45,7 @@ This tab is where instructors view uploaded documents, refresh the list, preview
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs.js`
 - Relevant query:
   - `getInstructorDocuments(instructorId: ID!): InstructorDocumentsResponse!`
 - Relevant mutations:
@@ -57,7 +57,7 @@ This tab is where instructors view uploaded documents, refresh the list, preview
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers.js`
+- File: `apps/api/src/graphql/resolvers.js`
 - Relevant resolvers:
   - `getInstructorDocuments`
     - returns current documents for an instructor
@@ -71,9 +71,9 @@ This tab is where instructors view uploaded documents, refresh the list, preview
 
 | File | Role |
 |---|---|
-| `server/src/models/User.js` | Instructor document storage |
-| `server/src/utils/SendOtpEmail.js` | Sends document-status notification emails |
-| `server/src/config/awsConfig` / signed-upload flow | Supports file uploads |
+| `apps/api/src/models/User.js` | Instructor document storage |
+| `apps/api/src/utils/SendOtpEmail.js` | Sends document-status notification emails |
+| `apps/api/src/config/awsConfig` / signed-upload flow | Supports file uploads |
 
 ## Data flow
 

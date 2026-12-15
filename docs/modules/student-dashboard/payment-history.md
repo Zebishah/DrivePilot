@@ -17,32 +17,32 @@ This screen is the student-facing financial ledger. It shows lesson payments, re
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/student-dashboard/StudentPaymentHistoryPage.tsx` | Main payment-history page | Calls student transaction list/count/stats queries; renders stat cards, filter tabs, paginated table, and detail modal. |
-| `Frontend/src/graphql/queries/transactionQueries.ts` | Transaction GraphQL definitions | Defines student transaction list/count/stats queries and related fields like `lessonSummary`. |
+| `apps/web/src/pages/private/student-dashboard/StudentPaymentHistoryPage.tsx` | Main payment-history page | Calls student transaction list/count/stats queries; renders stat cards, filter tabs, paginated table, and detail modal. |
+| `apps/web/src/graphql/queries/transactionQueries.ts` | Transaction GraphQL definitions | Defines student transaction list/count/stats queries and related fields like `lessonSummary`. |
 
 ## Frontend GraphQL
 
 ### `GET_STUDENT_TRANSACTIONS`
 
-- File: `Frontend/src/graphql/queries/transactionQueries.ts`
+- File: `apps/web/src/graphql/queries/transactionQueries.ts`
 - Query field: `getStudentTransactions(limit, offset, view)`
 - Used by: main transaction table.
 
 ### `GET_STUDENT_TRANSACTIONS_COUNT`
 
-- File: `Frontend/src/graphql/queries/transactionQueries.ts`
+- File: `apps/web/src/graphql/queries/transactionQueries.ts`
 - Query field: `getStudentTransactionCount(view)`
 - Used by: pagination.
 
 ### `GET_STUDENT_TRANSACTION_STATS`
 
-- File: `Frontend/src/graphql/queries/transactionQueries.ts`
+- File: `apps/web/src/graphql/queries/transactionQueries.ts`
 - Query field: `getStudentTransactionStats`
 - Used by: top summary cards (`totalSpent`, `totalRefunded`, counts).
 
 ### Refund request history
 
-- File: `Frontend/src/graphql/mutations/refundRequest.ts`
+- File: `apps/web/src/graphql/mutations/refundRequest.ts`
 - Query field: `GET_MY_REFUND_REQUESTS`
 - Used when the UI needs refund-request state beyond the raw transaction ledger.
 
@@ -50,7 +50,7 @@ This screen is the student-facing financial ledger. It shows lesson payments, re
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/transaction.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/transaction.typeDefs.js`
 - Relevant query fields:
   - `getStudentTransactions(limit, offset, view)`
   - `getStudentTransactionCount(view)`
@@ -59,28 +59,28 @@ This screen is the student-facing financial ledger. It shows lesson payments, re
 - Relevant types:
   - `Transaction`
   - `StudentTransactionStats`
-- File: `server/src/graphql/typeDefs/refundRequest.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/refundRequest.typeDefs.js`
   - `getMyRefundRequests`
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/transaction.resolver.js`
+- File: `apps/api/src/graphql/resolvers/transaction.resolver.js`
   - `Query.getStudentTransactions`
   - `Query.getStudentTransactionCount`
   - `Query.getStudentTransactionStats`
   - `Transaction.lessonSummary`
-- File: `server/src/graphql/resolvers/refundRequest.resolver.js`
+- File: `apps/api/src/graphql/resolvers/refundRequest.resolver.js`
   - `Query.getMyRefundRequests`
 
 ## Main backend dependencies
 
 | File | Role |
 |---|---|
-| `server/src/models/transaction.model.js` | Primary financial transaction store |
-| `server/src/models/refundRequest.model.js` | Student refund-request state |
-| `server/src/models/studentBooking.model.js` | Source for lesson summary / slot context |
-| `server/src/services/transactionService.js` | Creates many of the ledger rows displayed here |
-| `server/src/services/stripeService.js` | Payment/refund helpers behind transaction creation |
+| `apps/api/src/models/transaction.model.js` | Primary financial transaction store |
+| `apps/api/src/models/refundRequest.model.js` | Student refund-request state |
+| `apps/api/src/models/studentBooking.model.js` | Source for lesson summary / slot context |
+| `apps/api/src/services/transactionService.js` | Creates many of the ledger rows displayed here |
+| `apps/api/src/services/stripeService.js` | Payment/refund helpers behind transaction creation |
 
 ## Data flow
 

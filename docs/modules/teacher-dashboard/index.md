@@ -28,11 +28,11 @@
 
 ## Shared teacher shell
 
-- Layout: `Frontend/src/layouts/TeacherLayout.tsx`
-- Route wrapper: `Frontend/src/routes/TeacherRoutes.tsx`
-- Route declarations: `Frontend/src/routes/index.tsx`
+- Layout: `apps/web/src/layouts/TeacherLayout.tsx`
+- Route wrapper: `apps/web/src/routes/TeacherRoutes.tsx`
+- Route declarations: `apps/web/src/routes/index.tsx`
 - Auth guard: `TeacherPrivateRoute`
-- Shared context: `Frontend/src/context/AuthContext.tsx`
+- Shared context: `apps/web/src/context/AuthContext.tsx`
 
 ## Notes
 

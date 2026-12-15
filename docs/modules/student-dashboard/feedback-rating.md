@@ -16,18 +16,18 @@ This feature is the student-to-instructor review and rating system. It lets stud
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/components/student/reviews/OnlyReviewsTab.tsx` | Main feedback/rating page | Entry surface for review-specific flow using the booking-slot system. |
-| `Frontend/src/components/student/reviews/ReviewForm.tsx` | Create/edit review form | Sends create/update review mutations and captures rating + description. |
-| `Frontend/src/components/student/reviews/ReviewDisplay.tsx` | Review detail page | Loads existing review data, shows success state, and supports edit/delete. |
-| `Frontend/src/components/student/reviews/BookingSlotTable.tsx` | Shared slot table | Drives the “which lesson can be reviewed” UX. |
-| `Frontend/src/components/student/reviews/RatingComponent.tsx` | Rating UI | Renders star/half-star controls and rating display. |
-| `Frontend/src/components/student/reviews/AllBookingSlotPage.tsx` | Supporting route | Full list of review-eligible booking slots. |
+| `apps/web/src/components/student/reviews/OnlyReviewsTab.tsx` | Main feedback/rating page | Entry surface for review-specific flow using the booking-slot system. |
+| `apps/web/src/components/student/reviews/ReviewForm.tsx` | Create/edit review form | Sends create/update review mutations and captures rating + description. |
+| `apps/web/src/components/student/reviews/ReviewDisplay.tsx` | Review detail page | Loads existing review data, shows success state, and supports edit/delete. |
+| `apps/web/src/components/student/reviews/BookingSlotTable.tsx` | Shared slot table | Drives the “which lesson can be reviewed” UX. |
+| `apps/web/src/components/student/reviews/RatingComponent.tsx` | Rating UI | Renders star/half-star controls and rating display. |
+| `apps/web/src/components/student/reviews/AllBookingSlotPage.tsx` | Supporting route | Full list of review-eligible booking slots. |
 
 ## Frontend GraphQL
 
 ### Review list and slot lookup
 
-- File: `Frontend/src/graphql/queries/ReviewQueries.ts`
+- File: `apps/web/src/graphql/queries/ReviewQueries.ts`
 - Relevant queries:
   - `GET_ALL_STUDENT_BOOKING_SLOTS`
   - `GET_REVIEW_BY_LESSON_SLOT`
@@ -36,7 +36,7 @@ This feature is the student-to-instructor review and rating system. It lets stud
 
 ### Review mutations
 
-- File: `Frontend/src/graphql/queries/ReviewQueries.ts`
+- File: `apps/web/src/graphql/queries/ReviewQueries.ts`
 - Relevant mutations:
   - `CREATE_REVIEW`
   - `UPDATE_REVIEW`
@@ -46,7 +46,7 @@ This feature is the student-to-instructor review and rating system. It lets stud
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/ReviewTypes.js`
+- File: `apps/api/src/graphql/typeDefs/ReviewTypes.js`
 - Relevant fields:
   - slot query/read types
   - review create/update inputs
@@ -54,7 +54,7 @@ This feature is the student-to-instructor review and rating system. It lets stud
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/Review.resolver.js`
+- File: `apps/api/src/graphql/resolvers/Review.resolver.js`
 - Relevant resolvers:
   - `Query.getAllStudentBookingSlots`
   - `Query.getReviewByLessonSlot`
@@ -68,9 +68,9 @@ This feature is the student-to-instructor review and rating system. It lets stud
 
 | File | Role |
 |---|---|
-| `server/src/models/Reviews.js` | Primary review/rating store |
-| `server/src/models/studentBooking.model.js` | Validates lesson-slot ownership/completion state |
-| `server/src/models/User.js` | Instructor/student profile metadata attached to review payloads |
+| `apps/api/src/models/Reviews.js` | Primary review/rating store |
+| `apps/api/src/models/studentBooking.model.js` | Validates lesson-slot ownership/completion state |
+| `apps/api/src/models/User.js` | Instructor/student profile metadata attached to review payloads |
 
 ## Data flow
 

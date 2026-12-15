@@ -17,18 +17,18 @@ This feature owns the student’s active booking lifecycle: viewing booked lesso
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/student-dashboard/bookLesson.tsx` | Main booked-lessons page | Loads student bookings, groups them into dashboard tabs, handles resume-checkout and delayed-payment CTAs. |
-| `Frontend/src/components/BookingList.tsx` | Booking card/list renderer | Renders tabs, booking cards, payment status chips, action buttons, and summary labels. |
-| `Frontend/src/pages/private/student-dashboard/bookingDetails.tsx` | Booking detail screen | Handles returned Stripe state, specific slot actions, cancel/refund UI, and detailed booking display. |
-| `Frontend/src/pages/private/student-dashboard/CompletePaymentPage.tsx` | Stripe.js payment completion screen | Completes T-48/3DS later-payment flows using a client secret. |
-| `Frontend/src/components/student/GetSlotDurationInHours.ts` | Slot duration helper | Used to convert slots into duration/hour displays. |
-| `Frontend/src/components/instructor/common/BackButton.tsx` | Shared navigation helper | Used on nested detail flows. |
+| `apps/web/src/pages/private/student-dashboard/bookLesson.tsx` | Main booked-lessons page | Loads student bookings, groups them into dashboard tabs, handles resume-checkout and delayed-payment CTAs. |
+| `apps/web/src/components/BookingList.tsx` | Booking card/list renderer | Renders tabs, booking cards, payment status chips, action buttons, and summary labels. |
+| `apps/web/src/pages/private/student-dashboard/bookingDetails.tsx` | Booking detail screen | Handles returned Stripe state, specific slot actions, cancel/refund UI, and detailed booking display. |
+| `apps/web/src/pages/private/student-dashboard/CompletePaymentPage.tsx` | Stripe.js payment completion screen | Completes T-48/3DS later-payment flows using a client secret. |
+| `apps/web/src/components/student/GetSlotDurationInHours.ts` | Slot duration helper | Used to convert slots into duration/hour displays. |
+| `apps/web/src/components/instructor/common/BackButton.tsx` | Shared navigation helper | Used on nested detail flows. |
 
 ## Frontend GraphQL
 
 ### Booking creation / checkout continuation
 
-- File: `Frontend/src/graphql/mutations/studentBooking.ts`
+- File: `apps/web/src/graphql/mutations/studentBooking.ts`
 - Relevant operations:
   - `CREATE_BOOKING_CHECKOUT_SESSION`
   - `CREATE_CHECKOUT_SESSION_FOR_PENDING_BOOKING`
@@ -42,7 +42,7 @@ This feature owns the student’s active booking lifecycle: viewing booked lesso
 
 ### Booked lessons listing and payment completion
 
-- File: `Frontend/src/graphql/mutations/studentBooking.ts`
+- File: `apps/web/src/graphql/mutations/studentBooking.ts`
 - Relevant operations:
   - `GET_STUDENT_BOOKINGS`
   - `GET_T48_CLIENT_SECRET`
@@ -56,8 +56,8 @@ This feature owns the student’s active booking lifecycle: viewing booked lesso
 ### Refund entry points
 
 - Files:
-  - `Frontend/src/graphql/mutations/studentBooking.ts`
-  - `Frontend/src/graphql/mutations/refundRequest.ts`
+  - `apps/web/src/graphql/mutations/studentBooking.ts`
+  - `apps/web/src/graphql/mutations/refundRequest.ts`
 - Relevant operations:
   - `REQUEST_REFUND`
   - `GET_MY_REFUND_REQUESTS`
@@ -69,7 +69,7 @@ This feature owns the student’s active booking lifecycle: viewing booked lesso
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/studentBooking.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/studentBooking.typeDefs.js`
 - Relevant query/mutation fields:
   - `getStudentBookings`
   - `createBooking`
@@ -82,13 +82,13 @@ This feature owns the student’s active booking lifecycle: viewing booked lesso
   - `completeT48SlotPayment`
   - `cancelBookingSlot`
   - `updateSlotStatus`
-- File: `server/src/graphql/typeDefs/refundRequest.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/refundRequest.typeDefs.js`
   - `requestRefund`
   - `getMyRefundRequests`
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/studentBooking.resolver.js`
+- File: `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
 - Key responsibilities:
   - build booking documents and reserve availability
   - choose instant vs deferred checkout
@@ -96,7 +96,7 @@ This feature owns the student’s active booking lifecycle: viewing booked lesso
   - complete Stripe return flows
   - create/confirm T-48 later-payment flows
   - cancel booking slots with rule checks
-- File: `server/src/graphql/resolvers/refundRequest.resolver.js`
+- File: `apps/api/src/graphql/resolvers/refundRequest.resolver.js`
   - `Mutation.requestRefund`
     - Creates a refund request for a cancelled, unpaid-out slot.
 
@@ -104,16 +104,16 @@ This feature owns the student’s active booking lifecycle: viewing booked lesso
 
 | File | Role |
 |---|---|
-| `server/src/models/studentBooking.model.js` | Primary booking and slot state store |
-| `server/src/models/teacherAvailability.model.js` | Source of availability reservation/release sync |
-| `server/src/models/teacherTariff.model.js` | Price/package input to booking amount calculation |
-| `server/src/models/refundRequest.model.js` | Refund request queue state |
-| `server/src/services/stripeService.js` | Checkout sessions, payment intents, T-48 payment completion, refund helpers |
-| `server/src/services/transactionService.js` | Creates financial transaction rows tied to bookings |
-| `server/src/jobs/pendingBookingCleanupJob.js` | Cleans abandoned pending bookings |
-| `server/src/jobs/t48ChargeJob.js` | Charges deferred bookings at T-48 |
-| `server/src/jobs/payoutJob.js` | Pays instructors after completed paid lessons |
-| `server/src/routes/stripeWebhook.routes.js` | Handles Stripe event-driven booking/payment transitions |
+| `apps/api/src/models/studentBooking.model.js` | Primary booking and slot state store |
+| `apps/api/src/models/teacherAvailability.model.js` | Source of availability reservation/release sync |
+| `apps/api/src/models/teacherTariff.model.js` | Price/package input to booking amount calculation |
+| `apps/api/src/models/refundRequest.model.js` | Refund request queue state |
+| `apps/api/src/services/stripeService.js` | Checkout sessions, payment intents, T-48 payment completion, refund helpers |
+| `apps/api/src/services/transactionService.js` | Creates financial transaction rows tied to bookings |
+| `apps/api/src/jobs/pendingBookingCleanupJob.js` | Cleans abandoned pending bookings |
+| `apps/api/src/jobs/t48ChargeJob.js` | Charges deferred bookings at T-48 |
+| `apps/api/src/jobs/payoutJob.js` | Pays instructors after completed paid lessons |
+| `apps/api/src/routes/stripeWebhook.routes.js` | Handles Stripe event-driven booking/payment transitions |
 
 ## Data flow
 

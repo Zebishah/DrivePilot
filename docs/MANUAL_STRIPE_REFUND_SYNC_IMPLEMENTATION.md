@@ -42,14 +42,14 @@ But we needed to persist and use the **same ID family returned by manual refund 
 
 ### 1) Slot-level Stripe identifier model upgrade
 
-Updated slot schema in `server/src/models/studentBooking.model.js`:
+Updated slot schema in `apps/api/src/models/studentBooking.model.js`:
 - `paymentIntentId` (existing)
 - `connectChargeId` (new) -> stores connected-account charge/payment id (`py_...`)
 - `transferId` (new) -> stores Stripe transfer id (`tr_...`)
 
 ### 2) Save identifiers at payment time (new bookings)
 
-Updated booking payment flows in `server/src/graphql/resolvers/studentBooking.resolver.js`:
+Updated booking payment flows in `apps/api/src/graphql/resolvers/studentBooking.resolver.js`:
 - Save `paymentIntentId` per slot
 - Save `transferId` per slot
 - Save `connectChargeId` per slot
@@ -58,13 +58,13 @@ This ensures each paid slot has Stripe IDs needed for deterministic refund mappi
 
 ### 3) Correct charge-id derivation for Connect flow
 
-Updated `getChargeIdFromPaymentIntent()` in `server/src/services/stripeService.js`:
+Updated `getChargeIdFromPaymentIntent()` in `apps/api/src/services/stripeService.js`:
 - Prefer `transfer.destination_payment` (`py_...`) for destination charges (matches manual refund webhook payload)
 - Fallback to platform `charge.id` (`ch_...`) only if destination payment is unavailable
 
 ### 4) Webhook matching logic tightened
 
-Updated `server/src/routes/stripeWebhook.routes.js` refund sync logic to use strict mapping order:
+Updated `apps/api/src/routes/stripeWebhook.routes.js` refund sync logic to use strict mapping order:
 
 1. `refund.charge` (`py_...`) -> exact match on `slot.connectChargeId`
 2. Else `payment_intent` (`pi_...`) -> exact match on `slot.paymentIntentId`

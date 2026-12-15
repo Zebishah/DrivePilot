@@ -44,7 +44,7 @@ You should see something like:
 
 ## 4. Use the secret in your .env
 
-Copy the `whsec_...` value and set it in `server/.env`:
+Copy the `whsec_...` value and set it in `apps/api/.env`:
 
 ```env
 STRIPE_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

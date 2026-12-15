@@ -17,23 +17,23 @@ This module lets instructors inspect their bookings and update slot status direc
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/components/instructor/InstructorStudentBookings.tsx` | Main booking-management screen | Calls `GET_INSTRUCTOR_BOOKINGS_BY_ID` and `UPDATE_SLOT_STATUS`; contains confirmation modal, status dropdown, and detail modal. |
-| `Frontend/src/graphql/queries/AdminBookingShowcase.ts` | Instructor booking query source | Defines `GET_INSTRUCTOR_BOOKINGS_BY_ID`. |
-| `Frontend/src/graphql/mutations/studentBooking.ts` | Slot-status mutation source | Defines `UPDATE_SLOT_STATUS`. |
-| `Frontend/src/layouts/TeacherLayout.tsx` | Sidebar badge integration | Clears unseen booking count when this route is visited. |
-| `Frontend/src/utils/useBookingNotification.ts` | Notification hook | Drives unseen booking count and socket registration. |
+| `apps/web/src/components/instructor/InstructorStudentBookings.tsx` | Main booking-management screen | Calls `GET_INSTRUCTOR_BOOKINGS_BY_ID` and `UPDATE_SLOT_STATUS`; contains confirmation modal, status dropdown, and detail modal. |
+| `apps/web/src/graphql/queries/AdminBookingShowcase.ts` | Instructor booking query source | Defines `GET_INSTRUCTOR_BOOKINGS_BY_ID`. |
+| `apps/web/src/graphql/mutations/studentBooking.ts` | Slot-status mutation source | Defines `UPDATE_SLOT_STATUS`. |
+| `apps/web/src/layouts/TeacherLayout.tsx` | Sidebar badge integration | Clears unseen booking count when this route is visited. |
+| `apps/web/src/utils/useBookingNotification.ts` | Notification hook | Drives unseen booking count and socket registration. |
 
 ## Frontend GraphQL
 
 ### `GET_INSTRUCTOR_BOOKINGS_BY_ID`
 
-- File: `Frontend/src/graphql/queries/AdminBookingShowcase.ts`
+- File: `apps/web/src/graphql/queries/AdminBookingShowcase.ts`
 - Query field: `getInstructorBookingsById(instructorId: ID!)`
 - Used by: `StudentBookingWInst.tsx`
 
 ### `UPDATE_SLOT_STATUS`
 
-- File: `Frontend/src/graphql/mutations/studentBooking.ts`
+- File: `apps/web/src/graphql/mutations/studentBooking.ts`
 - Mutation field: `updateSlotStatus(...)`
 - Used by: `StudentBookingWInst.tsx`
 - Responsible for teacher-side status updates
@@ -43,8 +43,8 @@ This module lets instructors inspect their bookings and update slot status direc
 ### TypeDefs
 
 - Files:
-  - `server/src/graphql/typeDefs/AdminBookingType.js`
-  - `server/src/graphql/typeDefs/studentBooking.typeDefs.js`
+  - `apps/api/src/graphql/typeDefs/AdminBookingType.js`
+  - `apps/api/src/graphql/typeDefs/studentBooking.typeDefs.js`
 - Relevant fields:
   - `getInstructorBookingsById(instructorId: ID!): [StudentBookingAdmin!]!`
   - `getInstructorBookings`
@@ -55,8 +55,8 @@ This module lets instructors inspect their bookings and update slot status direc
 ### Resolvers
 
 - Files:
-  - `server/src/graphql/resolvers/AdminBookingType.resolver.js`
-  - `server/src/graphql/resolvers/studentBooking.resolver.js`
+  - `apps/api/src/graphql/resolvers/AdminBookingType.resolver.js`
+  - `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
 - Relevant resolvers:
   - `Query.getInstructorBookingsById`
     - used by this teacher screen for fetching bookings
@@ -70,10 +70,10 @@ This module lets instructors inspect their bookings and update slot status direc
 
 | File | Role |
 |---|---|
-| `server/src/models/studentBooking.model.js` | Primary booking source |
-| `server/src/models/teacherAvailability.model.js` | Synced when slot state changes |
-| `server/src/utils/SendOtpEmail.js` | Booking-status notifications |
-| `server/src/socket/index.js` | New-booking notifications and badge-related events |
+| `apps/api/src/models/studentBooking.model.js` | Primary booking source |
+| `apps/api/src/models/teacherAvailability.model.js` | Synced when slot state changes |
+| `apps/api/src/utils/SendOtpEmail.js` | Booking-status notifications |
+| `apps/api/src/socket/index.js` | New-booking notifications and badge-related events |
 
 ## Data flow
 

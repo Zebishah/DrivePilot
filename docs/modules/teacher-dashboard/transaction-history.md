@@ -10,27 +10,27 @@ This page is the instructor-facing transaction ledger. It shows received amounts
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/InstructorTransactionHistoryPage.tsx` | Main transaction-history page | Calls instructor transaction list/count/stats queries; renders stat cards, filter tabs, paginated table, and detail modal. |
-| `Frontend/src/graphql/queries/transactionQueries.ts` | Shared transaction GraphQL | Defines instructor transaction queries and counts. |
-| `Frontend/src/pages/private/teacher-dashboard/tabs/PaymentTab.tsx` | Related older surface | Imports transaction queries too, but the live full history UI is the dedicated route page above. |
+| `apps/web/src/pages/private/teacher-dashboard/InstructorTransactionHistoryPage.tsx` | Main transaction-history page | Calls instructor transaction list/count/stats queries; renders stat cards, filter tabs, paginated table, and detail modal. |
+| `apps/web/src/graphql/queries/transactionQueries.ts` | Shared transaction GraphQL | Defines instructor transaction queries and counts. |
+| `apps/web/src/pages/private/teacher-dashboard/tabs/PaymentTab.tsx` | Related older surface | Imports transaction queries too, but the live full history UI is the dedicated route page above. |
 
 ## Frontend GraphQL
 
 ### `GET_INSTRUCTOR_TRANSACTIONS`
 
-- File: `Frontend/src/graphql/queries/transactionQueries.ts`
+- File: `apps/web/src/graphql/queries/transactionQueries.ts`
 - Query field: `getInstructorTransactions(limit, offset, type)`
 - Used by: `InstructorTransactionHistoryPage.tsx`
 
 ### `GET_INSTRUCTOR_TRANSACTIONS_COUNT`
 
-- File: `Frontend/src/graphql/queries/transactionQueries.ts`
+- File: `apps/web/src/graphql/queries/transactionQueries.ts`
 - Query field: `getInstructorTransactionCount(type)`
 - Used by: pagination on `InstructorTransactionHistoryPage.tsx`
 
 ### `GET_INSTRUCTOR_TRANSACTION_STATS`
 
-- File: `Frontend/src/graphql/queries/transactionQueries.ts`
+- File: `apps/web/src/graphql/queries/transactionQueries.ts`
 - Query field: `getInstructorTransactionStats`
 - Used by: summary stat cards
 
@@ -38,7 +38,7 @@ This page is the instructor-facing transaction ledger. It shows received amounts
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/transaction.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/transaction.typeDefs.js`
 - Relevant query fields:
   - `getInstructorTransactions(limit, offset, type): [Transaction!]!`
   - `getInstructorTransactionCount(type): Int!`
@@ -49,7 +49,7 @@ This page is the instructor-facing transaction ledger. It shows received amounts
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/transaction.resolver.js`
+- File: `apps/api/src/graphql/resolvers/transaction.resolver.js`
 - Relevant resolvers:
   - `Query.getInstructorTransactions`
     - Instructor-only
@@ -68,12 +68,12 @@ This page is the instructor-facing transaction ledger. It shows received amounts
 
 | File | Role |
 |---|---|
-| `server/src/models/transaction.model.js` | Primary transaction store |
-| `server/src/models/studentBooking.model.js` | Resolves `lessonSummary` from booking/slot data |
-| `server/src/services/transactionService.js` | Creates many of the transaction rows shown here |
-| `server/src/routes/stripeWebhook.routes.js` | Writes transaction-related state via Stripe events |
-| `server/src/jobs/payoutJob.js` | Generates payout-side financial events |
-| `server/src/jobs/t48ChargeJob.js` | Generates deferred payment-related events |
+| `apps/api/src/models/transaction.model.js` | Primary transaction store |
+| `apps/api/src/models/studentBooking.model.js` | Resolves `lessonSummary` from booking/slot data |
+| `apps/api/src/services/transactionService.js` | Creates many of the transaction rows shown here |
+| `apps/api/src/routes/stripeWebhook.routes.js` | Writes transaction-related state via Stripe events |
+| `apps/api/src/jobs/payoutJob.js` | Generates payout-side financial events |
+| `apps/api/src/jobs/t48ChargeJob.js` | Generates deferred payment-related events |
 
 ## Data flow
 

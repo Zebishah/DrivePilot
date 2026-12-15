@@ -17,10 +17,10 @@ This tab is where instructors publish and manage available lesson slots.
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/tabs/AvailabilityTab.tsx` | Main availability UI | Uses MUI calendars and time pickers; calls availability GraphQL and checks teacher Stripe readiness. |
-| `Frontend/src/components/instructor/analytics/AvailabilityCalendar.tsx` | Overview reuse | Shows availability summary from the same backend module on the overview page. |
-| `Frontend/src/graphql/mutations/availability.ts` | Availability GraphQL | Defines query and mutations used by the tab. |
-| `Frontend/src/graphql/mutations/profile.ts` | Teacher profile query | Provides Stripe onboarding status used to gate slot creation. |
+| `apps/web/src/pages/private/teacher-dashboard/tabs/AvailabilityTab.tsx` | Main availability UI | Uses MUI calendars and time pickers; calls availability GraphQL and checks teacher Stripe readiness. |
+| `apps/web/src/components/instructor/analytics/AvailabilityCalendar.tsx` | Overview reuse | Shows availability summary from the same backend module on the overview page. |
+| `apps/web/src/graphql/mutations/availability.ts` | Availability GraphQL | Defines query and mutations used by the tab. |
+| `apps/web/src/graphql/mutations/profile.ts` | Teacher profile query | Provides Stripe onboarding status used to gate slot creation. |
 
 ## Frontend GraphQL
 
@@ -49,7 +49,7 @@ This tab is where instructors publish and manage available lesson slots.
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/availability.js`
+- File: `apps/api/src/graphql/typeDefs/availability.js`
 - Relevant query:
   - `teacherAvailability(month: String!): [TeacherAvailability!]!`
 - Relevant mutations:
@@ -58,7 +58,7 @@ This tab is where instructors publish and manage available lesson slots.
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/availability.resolver.js`
+- File: `apps/api/src/graphql/resolvers/availability.resolver.js`
 - Relevant resolvers:
   - `Query.teacherAvailability`
   - `Mutation.addAvailabilitySlot`
@@ -68,9 +68,9 @@ This tab is where instructors publish and manage available lesson slots.
 
 | File | Role |
 |---|---|
-| `server/src/models/teacherAvailability.model.js` | Stores availability dates and slots |
-| `server/src/graphql/utils/instructorPaymentReady.js` | Shared payment-readiness gating logic |
-| `server/src/models/User.js` | Source of onboarding and active-payment state |
+| `apps/api/src/models/teacherAvailability.model.js` | Stores availability dates and slots |
+| `apps/api/src/graphql/utils/instructorPaymentReady.js` | Shared payment-readiness gating logic |
+| `apps/api/src/models/User.js` | Source of onboarding and active-payment state |
 
 ## Data flow
 

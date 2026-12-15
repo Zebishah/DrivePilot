@@ -17,7 +17,7 @@ This report verifies the requested corrections for refund status consistency acr
 
 ### Status: DONE
 
-Implemented in `Frontend/src/components/instructor/InstructorStudentBookings.tsx`:
+Implemented in `apps/web/src/components/instructor/InstructorStudentBookings.tsx`:
 - `SLOT_STATUSES` maps `refund` to label `Refunded` with yellow styling.
 - Modal status display maps raw `refund` to `Refunded`.
 - Cancelled tab row status derives refunded entries as `effectiveStatus: "refunded"`.
@@ -31,13 +31,13 @@ Result:
 
 ### Status: DONE
 
-Implemented in `Frontend/src/components/BookingList.tsx`:
+Implemented in `apps/web/src/components/BookingList.tsx`:
 - If `slot.status === "refund"`, display status is `Refunded`.
 - `refund` slots are categorized in cancelled view with `effectiveStatus: "refunded"`.
 - Pending refund requests are still controlled by refund request state map and request flow.
 
 Implemented in backend approval flow:
-- `server/src/graphql/resolvers/refundRequest.resolver.js` sets:
+- `apps/api/src/graphql/resolvers/refundRequest.resolver.js` sets:
   - `slot.status = "refund"`
   - `slot.paymentStatus = "refunded"`
   - `slot.refundedAt = new Date()`
@@ -52,7 +52,7 @@ Result:
 
 ### Status: DONE
 
-Implemented in `Frontend/src/components/admin/StudentBookingTable.tsx`:
+Implemented in `apps/web/src/components/admin/StudentBookingTable.tsx`:
 - `getAdminLessonDisplayStatus()` maps raw `refund` to `Refunded`.
 - Table row chip renders `Refunded`.
 - Added dedicated `Refunded` filter option.
@@ -67,7 +67,7 @@ Result:
 
 ### Status: DONE
 
-Implemented in `server/src/routes/stripeWebhook.routes.js`:
+Implemented in `apps/api/src/routes/stripeWebhook.routes.js`:
 - Added `syncManualRefundFromStripe(refundObject)`:
   - Locates booking by payment intent
   - Updates slot to `status: "refund"`, `paymentStatus: "refunded"`, sets `refundedAt`, `refundAmount`
@@ -92,12 +92,12 @@ Result:
 ### Status: DONE
 
 Implemented in:
-- `server/src/utils/SendOtpEmail.js`:
+- `apps/api/src/utils/SendOtpEmail.js`:
   - Added `booking_refunded` email template.
   - `notifyBookingParties()` sends to student + instructor + admin.
 - Trigger points:
-  - `server/src/graphql/resolvers/refundRequest.resolver.js` on admin approval.
-  - `server/src/routes/stripeWebhook.routes.js` on manual Stripe refund sync.
+  - `apps/api/src/graphql/resolvers/refundRequest.resolver.js` on admin approval.
+  - `apps/api/src/routes/stripeWebhook.routes.js` on manual Stripe refund sync.
 
 Result:
 - Admin, Student, and Instructor receive refund notification emails for approved/completed refunds.
@@ -110,8 +110,8 @@ Result:
 - Added robust frontend timestamp parsing for ISO + seconds + milliseconds formats to avoid empty (`-`) display.
 
 Files:
-- `Frontend/src/components/BookingList.tsx`
-- `Frontend/src/components/instructor/InstructorStudentBookings.tsx`
+- `apps/web/src/components/BookingList.tsx`
+- `apps/web/src/components/instructor/InstructorStudentBookings.tsx`
 
 ---
 

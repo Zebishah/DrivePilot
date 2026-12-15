@@ -8,7 +8,7 @@ authorization, persistence, and external integrations remain unchanged.
 
 ```text
 dsp-marketplace/
-├── Frontend/
+├── apps/web/
 │   └── src/
 │       ├── routes/                 route composition and lazy entry points
 │       ├── layouts/                authenticated role shells
@@ -25,7 +25,7 @@ dsp-marketplace/
 │       ├── themes/                 styling/theme configuration
 │       ├── types/                  shared TypeScript types
 │       └── utils/                  shared client utilities
-└── server/
+└── apps/api/
     └── src/
         ├── modules/assistant/      assistant route, service, provider, tools, tests
         ├── graphql/                schema composition, type definitions, resolvers

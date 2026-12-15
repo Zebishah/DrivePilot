@@ -23,8 +23,8 @@ Only `completed` lessons were entering payout eligibility. `missed` lessons were
 
 ### Files updated
 
-- `server/src/graphql/resolvers/studentBooking.resolver.js`
-- `server/src/graphql/resolvers/AdminBookingType.resolver.js`
+- `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
+- `apps/api/src/graphql/resolvers/AdminBookingType.resolver.js`
 
 ### Result
 
@@ -46,7 +46,7 @@ The previous **Money Earned** card used a separate earnings value that could div
 
 ### File updated
 
-- `Frontend/src/components/instructor/analytics/InstructorAnalyticsDashboard.tsx`
+- `apps/web/src/components/instructor/analytics/InstructorAnalyticsDashboard.tsx`
 
 ### Result
 
@@ -67,8 +67,8 @@ Delay constants were previously set to 1 minute (testing setup), which made payo
 
 ### Files updated
 
-- `server/src/graphql/resolvers/studentBooking.resolver.js`
-- `server/src/graphql/resolvers/AdminBookingType.resolver.js`
+- `apps/api/src/graphql/resolvers/studentBooking.resolver.js`
+- `apps/api/src/graphql/resolvers/AdminBookingType.resolver.js`
 
 ### Clarification for client communication
 
@@ -82,7 +82,7 @@ For testing, payout timing had been temporarily reduced so behavior could be val
 
 File:
 
-- `server/src/jobs/payoutJob.js`
+- `apps/api/src/jobs/payoutJob.js`
 
 ## Final outcome
 

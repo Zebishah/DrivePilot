@@ -8,7 +8,7 @@ Animation respects reduced-motion preferences. Workspace tabs support arrow keys
 
 ## Hero artwork
 
-- Asset: `Frontend/public/images/landing/intelligent-drive.webp`
+- Asset: `apps/web/public/images/landing/intelligent-drive.webp`
 - Generated with the built-in imagegen tool, then encoded as WebP for delivery.
 - Original dimensions: 1536 × 1024.
 - Final generation prompt:
@@ -17,7 +17,7 @@ Animation respects reduced-motion preferences. Workspace tabs support arrow keys
 
 ## Verification
 
-- Production build: `cd Frontend && npm run build` passed.
+- Production build: `cd apps/web && npm run build` passed.
 - Chromium layouts checked at 320, 375, 390, 700, 768, 850, 1024, and 1440 px, with no horizontal page overflow.
 - Workspace switching and keyboard navigation, assistant example navigation, FAQ expansion, internal anchors, mobile menu behavior, and reduced-motion support passed browser checks.
 - Automated axe WCAG A/AA checks reported zero violations on desktop and mobile. This does not replace manual accessibility review.

@@ -10,10 +10,10 @@ This tab shows the instructor’s reviews and rating details.
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/teacher-dashboard/tabs/RatingsTab.tsx` | Tab wrapper | Reads `user.id` from `useAuth` and renders `InstructorReviews`. |
-| `Frontend/src/components/student/InstructorReviews.tsx` | Main reviews UI | Loads and renders instructor reviews. |
-| `Frontend/src/hooks/UseReview.ts` | Reusable review hook layer | Provides helpers like `useInstructorReviews` on top of review queries. |
-| `Frontend/src/graphql/queries/ReviewQueries.ts` | Review GraphQL | Defines `GET_INSTRUCTOR_REVIEWS` and related review operations. |
+| `apps/web/src/pages/private/teacher-dashboard/tabs/RatingsTab.tsx` | Tab wrapper | Reads `user.id` from `useAuth` and renders `InstructorReviews`. |
+| `apps/web/src/components/student/InstructorReviews.tsx` | Main reviews UI | Loads and renders instructor reviews. |
+| `apps/web/src/hooks/UseReview.ts` | Reusable review hook layer | Provides helpers like `useInstructorReviews` on top of review queries. |
+| `apps/web/src/graphql/queries/ReviewQueries.ts` | Review GraphQL | Defines `GET_INSTRUCTOR_REVIEWS` and related review operations. |
 
 ## Frontend GraphQL
 
@@ -21,7 +21,7 @@ This tab shows the instructor’s reviews and rating details.
 
 - Source:
   - inline inside `InstructorReviews.tsx`
-  - also represented in `Frontend/src/graphql/queries/ReviewQueries.ts`
+  - also represented in `apps/web/src/graphql/queries/ReviewQueries.ts`
 - Query field: `getInstructorReviews(instructorId: ID!)`
 - Used by: instructor reviews UI inside the Ratings tab
 
@@ -29,7 +29,7 @@ This tab shows the instructor’s reviews and rating details.
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/ReviewTypes.js`
+- File: `apps/api/src/graphql/typeDefs/ReviewTypes.js`
 - Relevant query:
   - `getInstructorReviews(instructorId: ID!): [Review!]!`
 - Also related:
@@ -40,7 +40,7 @@ This tab shows the instructor’s reviews and rating details.
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/Review.resolver.js`
+- File: `apps/api/src/graphql/resolvers/Review.resolver.js`
 - Relevant resolver:
   - `Query.getInstructorReviews`
 - Related resolver:
@@ -51,9 +51,9 @@ This tab shows the instructor’s reviews and rating details.
 
 | File | Role |
 |---|---|
-| `server/src/models/Reviews.js` | Stores review records |
-| `server/src/models/studentBooking.model.js` | Links reviews to lesson slots |
-| `server/src/models/User.js` | Supplies student/instructor context for reviews and profile-level rating summary |
+| `apps/api/src/models/Reviews.js` | Stores review records |
+| `apps/api/src/models/studentBooking.model.js` | Links reviews to lesson slots |
+| `apps/api/src/models/User.js` | Supplies student/instructor context for reviews and profile-level rating summary |
 
 ## Data flow
 

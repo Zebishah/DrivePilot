@@ -37,7 +37,7 @@
    - `slotStart - 48 hours <= now`.
    So for a lesson on **Wednesday 15:00**, the job will charge when **Monday 15:00** has passed (or your server’s current time is past that).
 
-   **To test without waiting 48 hours:** temporarily change in `server/src/jobs/t48ChargeJob.js`:
+   **To test without waiting 48 hours:** temporarily change in `apps/api/src/jobs/t48ChargeJob.js`:
    - `const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;`
    - to e.g. `const FORTY_EIGHT_HOURS_MS = 2 * 60 * 1000;` (2 minutes)
    then book a lesson that starts in **more than 2 minutes** from now. After 2 minutes the next job run should charge that slot. Revert the constant after testing.

@@ -30,6 +30,6 @@
 
 ## Shared for Admin Dashboard
 
-- **Layout:** `Frontend/src/layouts/AdminLayout.tsx` - sidebar, navbar, menu items, socket/booking badge.
-- **Routes:** `Frontend/src/routes/index.tsx` (path `/admin-dashboard`), `AdminRoutes.tsx` with `AdminPrivateRoute`.
+- **Layout:** `apps/web/src/layouts/AdminLayout.tsx` - sidebar, navbar, menu items, socket/booking badge.
+- **Routes:** `apps/web/src/routes/index.tsx` (path `/admin-dashboard`), `AdminRoutes.tsx` with `AdminPrivateRoute`.
 - **Auth:** All admin routes require authenticated user with `role: "Admin"`.

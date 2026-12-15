@@ -16,31 +16,31 @@ This feature is the student chat interface for messaging instructors. It combine
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/student-dashboard/chat/index.tsx` | Main student chat page | Loads/coordinates selected conversation, message list, and send-message actions. |
-| `Frontend/src/components/Chat/ChatList.tsx` | Conversation list | Displays available instructor conversations. |
-| `Frontend/src/components/Chat/ChatWindow.tsx` | Message pane | Shows messages, composer, and typing state. |
-| `Frontend/src/components/Chat/MessageItem.tsx` | Individual message row | Formats message bubble content and sender metadata. |
-| `Frontend/src/store/slices/chatSlice.ts` | Redux chat state | Tracks unread counts, selected conversation, and related chat UI state. |
-| `Frontend/src/utils/socket.ts` | Socket.IO client helper | Handles real-time message-related transport outside pure GraphQL. |
-| `Frontend/src/hooks/useSockets.ts` | Socket bootstrap | Integrates authenticated socket behavior into the dashboard shell. |
+| `apps/web/src/pages/private/student-dashboard/chat/index.tsx` | Main student chat page | Loads/coordinates selected conversation, message list, and send-message actions. |
+| `apps/web/src/components/Chat/ChatList.tsx` | Conversation list | Displays available instructor conversations. |
+| `apps/web/src/components/Chat/ChatWindow.tsx` | Message pane | Shows messages, composer, and typing state. |
+| `apps/web/src/components/Chat/MessageItem.tsx` | Individual message row | Formats message bubble content and sender metadata. |
+| `apps/web/src/store/slices/chatSlice.ts` | Redux chat state | Tracks unread counts, selected conversation, and related chat UI state. |
+| `apps/web/src/utils/socket.ts` | Socket.IO client helper | Handles real-time message-related transport outside pure GraphQL. |
+| `apps/web/src/hooks/useSockets.ts` | Socket bootstrap | Integrates authenticated socket behavior into the dashboard shell. |
 
 ## Frontend GraphQL
 
 ### Message history
 
-- File: `Frontend/src/graphql/queries/Chat.ts`
+- File: `apps/web/src/graphql/queries/Chat.ts`
 - Query field:
   - `GET_MESSAGES` → `getMessages(user1Id, user2Id)`
 
 ### Send message
 
-- File: `Frontend/src/graphql/queries/Chat.ts`
+- File: `apps/web/src/graphql/queries/Chat.ts`
 - Mutation field:
   - `SEND_MESSAGE` → `sendMessage(...)`
 
 ### Realtime GraphQL subscription
 
-- File: `Frontend/src/graphql/queries/Chat.ts`
+- File: `apps/web/src/graphql/queries/Chat.ts`
 - Subscription field:
   - `NEW_MESSAGE_SUBSCRIPTION` → `messageSent(user1Id, user2Id)`
 
@@ -48,7 +48,7 @@ This feature is the student chat interface for messaging instructors. It combine
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/chat.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/chat.typeDefs.js`
 - Relevant fields:
   - `getMessages`
   - `sendMessage`
@@ -57,7 +57,7 @@ This feature is the student chat interface for messaging instructors. It combine
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/chat.resolvers.js`
+- File: `apps/api/src/graphql/resolvers/chat.resolvers.js`
 - Relevant resolvers:
   - `Query.getMessages`
   - `Mutation.sendMessage`
@@ -68,10 +68,10 @@ This feature is the student chat interface for messaging instructors. It combine
 
 | File | Role |
 |---|---|
-| `server/src/models/Message.js` | Persisted message history |
-| `server/src/models/Conversation.js` | Conversation model |
-| `server/src/socket/index.js` | Socket.IO server bootstrap and real-time transport |
-| `server/src/models/studentBooking.model.js` | Booking relationships reused to infer valid student/instructor chat surfaces |
+| `apps/api/src/models/Message.js` | Persisted message history |
+| `apps/api/src/models/Conversation.js` | Conversation model |
+| `apps/api/src/socket/index.js` | Socket.IO server bootstrap and real-time transport |
+| `apps/api/src/models/studentBooking.model.js` | Booking relationships reused to infer valid student/instructor chat surfaces |
 
 ## Data flow
 

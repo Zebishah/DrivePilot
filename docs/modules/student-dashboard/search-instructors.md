@@ -17,22 +17,22 @@ This feature covers student-side instructor discovery and the transition from br
 
 | File | Role | Integration |
 |---|---|---|
-| `Frontend/src/pages/private/student-dashboard/searchInstructor.tsx` | Route entry for search | Thin wrapper for the instructor-discovery UI. |
-| `Frontend/src/components/professional-instructors/InstructorInfo.tsx` | Main search/discovery implementation | Calls instructor public queries; manages filters, location, map/list rendering, and navigation to instructor detail. |
-| `Frontend/src/components/FilterPopover.tsx` | Filter UI | Collects radius, address, rating, gender, transmission, price, and date filters. |
-| `Frontend/src/components/AddressSearch.tsx` | Address search helper | Supports geocoded location input used by the filter flow. |
-| `Frontend/src/pages/public/OurInstructor.tsx` | Instructor detail route entry | Mounts instructor detail surface from the student route. |
-| `Frontend/src/components/instructor/PostSummary.tsx` | Instructor detail shell | Loads instructor profile, slots/packages, and review snippets. |
-| `Frontend/src/components/instructor/Availability.tsx` | Availability picker | Lets students inspect/select slots before booking. |
-| `Frontend/src/components/instructor/Summary.tsx` | Detail summary | Shows instructor info, pricing, and booking CTA context. |
-| `Frontend/src/components/instructor/BulkPackageCard.tsx` | Package display | Shows bulk lesson/package options where available. |
-| `Frontend/src/components/student/InstructorReviews.tsx` | Student-facing reviews | Shows instructor review content on the detail page. |
+| `apps/web/src/pages/private/student-dashboard/searchInstructor.tsx` | Route entry for search | Thin wrapper for the instructor-discovery UI. |
+| `apps/web/src/components/professional-instructors/InstructorInfo.tsx` | Main search/discovery implementation | Calls instructor public queries; manages filters, location, map/list rendering, and navigation to instructor detail. |
+| `apps/web/src/components/FilterPopover.tsx` | Filter UI | Collects radius, address, rating, gender, transmission, price, and date filters. |
+| `apps/web/src/components/AddressSearch.tsx` | Address search helper | Supports geocoded location input used by the filter flow. |
+| `apps/web/src/pages/public/OurInstructor.tsx` | Instructor detail route entry | Mounts instructor detail surface from the student route. |
+| `apps/web/src/components/instructor/PostSummary.tsx` | Instructor detail shell | Loads instructor profile, slots/packages, and review snippets. |
+| `apps/web/src/components/instructor/Availability.tsx` | Availability picker | Lets students inspect/select slots before booking. |
+| `apps/web/src/components/instructor/Summary.tsx` | Detail summary | Shows instructor info, pricing, and booking CTA context. |
+| `apps/web/src/components/instructor/BulkPackageCard.tsx` | Package display | Shows bulk lesson/package options where available. |
+| `apps/web/src/components/student/InstructorReviews.tsx` | Student-facing reviews | Shows instructor review content on the detail page. |
 
 ## Frontend GraphQL
 
 ### Instructor discovery / public profile
 
-- File: `Frontend/src/graphql/mutations/instructorPublic.ts`
+- File: `apps/web/src/graphql/mutations/instructorPublic.ts`
 - Operations used by this surface include:
   - `getNearbyInstructors(filter, offset, limit)`
   - `getInstructorPublicProfile(id)`
@@ -42,7 +42,7 @@ This feature covers student-side instructor discovery and the transition from br
 
 ### Reviews
 
-- File: `Frontend/src/graphql/queries/ReviewQueries.ts`
+- File: `apps/web/src/graphql/queries/ReviewQueries.ts`
 - Relevant operation:
   - `GET_INSTRUCTOR_REVIEWS`
 - Used by:
@@ -51,14 +51,14 @@ This feature covers student-side instructor discovery and the transition from br
 
 ### Student context helpers
 
-- File: `Frontend/src/graphql/mutations/studentProfile.ts`
+- File: `apps/web/src/graphql/mutations/studentProfile.ts`
 - Used for student profile/address context where discovery flow needs current student data.
 
 ## Backend schema
 
 ### TypeDefs
 
-- File: `server/src/graphql/typeDefs/instructorPublic.typeDefs.js`
+- File: `apps/api/src/graphql/typeDefs/instructorPublic.typeDefs.js`
 - Relevant query fields:
   - `getNearbyInstructors(filter, offset, limit)`
   - `getInstructorPublicProfile(id)`
@@ -66,19 +66,19 @@ This feature covers student-side instructor discovery and the transition from br
   - instructor summary/detail shapes
   - availability info
   - tariff/package fields
-- File: `server/src/graphql/typeDefs/ReviewTypes.js`
+- File: `apps/api/src/graphql/typeDefs/ReviewTypes.js`
   - provides review types used by `getInstructorReviews`
 
 ### Resolvers
 
-- File: `server/src/graphql/resolvers/instructorPublic.resolver.js`
+- File: `apps/api/src/graphql/resolvers/instructorPublic.resolver.js`
 - Relevant resolvers:
   - `Query.getNearbyInstructors`
     - Applies geographic and non-geographic filters.
     - Reads tariff, availability, profile-completion, and verification state.
   - `Query.getInstructorPublicProfile`
     - Returns a single instructor’s full public profile, tariff, and availability context.
-- File: `server/src/graphql/resolvers/Review.resolver.js`
+- File: `apps/api/src/graphql/resolvers/Review.resolver.js`
   - `Query.getInstructorReviews`
     - Returns rating/review rows for display on the public/student detail page.
 
@@ -86,10 +86,10 @@ This feature covers student-side instructor discovery and the transition from br
 
 | File | Role |
 |---|---|
-| `server/src/models/User.js` | Instructor profile/discovery source |
-| `server/src/models/teacherTariff.model.js` | Lesson price and package data |
-| `server/src/models/teacherAvailability.model.js` | Instructor availability and bookable slots |
-| `server/src/models/Reviews.js` | Student-to-instructor review data |
+| `apps/api/src/models/User.js` | Instructor profile/discovery source |
+| `apps/api/src/models/teacherTariff.model.js` | Lesson price and package data |
+| `apps/api/src/models/teacherAvailability.model.js` | Instructor availability and bookable slots |
+| `apps/api/src/models/Reviews.js` | Student-to-instructor review data |
 
 ## Data flow
 
