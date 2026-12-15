@@ -3,28 +3,11 @@ import { useQuery } from "@apollo/client";
 import { GET_STUDENT_LESSON_HISTORY } from "../../../graphql/mutations/profile";
 import { useAuth } from "../../../context/AuthContext";
 
-interface LessonHistoryItem {
-  lessonBooked: string;
-  bookingDate: string;
-  payment: number;
-  status: string;
-  endDate: string;
-  startTime: string;
-  FinalPrice: number;
-  endTime: string;
-  instructorName: string;
-  slotStatus: string;
-  bookingStatus: string;
-  instructorId: string | null;
-  slotId: string;
-  bookingId: string;
-}
-
 const LessonBookingHistory: React.FC = () => {
   const { user } = useAuth();
   const studentId = user?.id || "";
 
-  const { loading, error, data } = useQuery(GET_STUDENT_LESSON_HISTORY, {
+  const { loading, error,  } = useQuery(GET_STUDENT_LESSON_HISTORY, {
     variables: { studentId },
     skip: !studentId, // Skip query if studentId is missing
     fetchPolicy: "network-only",
@@ -70,27 +53,6 @@ const LessonBookingHistory: React.FC = () => {
       </div>
     );
   }
-
-  const getStatusColor = (status: string) => {
-    switch (status.toLowerCase()) {
-      case "confirmed":
-        return "text-green-500";
-      case "completed":
-        return "text-blue-400";
-      case "cancelled":
-        return "text-red-500";
-      case "semi_cancelled":
-        return "text-yellow-500";
-      case "booked":
-        return "text-green-500";
-      case "available":
-        return "text-gray-500";
-      case "pending":
-        return "text-orange-500";
-      default:
-        return "text-gray-500";
-    }
-  };
 
   return (
     <div className="w-full mb-8 bg-white rounded-lg shadow-sm overflow-hidden">

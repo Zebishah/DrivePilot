@@ -32,7 +32,7 @@ type DocumentUploaderProps = {
   onFileUpload: (files: File[] | null, documentType: string) => void;
   selectedFiles: File[] | null;
   setSelectedFiles: (files: File[] | null) => void;
-  setValue: UseFormSetValue<any>;
+  setValue: UseFormSetValue<{ documentUrl: string }>;
   documentType: string;
   maxFiles?: number;
   accept?: string;
@@ -43,7 +43,6 @@ const DocumentUploader: React.FC<DocumentUploaderProps> = ({
   setSelectedFiles,
   setValue,
   documentType,
-  maxFiles = 5,
   accept = ".pdf,.jpg,.jpeg,.png",
 }) => {
   const [documents, setDocuments] = useState<Document[]>([]);

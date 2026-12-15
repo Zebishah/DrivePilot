@@ -15,13 +15,12 @@ import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { MdDone } from "react-icons/md";
 import { FaStar } from "react-icons/fa";
-import { CalendarToday } from "@mui/icons-material";
 import AddressSearch from "./AddressSearch";
 import dayjs from "dayjs";
 import { Badge } from "@mui/material";
 import { PickersDay } from "@mui/x-date-pickers/PickersDay";
 import ClearIcon from "@mui/icons-material/Clear";
-import { useAuth } from "../context/AuthContext";
+import type { FiltersState, SearchInstructor } from "./professional-instructors/searchTypes";
 
 // Define interface for filters
 interface FilterPopoverProps {
@@ -29,11 +28,11 @@ interface FilterPopoverProps {
   open: boolean;
   anchorEl: HTMLElement | null;
   onClose: () => void;
-  initialFilters: any;
-  onApplyFilters: (filters: any) => void;
+  initialFilters: FiltersState;
+  onApplyFilters: (filters: FiltersState) => void;
   resetFilters: () => void;
-  instructors: any; // Filtered instructors
-  allInstructors: any; // All instructors for availability dates
+  instructors: SearchInstructor[]; // Filtered instructors
+  allInstructors: SearchInstructor[]; // All instructors for availability dates
 }
 
 const FilterPopover: React.FC<FilterPopoverProps> = ({
@@ -44,13 +43,10 @@ const FilterPopover: React.FC<FilterPopoverProps> = ({
   initialFilters,
   onApplyFilters,
   resetFilters,
-  instructors,
   allInstructors, // Add this prop
 }) => {
   const [filters, setFilters] = useState(initialFilters);
   const [selectedRow, setSelectedRow] = useState<number | null>(null);
-
-  const { user } = useAuth();
 
   // Predefined rows for rating
   const rows = [
@@ -110,20 +106,10 @@ const FilterPopover: React.FC<FilterPopoverProps> = ({
   };
 
   // This function converts timestamp from instructor data to YYYY-MM-DD
-  const formatInstructorDate = (timestamp: string) => {
-    // For timestamps in milliseconds format
-    const date = new Date(parseInt(timestamp));
-    return dayjs(date).format("YYYY-MM-DD");
-  };
 
   // Remove a selected availability date
-  const removeAvailabilityDate = (dateToRemove: string) => {
-    setFilters((prev) => ({
-      ...prev,
-      availability: prev.availability.filter((date) => date !== dateToRemove),
-    }));
-  };
-  const handleAddressSelected = (coordinates) => {
+  
+  const handleAddressSelected = (coordinates: number[] | null) => {
     setFilters((prev) => ({
       ...prev,
       coordinates,
@@ -177,7 +163,7 @@ const FilterPopover: React.FC<FilterPopoverProps> = ({
             <Slider
               value={filters.areaRadius}
               onChange={(e, newValue) =>
-                setFilters((prev) => ({ ...prev, areaRadius: newValue }))
+                setFilters((prev) => ({ ...prev, areaRadius: Array.isArray(newValue) ? newValue[0] : newValue }))
               }
               valueLabelDisplay="auto"
               min={0}
@@ -248,7 +234,7 @@ const FilterPopover: React.FC<FilterPopoverProps> = ({
                   return isPastDate || isNotAvailable;
                 }}
                 slotProps={{
-                  day: ({ day, selected, ...other }) => {
+                  day: ({ day, ...other }) => {
                     const dateStr = dayjs(day).format("YYYY-MM-DD");
                     const isAvailable = isDateAvailable(day);
                     const isSelected = filters.availability.includes(dateStr);
@@ -436,7 +422,7 @@ const FilterPopover: React.FC<FilterPopoverProps> = ({
             <Slider
               value={filters.price}
               onChange={(e, newValue) =>
-                setFilters((prev) => ({ ...prev, price: newValue }))
+                setFilters((prev) => ({ ...prev, price: Array.isArray(newValue) ? newValue : [newValue, newValue] }))
               }
               valueLabelDisplay="auto"
               min={60}

@@ -31,16 +31,6 @@ interface StudentHoursProgress {
 }
 
 // Helper function to calculate days since last lesson
-const calculateDaysSinceLastLesson = (lastLessonDate?: string): number => {
-  if (!lastLessonDate) return 0;
-
-  const lastLesson = new Date(lastLessonDate);
-  const today = new Date();
-  const diffTime = Math.abs(today.getTime() - lastLesson.getTime());
-  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
-  return diffDays;
-};
 
 // Circular Progress Component
 const CircularProgress = ({

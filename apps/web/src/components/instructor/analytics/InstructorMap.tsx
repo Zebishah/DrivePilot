@@ -5,7 +5,7 @@ import "leaflet/dist/leaflet.css";
 import { LocationCoordinates } from "../../../types/InstructorAnalytics";
 
 // Fix for default markers in react-leaflet
-delete (L.Icon.Default.prototype as any)._getIconUrl;
+Reflect.deleteProperty(L.Icon.Default.prototype, "_getIconUrl");
 L.Icon.Default.mergeOptions({
   iconRetinaUrl:
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png",
@@ -27,8 +27,8 @@ export const InstructorMap: React.FC<InstructorMapProps> = ({
   const [coordinates, setCoordinates] = useState<LocationCoordinates | null>(
     null
   );
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [, setLoading] = useState(false);
+  const [, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const geocodeAddress = async () => {

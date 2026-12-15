@@ -38,13 +38,13 @@ export const InstructorDocumentsTable: React.FC = () => {
     searchParams.get("instructor") || "all"
   );
   useEffect(() => {
-    const params: any = {};
+    const params: Record<string,string> = {};
     if (searchTerm) params.search = searchTerm;
     if (statusFilter !== "all") params.status = statusFilter;
     if (instructorFilter !== "all") params.instructor = instructorFilter;
 
     setSearchParams(params);
-  }, [searchTerm, statusFilter, instructorFilter]);
+  }, [searchTerm, statusFilter, instructorFilter, setSearchParams]);
 
   // Fetch documents when component mounts
   // useEffect(() => {
@@ -67,7 +67,7 @@ export const InstructorDocumentsTable: React.FC = () => {
           hour12: true,
         }),
       };
-    } catch (error) {
+    } catch {
       return { date: "Invalid Date", time: "" };
     }
   };

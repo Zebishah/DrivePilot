@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import {  ChevronRight } from "lucide-react";
 import { UserNew } from "../../../types/InstructorAnalytics";
 import { Link } from "react-router-dom";
 

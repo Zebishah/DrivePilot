@@ -1,12 +1,10 @@
 import React from 'react';
 import {
     Box,
-    Button,
     Skeleton,
     Grid,
     Container
 } from '@mui/material';
-import { MapContainer, TileLayer, Marker } from 'react-leaflet';
 
 const InstructorsListSkeleton: React.FC = () => {
     return (

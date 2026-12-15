@@ -4,7 +4,7 @@ import Container from "../common/Container";
 import getProportionalHeight from "../../utils/getProportionalHeight";
 
 const Banner2: React.FC<Banner2Props> = ({ header, paragraph, image }) => {
-  const [height, setHeight] = useState(
+  const [, setHeight] = useState(
     getProportionalHeight(window.innerWidth)
   );
 
@@ -17,7 +17,6 @@ const Banner2: React.FC<Banner2Props> = ({ header, paragraph, image }) => {
 
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
 
   // h-[400px] lg:h-[500px]  xl:h-[660px] 2xl:h-[880px]
   return (

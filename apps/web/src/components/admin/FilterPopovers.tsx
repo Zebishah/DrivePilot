@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Calendar, ChevronDown, Filter, X } from "lucide-react";
+import {  Filter, X } from "lucide-react";
 import { format } from "date-fns";
 import {
   AnalyticsFilters,
@@ -22,8 +22,7 @@ export function FilterPopovers({
 }: FilterPopoverProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [localFilters, setLocalFilters] = useState<AnalyticsFilters>(filters);
-  const [showFromPicker, setShowFromPicker] = useState(false);
-  const [showToPicker, setShowToPicker] = useState(false);
+
   const popoverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

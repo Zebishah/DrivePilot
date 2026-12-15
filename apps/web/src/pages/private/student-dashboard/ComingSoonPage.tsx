@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Mail, ArrowRight, Github, Twitter, Instagram } from "lucide-react";
+import {  Github, Twitter, Instagram } from "lucide-react";
 
 export default function ComingSoonPage() {
   const [countdown, setCountdown] = useState({
@@ -9,12 +9,12 @@ export default function ComingSoonPage() {
     seconds: 0,
   });
 
+  // Update countdown timer
+  useEffect(() => {
   // Set launch date - 30 days from now
   const launchDate = new Date();
   launchDate.setDate(launchDate.getDate() + 30);
 
-  // Update countdown timer
-  useEffect(() => {
     const timer = setInterval(() => {
       const now = new Date();
       const difference = launchDate.getTime() - now.getTime();

@@ -19,7 +19,7 @@ const Card: React.FC<Props> = ({ imageUrl, text }) => {
     </div>
   );
 };
-const AboutCards: React.FC<Props> = ({}) => {
+const AboutCards: React.FC<Props> = () => {
   return (
     <div className="my-12 md:my-24 flex justify-center sm:justify-between flex-wrap gap-6 ">
       <Card imageUrl={"/images/about1.jpeg"} text="safe driving" />

@@ -16,9 +16,8 @@ import Summary from "./Summary";
 
 import { GET_INSTRUCTOR_PROFILE } from "../../graphql/mutations/instructorPublic";
 import {
-  ArrowLeft,
+  
   CalendarDays,
-  Clock3,
   MapPin,
   ShieldCheck,
   Star,
@@ -26,9 +25,8 @@ import {
 import toast from "react-hot-toast";
 import BulkLessonPackages from "./BulkPackageCard";
 import { useAuth } from "../../context/AuthContext";
-import { Reviews } from "@mui/icons-material";
 import { BackButton } from "./common/BackButton";
-import { IoStarOutline, IoStarSharp } from "react-icons/io5";
+import { IoStarOutline } from "react-icons/io5";
 import InstructorReviews from "../student/InstructorReviews";
 
 // GraphQL Query remains the same as previous implementation
@@ -37,7 +35,7 @@ const ProfileSummary: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useAuth(); // Assuming useAuth is defined in your context
+  useAuth(); // Assuming useAuth is defined in your context
   const [activeTab, setActiveTab] = React.useState(0);
   const [selectedPackage, setSelectedPackage] = useState(null);
 
@@ -82,8 +80,8 @@ const ProfileSummary: React.FC = () => {
       )
       .join(", ") || "Location Not Available";
   const firstAvailableSlot = availability
-    .flatMap((day: any) => day.availableSlots || [])
-    .find((slot: any) => !slot.booked && slot.status !== "booked");
+    .flatMap((day: import("../professional-instructors/searchTypes").PublicDay) => day.availableSlots || [])
+    .find((slot: import("../professional-instructors/searchTypes").PublicSlot) => !slot.booked && slot.status !== "booked");
   const originalLessonFee = Number(tariff?.lessonFee || 0);
   const lessonDiscount = Number(tariff?.lessonDiscount || 0);
   const finalLessonFee =
@@ -189,13 +187,7 @@ const ProfileSummary: React.FC = () => {
       </div>
     );
   }
-  const handleGoBack = () => {
-    if (user) {
-      navigate("/student-dashboard/search");
-    } else {
-      navigate("/professional");
-    }
-  };
+  
   return (
     <Box className="dsp-instructor-profile-summary" sx={{ width: "100%" }}>
       <BackButton variant="outline" label="Back" />

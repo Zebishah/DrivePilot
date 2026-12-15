@@ -14,8 +14,6 @@ export const StarRating: React.FC<StarRatingProps> = ({
   rating,
   count,
   size = 20,
-  isHalf = true, // Enable half stars by default
-  edit = false,
   hideScore = false,
 }) => {
   return (

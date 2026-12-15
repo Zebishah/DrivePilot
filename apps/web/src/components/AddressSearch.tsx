@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useRef } from "react";
 import {
   Box,
   Typography,
@@ -10,22 +10,25 @@ import {
 import axios from "axios";
 import _ from "lodash";
 
+interface OpenStreetMapResult {
+  place_id: number;
+  display_name: string;
+  lat: string;
+  lon: string;
+  address?: { country_code?: string };
+}
+
 interface AddressSearchProps {
-  onCoordinatesChange: (coordinates: {
-    type: string;
-    coordinates: [number, number];
-  }) => void;
+  onCoordinatesChange: (coordinates: number[] | null) => void;
 }
 
 const AddressSearch: React.FC<AddressSearchProps> = ({
   onCoordinatesChange,
 }) => {
   const [inputValue, setInputValue] = useState("");
-  const [suggestions, setSuggestions] = useState<any[]>([]);
+  const [suggestions, setSuggestions] = useState<OpenStreetMapResult[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
-  // Use useRef to store and manage debounce timer
-  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
   const lastRequestTime = useRef(0);
 
   // Native debounce function
@@ -47,7 +50,7 @@ const AddressSearch: React.FC<AddressSearchProps> = ({
       lastRequestTime.current = requestId;
 
       try {
-        const response = await axios.get(
+        const response = await axios.get<OpenStreetMapResult[]>(
           "https://nominatim.openstreetmap.org/search",
           {
             params: {
@@ -64,12 +67,6 @@ const AddressSearch: React.FC<AddressSearchProps> = ({
         // Only update if this is the latest request
         if (lastRequestTime.current === requestId) {
           // Double-check that all results are from Switzerland
-          interface OpenStreetMapResult {
-            address: {
-              country_code?: string;
-            };
-          }
-
           const swissLocations = response.data.filter(
             (place: OpenStreetMapResult) =>
               place.address && place.address.country_code === "ch"
@@ -97,7 +94,7 @@ const AddressSearch: React.FC<AddressSearchProps> = ({
 
     debouncedFetchLocations(value);
   };
-  const handleSelectSuggestion = (address: any) => {
+  const handleSelectSuggestion = (address: OpenStreetMapResult) => {
     setInputValue(address.display_name);
     setShowSuggestions(false);
 
@@ -111,14 +108,10 @@ const AddressSearch: React.FC<AddressSearchProps> = ({
     }
   };
 
-  // Cleanup timer on unmount
-  React.useEffect(() => {
-    return () => {
-      if (debounceTimerRef.current) {
-        clearTimeout(debounceTimerRef.current);
-      }
-    };
-  }, []);
+  React.useEffect(() => () => {
+    debouncedFetchLocations.cancel();
+    abortControllerRef.current?.abort();
+  }, [debouncedFetchLocations]);
 
   return (
     <Box sx={{ position: "relative" }} className="unstyled">

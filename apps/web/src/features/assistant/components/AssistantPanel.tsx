@@ -100,8 +100,9 @@ export default function AssistantPanel({
     setMode("");
     setSending(false);
     setInput("");
+    const invalidate = () => { activeRequest.current++; };
     return () => {
-      activeRequest.current++;
+      invalidate();
       controller.current?.abort();
     };
   }, [identity]);
