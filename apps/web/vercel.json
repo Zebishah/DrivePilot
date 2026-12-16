@@ -1,6 +1,16 @@
 {
-  "rewrites": [{
-    "source": "/(.*)",
-    "destination": "/index.html"
-  }]
+  "rewrites": [
+    {
+      "source": "/auth/google",
+      "destination": "https://p01--dsp-marketplace--ft79jw2mjpfb.code.run/auth/google/vercel"
+    },
+    {
+      "source": "/auth/google/callback",
+      "destination": "https://p01--dsp-marketplace--ft79jw2mjpfb.code.run/auth/google/vercel/callback"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

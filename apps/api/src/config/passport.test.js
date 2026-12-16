@@ -156,3 +156,70 @@ test("Google remains registered while Facebook is absent in API production", () 
     stack.restore();
   }
 });
+
+test("Vercel Google sign-in binds state to the browser and uses one callback URL", async () => {
+  const stack = loadAuthStack({
+    GOOGLE_CLIENT_ID: "configured-google-client-id",
+    GOOGLE_CLIENT_SECRET: "configured-google-client-secret",
+    FACEBOOK_APP_ID: "",
+    FACEBOOK_APP_SECRET: "",
+    JWT_SECRET: "test-only-signing-secret",
+  });
+  const express = require("express");
+  const { User } = require("../models/User");
+  const strategy = stack.passport._strategies.google;
+  const originalFindOne = User.findOne;
+  const callbackURL = "https://drive-pilot-topaz.vercel.app/auth/google/callback";
+  let exchanges = 0;
+  strategy._oauth2.getOAuthAccessToken = (code, params, callback) => {
+    assert.equal(code, "test-code");
+    assert.equal(params.redirect_uri, callbackURL);
+    exchanges += 1;
+    callback(null, "test-access-token", "test-refresh-token", {});
+  };
+  strategy.userProfile = (_token, callback) =>
+    callback(null, { id: "google-user", emails: [{ value: "test@example.invalid" }] });
+  User.findOne = async () => ({ id: "local-user", email: "test@example.invalid" });
+
+  const app = express();
+  app.use(stack.passport.initialize());
+  app.use(stack.authRoutes);
+  const server = await new Promise((resolve) => {
+    const listener = app.listen(0, "127.0.0.1", () => resolve(listener));
+  });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const start = await fetch(`${base}/auth/google/vercel`, { redirect: "manual" });
+    assert.equal(start.status, 302);
+    const google = new URL(start.headers.get("location"));
+    assert.equal(google.origin, "https://accounts.google.com");
+    assert.equal(google.searchParams.get("redirect_uri"), callbackURL);
+    const state = google.searchParams.get("state");
+    assert.match(state, /^[a-f0-9]{64}$/);
+    const cookieHeader = start.headers.get("set-cookie");
+    assert.match(cookieHeader, /; HttpOnly/);
+    assert.match(cookieHeader, /; Secure/);
+    assert.match(cookieHeader, /; SameSite=Lax/);
+    const cookie = cookieHeader.split(";")[0];
+    assert.equal(cookie, `__Host-drivepilot-google-state=${state}`);
+
+    const callback = `${base}/auth/google/vercel/callback?code=test-code&state=${state}`;
+    const rejected = await fetch(callback);
+    assert.equal(rejected.status, 400);
+    assert.equal(exchanges, 0);
+
+    const success = await fetch(callback, { headers: { cookie }, redirect: "manual" });
+    assert.equal(success.status, 307);
+    const location = new URL(success.headers.get("location"));
+    assert.equal(location.origin, "https://drive-pilot-topaz.vercel.app");
+    assert.equal(location.pathname, "/auth/auth-success");
+    assert.ok(location.searchParams.get("token"));
+    assert.equal(exchanges, 1);
+    assert.match(success.headers.get("set-cookie"), /Expires=Thu, 01 Jan 1970/);
+    assert.equal(success.headers.get("cache-control"), "no-store");
+  } finally {
+    User.findOne = originalFindOne;
+    stack.restore();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
